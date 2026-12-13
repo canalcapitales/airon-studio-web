@@ -1,6 +1,11 @@
 // AIRON Studio — menú de celular, filtros, visor de imágenes, formulario y animaciones
 document.documentElement.classList.add('js');
 
+// Las animaciones se ven siempre, aunque el teléfono tenga «reducir movimiento» o ahorro de batería
+// (pedido del usuario 2026-12-13: en el celular no se veían). Para volver a respetarlo:
+// const MOVIMIENTO_REDUCIDO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOVIMIENTO_REDUCIDO = false;
+
 const EN = document.documentElement.lang.startsWith('en');
 const MSG = EN
   ? { abrir: 'Open menu', cerrar: 'Close menu', temaOscuro: 'Switch to dark mode', temaClaro: 'Switch to light mode', enviando: 'Sending…', error: "It could not be sent. Please try again later or reach us on Instagram." }
@@ -70,7 +75,7 @@ function menu() {
 // ----- Aparición suave de los elementos al bajar -----
 function apariciones() {
   // Los títulos de sección (no los de arriba de todo) se revelan desde abajo, como una línea que sube
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!MOVIMIENTO_REDUCIDO) {
     document.querySelectorAll('.h2, .h3, .cta-title').forEach((t) => {
       if (t.closest('.reveal') || t.getBoundingClientRect().top <= innerHeight) return;
       const linea = document.createElement('span');
@@ -101,7 +106,7 @@ function apariciones() {
 // ----- Números que cuentan hacia arriba al aparecer -----
 function contadores() {
   const nums = document.querySelectorAll('[data-contar]');
-  if (!nums.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!nums.length || !('IntersectionObserver' in window) || MOVIMIENTO_REDUCIDO) return;
   const animar = (el) => {
     const fin = Number(el.dataset.contar);
     const inicio = performance.now();
@@ -128,7 +133,7 @@ function contadores() {
 // ----- Textos chicos que se "arman" como un código al aparecer -----
 function textosQueSeArman() {
   const items = document.querySelectorAll('.kicker');
-  if (!items.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!items.length || !('IntersectionObserver' in window) || MOVIMIENTO_REDUCIDO) return;
   const signos = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+<>';
   const armar = (el) => {
     const final = el.textContent;
@@ -173,7 +178,7 @@ function textosQueSeArman() {
 // Le pasa al CSS la posición del mouse (--mx, --my) una vez por cuadro. Sin mouse queda quieta arriba a la derecha.
 function focoInicio() {
   const foco = document.querySelector('.foco');
-  if (!foco || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!foco || !matchMedia('(pointer: fine)').matches || MOVIMIENTO_REDUCIDO) return;
   const zona = foco.parentElement;
   let x = 0, y = 0, pendiente = false;
   zona.addEventListener('pointermove', (e) => {
@@ -193,7 +198,7 @@ function focoInicio() {
 // ----- Botones magnéticos: los que tienen data-magnetic se acercan un poco al mouse y vuelven al salir -----
 // Sin librerías: cada cuadro el botón recorre una parte del camino hasta su destino (movimiento suave).
 function botonesMagneticos() {
-  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(pointer: fine)').matches || MOVIMIENTO_REDUCIDO) return;
   const FUERZA = 0.3; // qué tanto sigue al mouse (0.3 = un 30 % de la distancia al centro)
   document.querySelectorAll('[data-magnetic]').forEach((b) => {
     let tx = 0, ty = 0, x = 0, y = 0, andando = false;
@@ -221,7 +226,7 @@ function botonesMagneticos() {
 
 // ----- Cursor con la estrella del logo (solo en computadora) -----
 function cursorEstrella() {
-  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(pointer: fine)').matches || MOVIMIENTO_REDUCIDO) return;
   const html = document.documentElement;
   const cursor = document.createElement('div');
   cursor.className = 'cursor';
@@ -1710,7 +1715,7 @@ function visor() {
 // ----- Video en loop sin sonido que encabeza un caso -----
 // Marca la etapa que se está viendo, llena la barra, se frena fuera de pantalla y respeta "reducir movimiento".
 function videosLoop() {
-  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducir = MOVIMIENTO_REDUCIDO;
   document.querySelectorAll('[data-video-loop]').forEach((fig) => {
     const v = fig.querySelector('video');
     const boton = fig.querySelector('.video-loop-btn');
@@ -1760,7 +1765,7 @@ function videosLoop() {
 }
 
 function tiras() {
-  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducir = MOVIMIENTO_REDUCIDO;
   document.querySelectorAll('[data-tira]').forEach((t) => {
     const pista = t.querySelector('.tira-pista');
     const items = [...pista.children];
@@ -1860,7 +1865,7 @@ function formulario() {
       const campo = !el.nombre.value ? el.nombre : !el.correo.value ? el.correo : el.mensaje;
       const caja = form.getBoundingClientRect();
       if (caja.top < 0 || caja.bottom > innerHeight) {
-        form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        form.scrollIntoView({ block: 'center', behavior: MOVIMIENTO_REDUCIDO ? 'auto' : 'smooth' });
       }
       campo.focus({ preventScroll: true });
     })
@@ -2035,7 +2040,7 @@ function carrusel() {
     // Áreas del inicio: el botón del área que está en el centro del carrusel se marca (blanco, texto negro)
     const atajos = [...raiz.querySelectorAll('.carrusel-atajos a')];
     if (!escena || !items.length) return;
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = MOVIMIENTO_REDUCIDO;
     let visibles = items;
     let actual = 0;
     let timer = null;
@@ -2201,7 +2206,7 @@ function sponsors() {
 // Con mouse: el cursor es una lata de aerosol y la pieza aparece donde se pinta, además de descubrirse sola al bajar.
 // En el celular: la pieza se pinta sola de izquierda a derecha al bajar, con la lata siguiendo el borde.
 function escenas() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (MOVIMIENTO_REDUCIDO) return;
   const conMouse = matchMedia('(pointer: fine)').matches;
   document.querySelectorAll('[data-graf]').forEach((sec) => {
     const fijo = sec.querySelector('.graf-fijo');
@@ -2363,7 +2368,7 @@ function vitrinaWeb() {
   const sitios = [...v.querySelectorAll('.vitrina-sitio')];
   const url = v.querySelector('.vitrina-url');
   const pantalla = v.querySelector('.vitrina-pantalla');
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto = MOVIMIENTO_REDUCIDO;
   const videos = quieto ? [] : sitios.map((s) => s.querySelector('video'));
   let actual = 0;
   let enVista = false;
