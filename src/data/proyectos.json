@@ -2557,7 +2557,7 @@
     "categorias": [
       "web"
     ],
-    "externo": "https://laionbeats.laionbeats.workers.dev/",
+    "externo": "https://laionbeats.com.ar/",
     "portada": {
       "640": "/img/casos/web-laionbeats-portada-640.webp",
       "1280": "/img/casos/web-laionbeats-portada-1280.webp",
@@ -2579,11 +2579,55 @@
     "categorias": [
       "web"
     ],
-    "externo": "https://argenticket.com.ar/",
+    "externo": "https://denoche.ar/",
     "portada": {
       "640": "/img/casos/web-denoche-portada-640.webp",
       "1280": "/img/casos/web-denoche-portada-1280.webp",
       "1920": "/img/casos/web-denoche-portada-1920.webp",
+      "_wh": [
+        1920,
+        1502
+      ]
+    },
+    "ficha": [],
+    "bloques": [],
+    "galeria": [],
+    "videos": []
+  },
+  {
+    "slug": "web-kaizen",
+    "titulo": "Kaizen",
+    "subtitulo": "Sitio web · Panadería de autor",
+    "categorias": [
+      "web"
+    ],
+    "externo": "https://kaizenpanes.com.ar/",
+    "portada": {
+      "640": "/img/casos/web-kaizen-portada-640.webp",
+      "1280": "/img/casos/web-kaizen-portada-1280.webp",
+      "1920": "/img/casos/web-kaizen-portada-1920.webp",
+      "_wh": [
+        1920,
+        1502
+      ]
+    },
+    "ficha": [],
+    "bloques": [],
+    "galeria": [],
+    "videos": []
+  },
+  {
+    "slug": "web-futbol-denoche",
+    "titulo": "DENOCHE Fútbol",
+    "subtitulo": "Web app · Fútbol 5 entre amigos",
+    "categorias": [
+      "web"
+    ],
+    "externo": "https://www.futbol.denoche.ar/",
+    "portada": {
+      "640": "/img/casos/web-futbol-denoche-portada-640.webp",
+      "1280": "/img/casos/web-futbol-denoche-portada-1280.webp",
+      "1920": "/img/casos/web-futbol-denoche-portada-1920.webp",
       "_wh": [
         1920,
         1502
