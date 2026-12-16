@@ -2639,6 +2639,28 @@
     "videos": []
   },
   {
+    "slug": "web-mony",
+    "titulo": "Mony",
+    "subtitulo": "Tienda online · Ropa para toda la familia",
+    "categorias": [
+      "web"
+    ],
+    "externo": "https://tienda-mony.pages.dev/",
+    "portada": {
+      "640": "/img/casos/web-mony-portada-640.webp",
+      "1280": "/img/casos/web-mony-portada-1280.webp",
+      "1920": "/img/casos/web-mony-portada-1920.webp",
+      "_wh": [
+        1920,
+        1502
+      ]
+    },
+    "ficha": [],
+    "bloques": [],
+    "galeria": [],
+    "videos": []
+  },
+  {
     "slug": "equilibria",
     "titulo": "Equilibria — Marca",
     "subtitulo": "Identidad y presencia digital integral",
