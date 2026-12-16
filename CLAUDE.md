@@ -38,6 +38,7 @@ Web: https://aironstudio.com.ar · Repo: `canalcapitales/airon-studio-web` · De
 - Sin links a Behance.
 
 ## Sponsors (marquesina "Marcas que acompañan")
+- **Apagada desde 2026-12-16** (pedido del usuario: por ahora no sigue con la publicidad): `"activa": false` en `src/data/publicidad.json` oculta todas las marquesinas (pie, inicio, herramientas). Para volver a mostrarlas, ponerla en `true`; el código y los datos quedan intactos.
 - Datos en `src/data/publicidad.json` (`nombre`, `logo`, `url`, `desde`, `hasta`). Logos en `src/static/img/publicidad/`.
 - Formato de logo: **800 × 320 px** (2,5:1), PNG transparente o SVG, **recortado al borde**. La web calcula el tamaño óptico según la proporción.
 - Fechas `desde`/`hasta`: el navegador oculta el sponsor fuera del período. Si no queda ninguno, vuelven los espacios de ejemplo.
