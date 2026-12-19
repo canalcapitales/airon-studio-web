@@ -3,16 +3,16 @@
     "es": {
       "kickers": ["Un grupo · Tres áreas · Cinco marcas", "Buenos Aires · Argentina"],
       "lema": "Entretenimiento, música e imagen",
-      "bajada": "AIRON Group reúne cinco marcas con una misma dirección: DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design.",
+      "bajada": "AIRON Group reúne cinco marcas autónomas: DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design.",
       "verTrabajos": "Ver trabajos →",
       "verGrupo": "Conocer el grupo",
       "kicker": "Cinco marcas",
       "titulo": "El grupo",
       "fundamento": {
-        "titulo": "De la idea al escenario, en un solo grupo",
+        "titulo": "Cinco marcas autónomas",
         "texto": [
-          "Un artista, un disco o un evento necesitan imagen, música y público. AIRON Group reúne cinco marcas que resuelven cada parte: AIRON Design y LAION crean la imagen, Laionbeats y CapiTales hacen la música y DENOCHE vende las entradas.",
-          "Cada marca es especialista en lo suyo y trabaja por su cuenta. Cuando un proyecto necesita más de una, se suman con una misma dirección, sin que tengas que coordinar proveedores distintos."
+          "AIRON Group reúne cinco marcas de entretenimiento, música e imagen. Cada una tiene su nombre, su público y su forma de trabajar.",
+          "Funcionan por separado, con un solo contacto: nos escribís y te derivamos a la que necesitás."
         ]
       },
       "otras": "Otras marcas del grupo",
@@ -23,16 +23,16 @@
     "en": {
       "kickers": ["One group · Three areas · Five brands", "Buenos Aires · Argentina"],
       "lema": "Entertainment, music and image",
-      "bajada": "AIRON Group brings together five brands under one direction: DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design.",
+      "bajada": "AIRON Group brings together five independent brands: DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design.",
       "verTrabajos": "See our work →",
       "verGrupo": "Meet the group",
       "kicker": "Five brands",
       "titulo": "The group",
       "fundamento": {
-        "titulo": "From the idea to the stage, in a single group",
+        "titulo": "Five independent brands",
         "texto": [
-          "An artist, a record or an event needs image, music and an audience. AIRON Group brings together five brands that take care of each part: AIRON Design and LAION create the image, Laionbeats and CapiTales make the music, and DENOCHE sells the tickets.",
-          "Each brand is a specialist and works on its own. When a project needs more than one, they join forces under one direction, so you don’t have to coordinate separate suppliers."
+          "AIRON Group brings together five entertainment, music and image brands. Each one has its own name, its own audience and its own way of working.",
+          "They run separately, with a single point of contact: write to us and we’ll direct you to the one you need."
         ]
       },
       "otras": "Other brands in the group",
