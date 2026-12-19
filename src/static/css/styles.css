@@ -1880,12 +1880,9 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 @media (max-width: 899px) { .fundamento { grid-template-columns: 1fr; } }
 .contacto-marcas { margin-top: 36px; }
 /* ---------- Menú por marcas y barra de AIRON Design (2026-12-19) ----------
-   Arriba van las cinco marcas del grupo. Las que tienen web propia llevan la flecha ↗ (se abren aparte).
-   AIRON Design despliega lo suyo y, adentro, suma una barra negra con su logo y sus páginas. */
-.nav-link--afuera::after { content: '↗' / ''; margin-left: .25em; font-size: .72em; vertical-align: .25em; opacity: .55; transition: opacity var(--dur-micro) var(--ease-out); }
-.nav-link--afuera:hover::after { opacity: 1; }
+   Arriba van las cinco marcas del grupo, todas con el mismo botón: sin flechas ni desplegable.
+   Adentro de AIRON Design se suma una barra negra con su logo y sus páginas. */
 .nav-link[aria-current="true"] { font-weight: 600; }
-.nav-grupo { position: relative; display: flex; }
 .subnav-link--herramientas::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: .5em; background: var(--acento); vertical-align: .08em; }
 .subnav-link--herramientas:hover::before { background: currentColor; }
 .subnav { background: #111; color: #F2F0EB; border-bottom: 1px solid rgb(242 240 235 / .22); }
@@ -1901,30 +1898,12 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .subnav .subnav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
 .subnav a:focus-visible { outline: 2px solid #F2F0EB; outline-offset: 3px; }
 .subnav + main .portada-in { min-height: calc(100svh - var(--header-h) - 61px); }
-@media (min-width: 1100px) {
-  /* Desplegable de AIRON Design: aparece al pasar el mouse o al llegar con el teclado */
-  .nav-grupo { align-items: center; height: var(--header-h); }
-  .nav-link--design::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: .5em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; opacity: .6; }
-  .nav-sub { position: absolute; top: 100%; left: 50%; min-width: 200px; border: solid rgb(242 240 235 / .22); border-width: 0 1px 1px; translate: -50% 0; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), visibility 0s linear var(--dur-micro); }
-  .nav-grupo:hover .nav-sub, .nav-grupo:focus-within .nav-sub { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-  .nav-sub .subnav-link { display: block; padding: 13px 20px; background: #111; color: #F2F0EB; border-top: 1px solid rgb(242 240 235 / .2); }
-  .nav-sub .subnav-link:first-child { border-top: 3px solid var(--acento); }
-  .nav-sub .subnav-link:hover, .nav-sub .subnav-link:focus-visible { background: var(--acento); color: #111; }
-  .nav-sub .subnav-link[aria-current="page"] { font-weight: 600; }
-}
 @media (min-width: 1500px) { .nav { gap: 34px; } }
 @media (max-width: 1099px) {
-  .menu-open .nav .nav-link { font-size: clamp(34px, 10.4vw, 48px); padding: 15px 0 14px; display: flex; align-items: center; justify-content: space-between; }
-  .menu-open .nav .nav-link--afuera::after { font-family: var(--f-mono); font-size: 20px; margin: 0; vertical-align: 0; opacity: .7; }
+  .menu-open .nav .nav-link { font-size: clamp(34px, 10.4vw, 48px); padding: 15px 0 14px; display: flex; align-items: center; }
   .menu-open .nav .only-menu.nav-link { display: flex; }
   .menu-open .nav .nav-link[aria-current="true"] { color: var(--acento); }
-  .menu-open .nav-grupo { display: block; border-bottom: 1px solid var(--linea-oscura); }
-  .menu-open .nav-grupo .nav-link { border-bottom: 0; padding-bottom: 4px; }
-  .nav-sub { display: flex; flex-wrap: wrap; gap: 0 26px; padding-bottom: 10px; }
-  .nav-sub .subnav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; color: var(--sobre-bloque); }
-  .nav-sub .subnav-link[aria-current="page"] { color: var(--acento); }
   html:not(.js) .nav { flex-wrap: wrap; }
-  html:not(.js) .nav-sub { display: none; }
 }
 @media (max-width: 479px) {
   .subnav-in { gap: 12px; min-height: 54px; }
