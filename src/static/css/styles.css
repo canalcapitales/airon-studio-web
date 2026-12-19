@@ -1897,7 +1897,6 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .subnav .subnav-link:hover { color: #FF5A4F; }
 .subnav .subnav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
 .subnav a:focus-visible { outline: 2px solid #F2F0EB; outline-offset: 3px; }
-.subnav + main .portada-in { min-height: calc(100svh - var(--header-h) - 61px); }
 @media (min-width: 1500px) { .nav { gap: 34px; } }
 @media (max-width: 1099px) {
   .menu-open .nav .nav-link { font-size: clamp(34px, 10.4vw, 48px); padding: 15px 0 14px; display: flex; align-items: center; }
@@ -1915,3 +1914,50 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 }
 @media (max-width: 379px) { .logo-subnav { width: 70px; } .subnav-enlaces { gap: 10px; } .subnav .subnav-link { font-size: 13px; } }
 .fundamento + .carrusel-escena { margin-top: clamp(30px, 3.6vw, 52px); }
+
+/* ---------- Portada de AIRON Design (2026-12-19) ----------
+   Sobria, para separarla de la del grupo (negra, logo gigante y cinta): fondo claro en los dos modos, texto a la izquierda
+   y tres trabajos en una grilla fija que llega al borde derecho. Sin giros ni efectos de juego (pedido del usuario). */
+.portada-estudio { background: #F2F0EB; color: #111; }
+.pe-texto { display: flex; flex-direction: column; gap: 30px; padding: 26px var(--gutter) 36px; }
+.pe-kicker { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #3A3833; }
+.pe-kicker span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: .8em; background: #FF0000; vertical-align: .08em; }
+.pe-frase { display: grid; gap: 20px; justify-items: start; animation: pe-sube .8s var(--ease-out) backwards; }
+.pe-titulo { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1.06; font-size: clamp(32px, 10.2vw, 76px); }
+.pe-titulo > span:not(.oculto) { display: block; }
+.pe-bajada { max-width: 33em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: #3A3833; }
+.pe-botones { margin-top: 8px; }
+.pe-contacto { background: transparent; color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+.pe-contacto:hover { background: #111; color: #F2F0EB; }
+.pe-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pe-foto { position: relative; display: block; overflow: hidden; aspect-ratio: 1; background: #111; color: #111; text-decoration: none; animation: pe-abre 1s var(--ease-out) calc(var(--i) * 120ms + 120ms) backwards; }
+.pe-foto--1 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.pe-foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
+.pe-foto--3 img { object-position: 50% 22%; }
+.pe-foto:hover img { scale: 1.03; }
+.pe-dato { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 10px 16px 8px; background: #F2F0EB; font-size: 14px; line-height: 1.35; color: #3A3833; transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.pe-dato b { margin-right: .5em; font-weight: 600; color: #111; transition: color var(--dur-micro) var(--ease-out); }
+.pe-foto:hover .pe-dato, .pe-foto:focus-visible .pe-dato { background: #111; color: #F2F0EB; }
+.pe-foto:hover .pe-dato b, .pe-foto:focus-visible .pe-dato b { color: #F2F0EB; }
+.pe-foto:focus-visible { outline: 3px solid #FF0000; outline-offset: -3px; }
+@keyframes pe-sube { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pe-abre { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (max-width: 599px) {
+  .pe-botones { width: 100%; }
+  .pe-botones .btn { flex: 1 1 auto; }
+  .pe-dato { padding: 8px 12px 6px; font-size: 13px; }
+  .pe-foto:not(.pe-foto--1) .pe-dato b { display: block; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .pe-foto { aspect-ratio: 4 / 3; }
+  .pe-fotos .pe-foto--1 { aspect-ratio: 2; }
+}
+@media (min-width: 1100px) {
+  .portada-estudio { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(560px, calc(100svh - var(--header-h) - 61px), 860px); }
+  .pe-texto { justify-self: end; justify-content: space-between; width: min(100%, 792px); padding: 40px 48px 56px var(--gutter); }
+  .pe-frase { gap: 24px; }
+  .pe-titulo { font-size: clamp(50px, 4.75vw, 76px); }
+  .pe-fotos { grid-template-rows: 1.22fr 1fr; }
+  .pe-foto, .pe-foto--1 { aspect-ratio: auto; min-height: 0; }
+  .pe-foto img { position: absolute; inset: 0; }
+}

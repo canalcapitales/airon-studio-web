@@ -43,6 +43,8 @@ const TXT = {
   es: {
     htmlLang: 'es-AR', ogLocale: 'es_AR', nombreIdioma: 'Español',
     lema: 'Diseño que construye marcas, ideas y experiencias',
+    lemaLineas: ['Diseño que construye', 'marcas, ideas', 'y experiencias'],
+    portadaAria: 'Trabajos del estudio',
     descripcion: 'Estudio de diseño multimedial en Buenos Aires desde 2015. Branding, diseño gráfico, diseño web, gráfica musical, motion, arte urbano y fotografía analógica.',
     heroKicker: ['Estudio de diseño multimedial', 'Buenos Aires · desde 2015'],
     saltar: 'Saltar al contenido', inicioAria: 'AIRON Group — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
@@ -519,6 +521,8 @@ const TXT = {
   en: {
     htmlLang: 'en', ogLocale: 'en_US', nombreIdioma: 'English',
     lema: 'Design that builds brands, ideas and experiences',
+    lemaLineas: ['Design that builds', 'brands, ideas', 'and experiences'],
+    portadaAria: 'Work by the studio',
     descripcion: 'Multimedia design studio based in Buenos Aires since 2015. Branding, graphic design, web design, music artwork, motion, street art and analog photography.',
     heroKicker: ['Multimedia design studio', 'Buenos Aires · since 2015'],
     saltar: 'Skip to content', inicioAria: 'AIRON Group — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
@@ -1707,10 +1711,17 @@ function design(l, proyectos) {
   const atajosAreas = portadaAreas
     .map(({ id, n }) => `<a class="pill" href="${hrefArea(id)}">${esc(nombreCat(l, id))}<span class="mono">${n}</span></a>`)
     .join('');
-  // Fondo de la portada (como laion.com.ar, pedido del usuario 2026-11-21): una cinta grande inclinada con las marcas
-  // de logos.json que corre sin parar. Cada logo trae su propio fondo (blanco o negro) en el archivo y van en el
-  // orden en que están cargados. Los logos van dos veces seguidos para que el loop no se corte.
-  const fondoPortada = `<div class="portada-cinta">${LOGOS.logos.concat(LOGOS.logos).map((x, i) => `<span data-fondo="${x.fondo}"><img src="${esc(x.archivo)}" alt="" width="1080" height="1080" ${i < 8 ? '' : 'loading="lazy" '}decoding="async"></span>`).join('')}</div>`;
+  // Portada (pedido del usuario 2026-12-19: que no sea igual a la del grupo, seria y profesional): el texto a la izquierda
+  // sobre fondo claro y tres trabajos en una grilla fija a la derecha, cada uno con su cliente y su área. Las fotos no
+  // repiten las de areas-portada.json, que se ven justo debajo. La primera va a lo ancho. [cliente, slug, área, foto, anchos]
+  const fotosPortada = [
+    ['GSP Seguridad', 'ploteo-vehicular', 'ploteo', '/img/p/ploteo-vehicular/g02', [640, 1200], [1200, 798]],
+    ['AFFUM', 'affum', 'integral', '/img/proyectos/affum/frasco-5', [800, 1600], [1600, 1200]],
+    ['Blend David', 'blend-david', 'urbano', '/img/proyectos/blend-david/noche-1', [800, 1600], [1600, 2133]],
+  ].map(([cliente, slug, area, foto, ws, [w, h]], i) => `<a class="pe-foto pe-foto--${i + 1}" href="${hrefP(l, proyectos.find((p) => p.slug === slug), { local: true })}" style="--i:${i}">
+        <img src="${foto}-${ws[1]}.webp" srcset="${ws.map((x) => `${foto}-${x}.webp ${x}w`).join(', ')}" sizes="${i ? '(min-width: 1100px) 25vw, 50vw' : '(min-width: 1100px) 50vw, 100vw'}" width="${w}" height="${h}" alt=""${i ? '' : ' fetchpriority="high"'}>
+        <span class="pe-dato"><b>${esc(cliente)}</b> ${esc(nombreCat(l, area))}</span>
+      </a>`).join('\n      ');
   // Portada propia de cada área (pedido del usuario 2026-11-23): no repite la portada del trabajo, así al entrar a
   // Trabajos no se ve la misma imagen. Pleno rojo, el nombre del área enorme y tres fotos de sus trabajos teñidas de rojo.
   // Fotos chicas de la portada del área: nunca la portada del trabajo (trae la marca en grande, pedido del usuario).
@@ -1771,22 +1782,21 @@ function design(l, proyectos) {
     descripcion: T.descripcion,
     datos: organizacion(l),
     cuerpo: `
-  <section class="portada-inicio">
-    <div class="portada-fondo" aria-hidden="true">${fondoPortada}</div>
-    <div class="foco" aria-hidden="true"></div>
-    <span class="portada-esquina portada-esquina--1" aria-hidden="true"></span><span class="portada-esquina portada-esquina--2" aria-hidden="true"></span><span class="portada-esquina portada-esquina--3" aria-hidden="true"></span><span class="portada-esquina portada-esquina--4" aria-hidden="true"></span>
-    <div class="wrap portada-in">
-      <div class="portada-kicker mono"><span>${T.heroKicker[0]}</span><span>${T.heroKicker[1]}</span></div>
-      <h1 class="portada-logo"><span class="oculto">AIRON Design — ${esc(T.lema)}</span>${logo('logo-portada', LOGO_DESIGN)}</h1>
-      <div class="portada-pie">
-        <p class="portada-lema">${esc(T.lema)}.</p>
-        <p class="portada-sub">${T.heroLead}</p>
-        <div class="btn-row portada-botones">
-          <a class="btn btn-accent btn-lg" href="#areas" data-magnetic>${T.verProyectos}</a>
-          <a class="btn btn-outline-claro btn-lg" href="${R.contacto}" data-magnetic>${T.hablemos}</a>
+  <section class="portada-estudio">
+    <div class="pe-texto">
+      <p class="pe-kicker mono"><span>${T.heroKicker[0]}</span><span>${T.heroKicker[1]}</span></p>
+      <div class="pe-frase">
+        <h1 class="pe-titulo"><span class="oculto">AIRON Design — </span>${T.lemaLineas.map((x, i) => `<span>${esc(x)}${i === T.lemaLineas.length - 1 ? '' : ' '}</span>`).join('')}</h1>
+        <p class="pe-bajada">${T.heroLead}</p>
+        <div class="btn-row pe-botones">
+          <a class="btn btn-accent btn-lg" href="#areas">${T.verProyectos}</a>
+          <a class="btn btn-lg pe-contacto" href="${R.contacto}">${T.hablemos}</a>
         </div>
       </div>
     </div>
+    <nav class="pe-fotos" aria-label="${esc(T.portadaAria)}">
+      ${fotosPortada}
+    </nav>
   </section>
 
   <section class="inicio-carrusel inicio-areas" id="areas">
