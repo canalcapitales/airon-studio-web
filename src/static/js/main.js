@@ -11,6 +11,11 @@ const MSG = EN
   ? { abrir: 'Open menu', cerrar: 'Close menu', temaOscuro: 'Switch to dark mode', temaClaro: 'Switch to light mode', enviando: 'Sending…', error: "It could not be sent. Please try again later or reach us on Instagram." }
   : { abrir: 'Abrir menú', cerrar: 'Cerrar menú', temaOscuro: 'Cambiar a modo oscuro', temaClaro: 'Cambiar a modo claro', enviando: 'Enviando…', error: 'No se pudo enviar. Probá de nuevo en un rato o escribinos por Instagram.' };
 
+// Hasta 2026-12-19 las áreas, Diseño web y los muros estaban en el inicio: esos enlaces viejos siguen en AIRON Design
+if (/^\/(en\/)?$/.test(location.pathname) && /^#(design|areas|diseno-web|muro-.+)$/.test(location.hash)) {
+  location.replace(`${location.pathname}design/${location.hash === '#design' ? '' : location.hash}`);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Cada parte arranca por separado: si una falla, las demás siguen funcionando
   [menu, tema, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, focoInicio, botonesMagneticos].forEach((iniciar) => {
@@ -449,7 +454,7 @@ function bajarArchivo(blob, nombre) {
 // Si el contenido no entra, se vuelve a dibujar un poco más chico.
 async function dibujarPresupuesto(d, X) {
   await Promise.all(['400 40px Anton', '400 20px "Instrument Sans"', '600 20px "Instrument Sans"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
-  const svgLogo = document.querySelector('.site-header .logo-svg');
+  const svgLogo = document.querySelector('.subnav .logo-svg') || document.querySelector('.site-header .logo-svg'); // el de AIRON Design
   const [, , vw, vh] = svgLogo.getAttribute('viewBox').split(' ').map(Number);
   const logo = new Image();
   logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#111111'));
@@ -902,7 +907,7 @@ function tarifarioDiseno() {
 async function hojasPresupuestoDiseno(d, X, C) {
   const plantilla = (t, datos) => t.replace(/\{(\w+)\}/g, (_, k) => datos[k]);
   await Promise.all(['400 40px Anton', '400 20px "Instrument Sans"', '600 20px "Instrument Sans"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
-  const svgLogo = document.querySelector('.site-header .logo-svg');
+  const svgLogo = document.querySelector('.subnav .logo-svg') || document.querySelector('.site-header .logo-svg'); // el de AIRON Design
   const [, , vw, vh] = svgLogo.getAttribute('viewBox').split(' ').map(Number);
   const logo = new Image();
   logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#111111'));

@@ -105,7 +105,7 @@ ul { padding: 0; list-style: none; }
 .link-arrow:hover, .nav-link:hover { color: var(--hover); }
 
 /* ---------- header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--ink); }
+.site-header { position: sticky; top: 0; z-index: 310; /* arriba de la barra de áreas (300): si no, tapa el menú abierto */ background: var(--bg); border-bottom: 1px solid var(--ink); }
 .header-in { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
 .logo { display: block; color: var(--ink); }
 .logo-svg { display: block; height: auto; }
@@ -1823,10 +1823,10 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .portada-cinta .cinta-marca--denoche { background: #7C3AED; }
 .portada-cinta .cinta-marca--capitales { background: #FF0000; }
 .portada-cinta .cinta-marca--design { background: #F2F0EB; }
-/* El grupo va sobre rojo: portada negra, grupo rojo, AIRON Design y Áreas en negro, Diseño web rojo */
+/* El grupo va sobre rojo, después de la portada negra */
 .carrusel[data-area="grupo"] { --pleno: #FF0000; --pleno-tinta: #111; --pleno-acento: #111; --pleno-sobre-acento: #F2F0EB; --ancho: clamp(280px, 38vw, 560px); }
 .inicio-grupo .carrusel { padding-top: clamp(40px, 5vw, 72px); }
-.inicio-grupo, .design-cabeza { scroll-margin-top: var(--header-h); }
+.inicio-grupo { scroll-margin-top: var(--header-h); }
 .carrusel[data-area="grupo"] .carrusel-info { display: none; }
 .carrusel[data-area="grupo"] .carrusel-item.es-actual { cursor: pointer; }
 .carrusel[data-area="grupo"] .carrusel-item.es-actual .carrusel-tile { outline: 0; }
@@ -1860,16 +1860,6 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .marca-portada--design { background: #F2F0EB; color: #111; }
 .marca-portada--design::after { display: none; }
 .marca-portada--design .marca-portada-ver { background: #111; color: #F2F0EB; }
-/* Cabecera de AIRON Design: separa el grupo del trabajo del estudio */
-.design-cabeza, .inicio-areas { background: #111; }
-.design-cabeza { color: #F2F0EB; padding-top: clamp(56px, 7vw, 104px); }
-.design-cabeza-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 88px); align-items: end; padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid rgb(242 240 235 / .2); }
-.design-cabeza-logo { margin: 0; }
-.logo-design { width: 100%; height: auto; color: #F2F0EB; display: block; }
-.design-cabeza-texto { display: grid; justify-items: start; gap: 16px; }
-.design-cabeza-texto p { margin: 0; line-height: 1.5; color: color-mix(in srgb, #F2F0EB 76%, transparent); }
-.design-cabeza-texto .design-cabeza-lema { font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.25; color: #F2F0EB; text-wrap: balance; }
-@media (max-width: 899px) { .design-cabeza-in { grid-template-columns: 1fr; } }
 @media (max-width: 699px) {
   .carrusel[data-area="grupo"] { --ancho: 84vw; --proporcion: 4 / 5; }
   .marca-portada { padding: 6cqi; }
@@ -1878,7 +1868,10 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .marca-portada-bajada { font-size: 16px; }
   .marca-portada-ver { font-size: 12px; padding: 8px 14px; }
 }
-.portada-inicio .btn .flecha, .design-cabeza .btn .flecha { margin-left: .4em; }
+.btn .flecha:not(.flecha--atras) { margin-left: .4em; }
+.btn .flecha--atras { margin-right: .4em; }
+/* En el inicio el cierre va en crema: el grupo ya es rojo y no se repiten dos plenos iguales seguidos */
+.cta--crema { background: #F2F0EB; color: #111; }
 /* Esquema del grupo: AIRON Group → tres áreas → cinco marcas, unidos por líneas */
 .carrusel[data-area="grupo"] .carrusel-atajos { display: block; padding-top: clamp(28px, 3.4vw, 48px); }
 .esquema { --linea: 2px; --hueco: clamp(16px, 2vw, 32px); --tramo: clamp(22px, 2.2vw, 32px); color: #111; }
@@ -1927,24 +1920,60 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .fundamento .fundamento-titulo { font-weight: 600; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 .fundamento-texto { display: grid; gap: 12px; max-width: 40em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
 @media (max-width: 899px) { .fundamento { grid-template-columns: 1fr; } }
-/* Nosotros: arriba el grupo (con el fundamento y las cinco marcas) y después el estudio */
-.nosotros-grupo .fundamento { color: var(--ink); }
-.nosotros-grupo .page-title { margin-top: 14px; }
-.grupo-lista { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-.grupo-lista li + li { border-left: 1px solid var(--ink); }
-.grupo-lista a { position: relative; display: grid; align-content: start; gap: 4px; height: 100%; padding: 18px 34px 22px 18px; color: inherit; text-decoration: none; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
-.grupo-lista .mono { font-size: 12px; margin-bottom: 14px; }
-.grupo-lista b { font-weight: 600; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.2; }
-.grupo-lista span:not(.mono) { font-size: 15px; line-height: 1.35; opacity: .75; }
-.grupo-lista i { position: absolute; top: 14px; right: 16px; font-style: normal; font-size: 17px; }
-.grupo-lista a:hover { background: var(--ink); color: var(--bg); }
-@media (max-width: 999px) {
-  .grupo-lista { grid-template-columns: 1fr; }
-  .grupo-lista li + li { border-left: 0; border-top: 1px solid var(--ink); }
-  .grupo-lista a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 32px 15px 0; align-items: baseline; }
-  .grupo-lista .mono { grid-area: 1 / 2 / span 2; margin: 0; align-self: center; }
-  .grupo-lista b, .grupo-lista span:not(.mono) { grid-column: 1; }
-  .grupo-lista i { top: 50%; right: 0; translate: 0 -50%; }
-  .grupo-lista a:hover { background: transparent; color: var(--hover); }
-}
 .contacto-marcas { margin-top: 36px; }
+/* ---------- Menú por marcas y barra de AIRON Design (2026-12-19) ----------
+   Arriba van las cinco marcas del grupo. Las que tienen web propia llevan la flecha ↗ (se abren aparte).
+   AIRON Design despliega lo suyo y, adentro, suma una barra negra con su logo y sus páginas. */
+.nav-link--afuera::after { content: '↗' / ''; margin-left: .25em; font-size: .72em; vertical-align: .25em; opacity: .55; transition: opacity var(--dur-micro) var(--ease-out); }
+.nav-link--afuera:hover::after { opacity: 1; }
+.nav-link[aria-current="true"] { font-weight: 600; }
+.nav-grupo { position: relative; display: flex; }
+.subnav-link--herramientas::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: .5em; background: var(--acento); vertical-align: .08em; }
+.subnav-link--herramientas:hover::before { background: currentColor; }
+.subnav { background: #111; color: #F2F0EB; border-bottom: 1px solid rgb(242 240 235 / .22); }
+.subnav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; }
+.subnav-logo { flex: none; display: block; color: #F2F0EB; transition: color var(--dur-micro) var(--ease-out); }
+.subnav-logo:hover, .subnav-logo:focus-visible { color: var(--acento); }
+.subnav-logo:hover .logo-estrella, .subnav-logo:focus-visible .logo-estrella { fill: #F2F0EB; }
+.logo-subnav { width: clamp(104px, 12vw, 158px); transform: translateY(-20%); }
+.subnav-enlaces { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
+.subnav-link { color: inherit; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.subnav .subnav-link { display: inline-flex; align-items: center; min-height: 44px; }
+.subnav .subnav-link:hover { color: #FF5A4F; }
+.subnav .subnav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.subnav a:focus-visible { outline: 2px solid #F2F0EB; outline-offset: 3px; }
+.subnav + main .portada-in { min-height: calc(100svh - var(--header-h) - 61px); }
+@media (min-width: 1100px) {
+  /* Desplegable de AIRON Design: aparece al pasar el mouse o al llegar con el teclado */
+  .nav-grupo { align-items: center; height: var(--header-h); }
+  .nav-link--design::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: .5em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; opacity: .6; }
+  .nav-sub { position: absolute; top: 100%; left: 50%; min-width: 200px; border: solid rgb(242 240 235 / .22); border-width: 0 1px 1px; translate: -50% 0; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), visibility 0s linear var(--dur-micro); }
+  .nav-grupo:hover .nav-sub, .nav-grupo:focus-within .nav-sub { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .nav-sub .subnav-link { display: block; padding: 13px 20px; background: #111; color: #F2F0EB; border-top: 1px solid rgb(242 240 235 / .2); }
+  .nav-sub .subnav-link:first-child { border-top: 3px solid var(--acento); }
+  .nav-sub .subnav-link:hover, .nav-sub .subnav-link:focus-visible { background: var(--acento); color: #111; }
+  .nav-sub .subnav-link[aria-current="page"] { font-weight: 600; }
+}
+@media (min-width: 1500px) { .nav { gap: 34px; } }
+@media (max-width: 1099px) {
+  .menu-open .nav .nav-link { font-size: clamp(34px, 10.4vw, 48px); padding: 15px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+  .menu-open .nav .nav-link--afuera::after { font-family: var(--f-mono); font-size: 20px; margin: 0; vertical-align: 0; opacity: .7; }
+  .menu-open .nav .only-menu.nav-link { display: flex; }
+  .menu-open .nav .nav-link[aria-current="true"] { color: var(--acento); }
+  .menu-open .nav-grupo { display: block; border-bottom: 1px solid var(--linea-oscura); }
+  .menu-open .nav-grupo .nav-link { border-bottom: 0; padding-bottom: 4px; }
+  .nav-sub { display: flex; flex-wrap: wrap; gap: 0 26px; padding-bottom: 10px; }
+  .nav-sub .subnav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; color: var(--sobre-bloque); }
+  .nav-sub .subnav-link[aria-current="page"] { color: var(--acento); }
+  html:not(.js) .nav { flex-wrap: wrap; }
+  html:not(.js) .nav-sub { display: none; }
+}
+@media (max-width: 479px) {
+  .subnav-in { gap: 12px; min-height: 54px; }
+  .logo-subnav { width: clamp(76px, 23vw, 92px); }
+  .subnav-enlaces { gap: clamp(11px, 3.6vw, 16px); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .subnav-enlaces .subnav-link--herramientas::before { display: none; }
+  .subnav-link { font-size: 14px; }
+  .subnav .subnav-link { font-size: 14px; }
+}
+@media (max-width: 379px) { .logo-subnav { width: 70px; } .subnav-enlaces { gap: 10px; } .subnav .subnav-link { font-size: 13px; } }
