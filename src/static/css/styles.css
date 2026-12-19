@@ -1576,6 +1576,8 @@ a:hover .flecha--atras, a:focus-visible .flecha--atras { transform: translateX(-
 .portada-pie { display: grid; justify-items: center; text-align: center; gap: 14px; }
 .portada-lema { margin: 0; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1; font-size: clamp(26px, 3.6vw, 52px); }
 .portada-sub { margin: 0; max-width: 46em; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; color: color-mix(in srgb, #F2F0EB 72%, transparent); }
+/* Las cinco marcas van siempre en su propia línea, debajo de la frase (pedido del usuario 2026-12-19) */
+.portada-marcas { display: block; text-wrap: balance; }
 .portada-botones { justify-content: center; margin-top: 8px; }
 /* Detrás: tres cintas inclinadas con las marcas (logos.json) que corren sin parar, como laion.com.ar.
    Cada cinta tiene los logos dos veces seguidas: al llegar a la mitad vuelve al principio sin que se note. */
