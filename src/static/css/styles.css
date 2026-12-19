@@ -1,4 +1,4 @@
-/* AIRON Group — estilos del sitio */
+/* AIRON Design — estilos del sitio */
 
 /* Tipografías alojadas en el propio sitio (licencia SIL Open Font License) */
 @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-400.woff2') format('woff2'); }
@@ -182,7 +182,7 @@ ul { padding: 0; list-style: none; }
   .menu-open .only-menu { display: block; }
   .menu-open .nav-redes { display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 32px; }
   .menu-open .nav-redes a { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
-  .menu-open body { overflow: hidden; }
+  html.menu-open { overflow: hidden; } /* en html y no en body: si no, la cabecera (con la cruz para cerrar) se iba al abrir el menú a mitad de página */
   /* Sin JavaScript: el menú se muestra como una fila simple */
   html:not(.js) .nav { display: flex; gap: 16px; }
   html:not(.js) .menu-btn { display: none; }
@@ -1029,33 +1029,7 @@ html:not(.js) .calc-salida { display: none; }
 .contacto-privacidad a { color: inherit; text-underline-offset: 3px; }
 .contacto-mas { padding-top: 0; }
 .contacto-mas-grid { display: grid; gap: 48px 40px; }
-/* Contacto del grupo: una fila por marca, toda tocable, que lleva a su propio contacto (2026-12-19) */
-.cm-lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ink); }
-.cm { display: grid; grid-template-columns: 88px minmax(0, 1fr) 44px; gap: 16px; align-items: center; padding-block: 16px; border-top: 1px solid var(--ink); color: inherit; text-decoration: none; }
-.cm-logo { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #000; }
-.cm-logo img { width: 78%; height: 78%; object-fit: contain; }
-.cm-logo--denoche { background: #7C3AED; }
-.cm-logo--capitales { background: #FF0000; }
-.cm-logo--design { background: #F2F0EB; box-shadow: inset 0 0 0 1px rgba(17, 17, 17, .18); }
-.cm-marca { display: grid; gap: 6px; }
-.cm-nombre { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1; font-size: clamp(26px, 3vw, 44px); transition: color var(--dur-micro) var(--ease-out); }
-.cm-que { color: var(--texto-2); line-height: 1.35; font-size: 15px; }
-.cm-destino { font-size: 12px; text-transform: none; letter-spacing: .02em; color: var(--muted); overflow-wrap: anywhere; }
-.cm-ir { display: inline-flex; justify-content: center; align-items: center; gap: .5em; height: 44px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.cm-ir-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.cm:hover .cm-nombre, .cm:focus-visible .cm-nombre { color: var(--hover); }
-.cm:hover .cm-ir, .cm:focus-visible .cm-ir { background: var(--acento); color: var(--sobre-acento); }
-@media (min-width: 700px) {
-  .cm { grid-template-columns: 112px minmax(0, 1fr) 152px; gap: 32px; }
-  .cm-ir-texto { position: static; width: auto; height: auto; clip-path: none; }
-  .cm-que { font-size: 17px; }
-  .cm-destino { font-size: 13px; }
-}
-@media (min-width: 1000px) {
-  .cm { grid-template-columns: 112px minmax(0, 1fr) 152px; gap: 40px; }
-  .cm-marca { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
-  .cm-destino { grid-column: 2; grid-row: 1 / 3; }
-}
+
 @media (max-width: 599px) { .form-contacto { grid-template-columns: minmax(0, 1fr); } .fc-campo { grid-column: 1 / -1; } }
 @media (min-width: 1024px) {
   .contacto-cab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
@@ -1109,7 +1083,6 @@ html:not(.js) .calc-salida { display: none; }
 /* ---------- aparición suave al bajar ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
 .js .reveal.visible { opacity: 1; transform: none; }
-
 
 /* ---------- transiciones entre páginas ---------- */
 @media all {
@@ -1209,7 +1182,6 @@ html:not(.js) .calc-salida { display: none; }
 @media (min-width: 1100px) and (max-width: 1279px) { .logo-header { width: 140px; } .nav { gap: 18px; padding-left: 24px; } }
 /* Formación: logo de la Facultad de Artes y la UNLP en un solo color (toma el color del texto) */
 .formacion-logo { display: block; width: 200px; max-width: 100%; aspect-ratio: 1240 / 240; margin-top: 12px; background: var(--ink); -webkit-mask: url('/img/formacion-fda-unlp.webp') center / contain no-repeat; mask: url('/img/formacion-fda-unlp.webp') center / contain no-repeat; opacity: .85; }
-
 
 /* =========================================================
    Evolución 2026-11: inicio editorial, clientes, fichas y contacto
@@ -1590,53 +1562,7 @@ a:hover .flecha--atras, a:focus-visible .flecha--atras { transform: translateX(-
 .inicio-carrusel--hero .carrusel { padding-top: clamp(20px, 2.5vw, 32px); }
 .inicio-carrusel--hero .carrusel-texto { max-width: 46em; margin-top: 14px; font-size: clamp(16px, 1.4vw, 19px); }
 .carrusel-acciones { margin-top: 18px; }
-/* Luz roja de AIRON que sigue al mouse sobre la portada del inicio (main.js: focoInicio). Va sobre el fondo y detrás del logo. */
-.foco { position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgb(255 0 0 / .18), transparent 60%); }
 
-/* ---------- Portada del inicio (como laion.com.ar): logo grande, frase y botones abajo ---------- */
-.portada-inicio { position: relative; isolation: isolate; overflow: hidden; background: #111; color: #F2F0EB; }
-.portada-in { position: relative; min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding-block: clamp(28px, 4vw, 48px) clamp(32px, 4.5vw, 56px); }
-.portada-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #F2F0EB; }
-.portada-kicker span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: #FF0000; vertical-align: 1px; }
-.portada-logo { margin: 0; display: flex; justify-content: center; }
-.logo-portada { width: min(1180px, 100%); color: #F2F0EB; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .55)); }
-.portada-pie { display: grid; justify-items: center; text-align: center; gap: 14px; }
-.portada-lema { margin: 0; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1; font-size: clamp(26px, 3.6vw, 52px); }
-.portada-sub { margin: 0; max-width: 46em; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; color: color-mix(in srgb, #F2F0EB 72%, transparent); }
-/* Las cinco marcas van siempre en su propia línea, debajo de la frase (pedido del usuario 2026-12-19) */
-.portada-marcas { display: block; text-wrap: balance; }
-.portada-botones { justify-content: center; margin-top: 8px; }
-/* Detrás: tres cintas inclinadas con las marcas (logos.json) que corren sin parar, como laion.com.ar.
-   Cada cinta tiene los logos dos veces seguidas: al llegar a la mitad vuelve al principio sin que se note. */
-.portada-fondo { position: absolute; z-index: -2; inset: -20% -15%; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 1.6vw, 22px);
-  transform: rotate(-7deg); opacity: .26; }
-.portada-cinta { display: flex; gap: clamp(14px, 1.8vw, 26px); padding-right: clamp(14px, 1.8vw, 26px); width: max-content; animation: portada-correr 150s linear infinite; }
-.portada-cinta span { flex: none; width: clamp(190px, 24vw, 380px); aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
-.portada-cinta img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@keyframes portada-correr { to { transform: translateX(-50%); } }
-.portada-inicio::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, rgb(17 17 17 / .2), rgb(17 17 17 / .85) 75%), linear-gradient(to bottom, rgb(17 17 17 / .6), transparent 25%, transparent 70%, #111); }
-/* Marcas rojas en las esquinas */
-.portada-esquina { position: absolute; width: clamp(18px, 2.4vw, 30px); aspect-ratio: 1; border: 0 solid #FF0000; pointer-events: none; }
-.portada-esquina--1 { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
-.portada-esquina--2 { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
-.portada-esquina--3 { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
-.portada-esquina--4 { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
-/* Entrada: el logo aparece y la estrella gira una vez */
-.logo-portada { animation: portada-logo 1.1s var(--ease-out) both; }
-.logo-portada .logo-estrella { transform-box: fill-box; transform-origin: center; animation: portada-estrella 1.4s var(--ease-out) .2s both; }
-.portada-pie { animation: portada-pie .9s var(--ease-out) .45s both; }
-@keyframes portada-logo { from { opacity: 0; transform: scale(.94); } }
-@keyframes portada-estrella { from { opacity: 0; transform: rotate(-180deg) scale(.3); } }
-@keyframes portada-pie { from { opacity: 0; transform: translateY(16px); } }
-@media (max-width: 700px) {
-  .portada-in { min-height: min(720px, calc(100svh - var(--header-h))); }
-  .portada-kicker { flex-direction: column; }
-  .portada-fondo { inset: -10% -40%; }
-  .portada-botones { width: 100%; flex-direction: column; }
-  .portada-botones .btn { width: 100%; }
-}
 .inicio-carrusel #areas, .inicio-carrusel[id] { scroll-margin-top: var(--header-h); }
 @media (max-width: 600px) { .carrusel-acciones .btn { flex: 1 1 auto; } }
 .carrusel[data-area="redes"], .carrusel[data-area="musical"], .carrusel[data-area="web"], .carrusel[data-area="ilustracion"] {
@@ -1844,89 +1770,11 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .herr-carrusel .carrusel-atajos .pill { flex: none; }
 }
 
-/* ---------- AIRON Group (2026-12-19): El grupo, la cinta de la portada y la cabecera de AIRON Design ---------- */
-.en-blanco { filter: invert(1); }
-/* Cinta de la portada: las cinco marcas, cada una sobre su color */
-.portada-cinta--grupo { animation-duration: 90s; }
-.portada-cinta .cinta-marca { display: grid; place-items: center; background: #000; }
-.portada-cinta .cinta-marca img { width: 78%; height: 78%; object-fit: contain; }
-.portada-cinta .cinta-marca--denoche { background: #7C3AED; }
-.portada-cinta .cinta-marca--capitales { background: #FF0000; }
-.portada-cinta .cinta-marca--design { background: #F2F0EB; }
-/* El grupo va sobre rojo, después de la portada negra */
-.carrusel[data-area="grupo"] { --pleno: #FF0000; --pleno-tinta: #111; --pleno-acento: #111; --pleno-sobre-acento: #F2F0EB; --ancho: clamp(280px, 38vw, 560px); }
-.inicio-grupo .carrusel { padding-top: clamp(40px, 5vw, 72px); }
-.inicio-grupo { scroll-margin-top: var(--header-h); }
-.carrusel[data-area="grupo"] .carrusel-info { display: none; }
-.carrusel[data-area="grupo"] .carrusel-item.es-actual { cursor: pointer; }
-.carrusel[data-area="grupo"] .carrusel-item.es-actual .carrusel-tile { outline: 0; }
-.carrusel-tile--marca { container-type: inline-size; background: #000; }
-.carrusel-tile--marca:focus-visible { outline: 3px solid #fff; }
-.carrusel-tile--marca .carrusel-num { display: none; }
-.marca-portada { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 3cqi; padding: 4.6cqi 5cqi; color: #F2F0EB; overflow: hidden; isolation: isolate; }
-.marca-portada::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .6), rgb(0 0 0 / .25) 35%, rgb(0 0 0 / .35) 60%, rgb(0 0 0 / .88)); }
-.marca-portada-top { display: flex; justify-content: space-between; gap: 2cqi; padding-bottom: 2.2cqi; border-bottom: max(1px, .25cqi) solid currentColor; font-size: max(9px, 1.9cqi); letter-spacing: .08em; text-transform: uppercase; }
-.carrusel-tile .marca-portada-fondo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-.carrusel-tile--marca:hover .marca-portada-fondo { transform: scale(1.05); }
-.marca-portada-logo { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
-.carrusel-tile .marca-portada-logo img { width: 74cqi; height: 100%; object-fit: contain; }
-.marca-portada-pie { display: flex; align-items: end; justify-content: space-between; gap: 4cqi; }
-.marca-portada-bajada { font-weight: 600; font-size: max(12px, 3cqi); line-height: 1.25; text-wrap: balance; max-width: 22em; }
-.marca-portada-ver { flex: none; padding: 1.2cqi 2.6cqi; border-radius: 99px; background: #F2F0EB; color: #111; font-size: max(9px, 2cqi); font-weight: 600; white-space: nowrap; transition: background var(--dur-micro), color var(--dur-micro); }
-.carrusel-tile--marca:hover .marca-portada-ver { background: #FF0000; color: #fff; }
-/* Cada marca con su color */
-.marca-portada--denoche .marca-portada-ver { background: #B7FF45; }
-.carrusel-tile--marca:hover .marca-portada--denoche .marca-portada-ver { background: #fff; color: #111; }
-/* CapiTales: marco negro para que la mitad roja no se funda con el fondo rojo de la sección */
-.marca-portada--capitales { background: linear-gradient(to right, #FF0000 38%, #000 38%); box-shadow: inset 0 0 0 1.8cqi #000; }
-.marca-portada--capitales::after { display: none; }
-.carrusel-tile .marca-portada-simbolo { position: absolute; z-index: -1; right: -14cqi; top: 50%; width: 62cqi; height: 62cqi; transform: translateY(-50%); opacity: .12; }
-.carrusel-tile .marca-portada--laionbeats .marca-portada-logo img { width: 50cqi; }
-.marca-portada--laionbeats::after { background: linear-gradient(to bottom, rgb(0 0 0 / .66), rgb(0 0 0 / .45) 55%, rgb(0 0 0 / .88)); }
-/* LAION: la foto va más oscura para que el logo se lea sobre el mural */
-.marca-portada--laion::after { background: linear-gradient(to bottom, rgb(0 0 0 / .72), rgb(0 0 0 / .64) 60%, rgb(0 0 0 / .9)); }
-.carrusel-tile .marca-portada--laion .marca-portada-logo img { width: 54cqi; mix-blend-mode: screen; }
-.marca-portada--capitales .marca-portada-bajada { max-width: 10.5em; }
-.marca-portada--design { background: #F2F0EB; color: #111; }
-.marca-portada--design::after { display: none; }
-.marca-portada--design .marca-portada-ver { background: #111; color: #F2F0EB; }
-@media (max-width: 699px) {
-  .carrusel[data-area="grupo"] { --ancho: 84vw; --proporcion: 4 / 5; }
-  .marca-portada { padding: 6cqi; }
-  .marca-portada-top { font-size: 11px; }
-  .marca-portada-pie { flex-direction: column; align-items: start; }
-  .marca-portada-bajada { font-size: 16px; }
-  .marca-portada-ver { font-size: 12px; padding: 8px 14px; }
-}
 .btn .flecha:not(.flecha--atras) { margin-left: .4em; }
 .btn .flecha--atras { margin-right: .4em; }
-/* En el inicio el cierre va en crema: el grupo ya es rojo y no se repiten dos plenos iguales seguidos */
-.cta--crema { background: #F2F0EB; color: #111; }
-/* Fundamento del grupo: la idea en una frase y, al lado, por qué existe */
-.fundamento { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px clamp(32px, 5vw, 88px); align-items: start; margin-top: clamp(20px, 2.4vw, 34px); color: #111; }
-.fundamento p { margin: 0; }
-.fundamento .fundamento-titulo { font-weight: 600; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-.fundamento-texto { display: grid; gap: 12px; max-width: 40em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
-@media (max-width: 899px) { .fundamento { grid-template-columns: 1fr; } }
-.contacto-marcas { margin-top: 36px; }
-/* ---------- Menú por marcas y barra de AIRON Design (2026-12-19) ----------
-   Arriba van las cinco marcas del grupo, todas con el mismo botón: sin flechas ni desplegable.
-   Adentro de AIRON Design se suma una barra negra con su logo y sus páginas. */
+
+/* ---------- Menú: en el celular, todos los enlaces a la vista (2026-12-19) ---------- */
 .nav-link[aria-current="true"] { font-weight: 600; }
-.subnav-link--herramientas::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: .5em; background: var(--acento); vertical-align: .08em; }
-.subnav-link--herramientas:hover::before { background: currentColor; }
-.subnav { background: #111; color: #F2F0EB; border-bottom: 1px solid rgb(242 240 235 / .22); }
-.subnav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; }
-.subnav-logo { flex: none; display: block; color: #F2F0EB; transition: color var(--dur-micro) var(--ease-out); }
-.subnav-logo:hover, .subnav-logo:focus-visible { color: var(--acento); }
-.subnav-logo:hover .logo-estrella, .subnav-logo:focus-visible .logo-estrella { fill: #F2F0EB; }
-.logo-subnav { width: clamp(104px, 12vw, 158px); transform: translateY(-20%); }
-.subnav-enlaces { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
-.subnav-link { color: inherit; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.subnav .subnav-link { display: inline-flex; align-items: center; min-height: 44px; }
-.subnav .subnav-link:hover { color: #FF5A4F; }
-.subnav .subnav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
-.subnav a:focus-visible { outline: 2px solid #F2F0EB; outline-offset: 3px; }
 @media (min-width: 1500px) { .nav { gap: 34px; } }
 @media (max-width: 1099px) {
   .menu-open .nav .nav-link { font-size: clamp(34px, 10.4vw, 48px); padding: 15px 0 14px; display: flex; align-items: center; }
@@ -1934,19 +1782,9 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .menu-open .nav .nav-link[aria-current="true"] { color: var(--acento); }
   html:not(.js) .nav { flex-wrap: wrap; }
 }
-@media (max-width: 479px) {
-  .subnav-in { gap: 12px; min-height: 54px; }
-  .logo-subnav { width: clamp(76px, 23vw, 92px); }
-  .subnav-enlaces { gap: clamp(11px, 3.6vw, 16px); min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .subnav-enlaces .subnav-link--herramientas::before { display: none; }
-  .subnav-link { font-size: 14px; }
-  .subnav .subnav-link { font-size: 14px; }
-}
-@media (max-width: 379px) { .logo-subnav { width: 70px; } .subnav-enlaces { gap: 10px; } .subnav .subnav-link { font-size: 13px; } }
-.fundamento + .carrusel-escena { margin-top: clamp(30px, 3.6vw, 52px); }
 
 /* ---------- Portada de AIRON Design (2026-12-19) ----------
-   Sobria, para separarla de la del grupo (negra, logo gigante y cinta): fondo claro en los dos modos, texto a la izquierda
+   Sobria, fondo claro en los dos modos, texto a la izquierda
    y tres trabajos en una grilla fija que llega al borde derecho. Sin giros ni efectos de juego (pedido del usuario). */
 .portada-estudio { background: #F2F0EB; color: #111; }
 .pe-texto { display: flex; flex-direction: column; gap: 30px; padding: 26px var(--gutter) 36px; }
@@ -1985,7 +1823,7 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .pe-fotos .pe-foto--1 { aspect-ratio: 2; }
 }
 @media (min-width: 1100px) {
-  .portada-estudio { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(560px, calc(100svh - var(--header-h) - 61px), 860px); }
+  .portada-estudio { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(560px, calc(100svh - var(--header-h)), 860px); }
   .pe-texto { justify-self: end; justify-content: space-between; width: min(100%, 792px); padding: 40px 48px 56px var(--gutter); }
   .pe-frase { gap: 24px; }
   .pe-titulo { font-size: clamp(50px, 4.75vw, 76px); }

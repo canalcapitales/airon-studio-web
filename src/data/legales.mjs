@@ -11,7 +11,7 @@ export const LEGALES = {
     nav: 'Legales',
     verPrivacidad: 'Ver cómo cuidamos tus datos',
     titulo: 'Legales — privacidad, herramientas y derechos de autor',
-    desc: 'Cómo AIRON Group cuida tus datos, las condiciones de uso de las herramientas gratuitas y los derechos de autor de los trabajos publicados.',
+    desc: 'Cómo AIRON Design cuida tus datos, las condiciones de uso de las herramientas gratuitas y los derechos de autor de los trabajos publicados.',
     kicker: 'Legales',
     h1: 'Legales',
     lead: 'Privacidad, uso de las herramientas y derechos de autor, explicados en simple.',
@@ -24,7 +24,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Quiénes somos',
         bloques: [
-          'Este sitio pertenece a <strong>AIRON Group</strong>, un grupo de marcas de Buenos Aires, Argentina, y muestra los trabajos de <strong>AIRON Design</strong> (antes AIRON Studio), su estudio de diseño multimedial. Las demás marcas del grupo (DENOCHE, Laionbeats, CapiTales y LAION) tienen su propio sitio, con sus propias condiciones. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
+          'Este sitio pertenece a <strong>AIRON Design</strong> (antes AIRON Studio), estudio de diseño multimedial de Buenos Aires, Argentina. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
         ],
       },
       {
@@ -89,7 +89,7 @@ export const LEGALES = {
     nav: 'Legal',
     verPrivacidad: 'See how we handle your data',
     titulo: 'Legal — privacy, tools and copyright',
-    desc: 'How AIRON Group handles your data, the terms of use for the free tools and the copyright of the published work.',
+    desc: 'How AIRON Design handles your data, the terms of use for the free tools and the copyright of the published work.',
     kicker: 'Legal',
     h1: 'Legal',
     lead: 'Privacy, tool usage and copyright, explained simply.',
@@ -102,7 +102,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Who we are',
         bloques: [
-          'This site belongs to <strong>AIRON Group</strong>, a group of brands based in Buenos Aires, Argentina, and shows the work of <strong>AIRON Design</strong> (formerly AIRON Studio), its multimedia design studio. The other brands in the group (DENOCHE, Laionbeats, CapiTales and LAION) have their own websites, with their own terms. For any question about these terms, write to us through {contacto}.',
+          'This site belongs to <strong>AIRON Design</strong> (formerly AIRON Studio), a multimedia design studio based in Buenos Aires, Argentina. For any question about these terms, write to us through {contacto}.',
         ],
       },
       {

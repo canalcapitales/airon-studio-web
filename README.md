@@ -1,12 +1,11 @@
-# AIRON Group — Web del grupo y portafolio de AIRON Design
+# AIRON Design — Web y portafolio
 
-Sitio web de AIRON Group (DENOCHE, Laionbeats, CapiTales, LAION y el estudio AIRON Design, antes AIRON Studio): Inicio con el grupo y sus marcas, Contacto y, adentro de AIRON Design (`/design/`), Trabajos (un carrusel por área), una página por proyecto, Murales, Herramientas y Nosotros.
+Sitio web de AIRON Design (antes AIRON Studio): Inicio, Trabajos (un carrusel por área), una página por proyecto, Murales, Herramientas, Nosotros y Contacto. La web de AIRON Group es otro proyecto: `canalcapitales/airon-group-web`.
 
 ## Cómo está organizado
 
 | Archivo / carpeta | Qué es |
 |---|---|
-| `src/data/grupo.json` | **AIRON Group**: las cinco marcas, sus áreas, el fundamento y los textos del grupo, en español e inglés. Imágenes en `src/static/img/grupo/`. |
 | `src/data/proyectos.json` | **La lista de proyectos** en español: títulos, textos, categorías, portadas e imágenes. |
 | `src/data/proyectos.en.json` | **La traducción al inglés** de cada proyecto. |
 | `"previa": 2` (en un proyecto) | Elige qué imagen de la galería aparece al pasar el mouse por su tarjeta (1 = la primera). |
