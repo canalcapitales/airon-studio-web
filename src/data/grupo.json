@@ -1,7 +1,6 @@
 {
   "textos": {
     "es": {
-      "nav": "El grupo",
       "kickers": ["Un grupo · Tres áreas · Cinco marcas", "Buenos Aires · Argentina"],
       "lema": "Entretenimiento, música e imagen",
       "bajada": "AIRON Group reúne cinco marcas con una misma dirección: DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design.",
@@ -17,20 +16,12 @@
         ]
       },
       "area": "Área",
-      "nosotros": [
-        "Cinco marcas de Buenos Aires en tres áreas: entretenimiento, música e imagen",
-        "Empezamos en 2015 como un estudio de diseño. Hoy AIRON Group reúne también una ticketera, un productor musical, un sello discográfico y un artista de murales y graffiti, cada uno con su propia web."
-      ],
-      "verFormado": "Ver cómo está formado →",
       "otras": "Otras marcas del grupo",
       "delGrupo": "Marca del grupo",
       "descripcion": "AIRON Group: cinco marcas de entretenimiento, música e imagen en Buenos Aires. DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design, estudio de diseño.",
-      "marca": "Marca",
-      "visitar": "Visitar",
-      "design": { "lema": "Diseño que construye marcas, ideas y experiencias", "contacto": "Contar un proyecto →" }
+      "marca": "Marca"
     },
     "en": {
-      "nav": "The group",
       "kickers": ["One group · Three areas · Five brands", "Buenos Aires · Argentina"],
       "lema": "Entertainment, music and image",
       "bajada": "AIRON Group brings together five brands under one direction: DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design.",
@@ -46,17 +37,10 @@
         ]
       },
       "area": "Area",
-      "nosotros": [
-        "Five brands from Buenos Aires in three areas: entertainment, music and image",
-        "We started in 2015 as a design studio. Today AIRON Group also includes a ticketing platform, a music producer, a record label and a mural and graffiti artist, each with its own website."
-      ],
-      "verFormado": "See how it is organised →",
       "otras": "Other brands in the group",
       "delGrupo": "Group brand",
       "descripcion": "AIRON Group: five entertainment, music and image brands in Buenos Aires. DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design, a design studio.",
-      "marca": "Brand",
-      "visitar": "Visit",
-      "design": { "lema": "Design that builds brands, ideas and experiences", "contacto": "Tell us about your project →" }
+      "marca": "Brand"
     }
   },
   "marcas": [
@@ -93,7 +77,7 @@
       "rol": { "es": "Estudio de diseño", "en": "Design studio" },
       "area": { "es": "Imagen", "en": "Image" },
       "bajada": { "es": "Identidad de marca, webs, gráfica y motion.", "en": "Brand identity, websites, graphics and motion." },
-      "url": "#design", "logo": "/img/logo-airon-design.svg"
+      "url": "design", "logo": "/img/logo-airon-design.svg"
     }
   ]
 }

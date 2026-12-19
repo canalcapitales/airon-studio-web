@@ -1,6 +1,6 @@
 # AIRON Group — Web del grupo y portafolio de AIRON Design
 
-Sitio web de AIRON Group (DENOCHE, Laionbeats, CapiTales, LAION y el estudio AIRON Design, antes AIRON Studio): Inicio con el grupo y sus marcas, Trabajos del estudio (un carrusel por área), una página por proyecto, Murales, Herramientas, Nosotros y Contacto.
+Sitio web de AIRON Group (DENOCHE, Laionbeats, CapiTales, LAION y el estudio AIRON Design, antes AIRON Studio): Inicio con el grupo y sus marcas, Contacto y, adentro de AIRON Design (`/design/`), Trabajos (un carrusel por área), una página por proyecto, Murales, Herramientas y Nosotros.
 
 ## Cómo está organizado
 
