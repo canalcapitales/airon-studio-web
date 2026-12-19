@@ -1674,7 +1674,7 @@ function inicio(l) {
       <h1 class="portada-logo"><span class="oculto">AIRON Group — ${esc(G.lema)}</span>${logo('logo-portada')}</h1>
       <div class="portada-pie">
         <p class="portada-lema">${esc(G.lema)}</p>
-        <p class="portada-sub">${esc(G.bajada)}</p>
+        <p class="portada-sub">${esc(G.bajada).replace(/: (.+)$/, (_, marcas) => `: <span class="portada-marcas">${marcas.replace('AIRON Design', 'AIRON&nbsp;Design')}</span>`)}</p>
         <div class="btn-row portada-botones">
           <a class="btn btn-accent btn-lg" href="#grupo" data-magnetic>${G.verGrupo}</a>
           <a class="btn btn-outline-claro btn-lg" href="${R.contacto}" data-magnetic>${T.hablemos}</a>
