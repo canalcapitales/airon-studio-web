@@ -453,7 +453,8 @@ ul { padding: 0; list-style: none; }
 @media (max-width: 699px) { .cta-in .btn { width: 100%; } }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--bloque); color: var(--sobre-bloque); }
+/* Negro puro en los dos modos (pedido del usuario 2026-12-19) */
+.site-footer { background: #000; color: var(--sobre-bloque); }
 .site-footer .wrap { display: flex; flex-direction: column; gap: 48px; padding-block: 64px; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .footer-logo { display: block; color: var(--sobre-bloque); }
