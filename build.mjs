@@ -1718,7 +1718,7 @@ function design(l, proyectos) {
     ['GSP Seguridad', 'ploteo-vehicular', 'ploteo', '/img/p/ploteo-vehicular/g02', [640, 1200], [1200, 798]],
     ['AFFUM', 'affum', 'integral', '/img/proyectos/affum/frasco-5', [800, 1600], [1600, 1200]],
     ['Blend David', 'blend-david', 'urbano', '/img/proyectos/blend-david/noche-1', [800, 1600], [1600, 2133]],
-  ].map(([cliente, slug, area, foto, ws, [w, h]], i) => `<a class="pe-foto pe-foto--${i + 1}" href="${hrefP(l, proyectos.find((p) => p.slug === slug), { local: true })}" style="--i:${i}">
+  ].map(([cliente, slug, area, foto, ws, [w, h]], i) => `<a class="pe-foto pe-foto--${i + 1}" href="${hrefP(l, proyectos.find((p) => p.slug === slug), { local: true })}">
         <img src="${foto}-${ws[1]}.webp" srcset="${ws.map((x) => `${foto}-${x}.webp ${x}w`).join(', ')}" sizes="${i ? '(min-width: 1100px) 25vw, 50vw' : '(min-width: 1100px) 50vw, 100vw'}" width="${w}" height="${h}" alt=""${i ? '' : ' fetchpriority="high"'}>
         <span class="pe-dato"><b>${esc(cliente)}</b> ${esc(nombreCat(l, area))}</span>
       </a>`).join('\n      ');
