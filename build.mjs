@@ -1169,8 +1169,8 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   // Menú: las cinco marcas, en el orden de grupo.json. Las cuatro con web propia abren su sitio; AIRON Design
   // despliega lo suyo (en computadora al pasar el mouse; en el celular, siempre a la vista debajo del nombre)
   const menuMarcas = GRUPO.marcas.map((m) => afueraMarca(m)
-    ? `<a class="nav-link nav-link--afuera" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nombre)}</a>`
-    : `<div class="nav-grupo"><a class="nav-link nav-link--design" href="${R.design}"${clave === 'design' ? ' aria-current="page"' : enDesign ? ' aria-current="true"' : ''}>${esc(m.nombre)}</a><div class="nav-sub">${enlacesDesign}</div></div>`)
+    ? `<a class="nav-link" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nombre)}</a>`
+    : `<a class="nav-link" href="${R.design}"${clave === 'design' ? ' aria-current="page"' : enDesign ? ' aria-current="true"' : ''}>${esc(m.nombre)}</a>`)
     .join('\n        ');
   const url = SITIO.url + rutaDe(l, clave, slug);
   const alternas = IDIOMAS.map((x) => `<link rel="alternate" hreflang="${TXT[x].htmlLang}" href="${SITIO.url}${rutaDe(x, clave, slug)}">`).join('\n  ');
