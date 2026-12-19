@@ -1,4 +1,4 @@
-// El formulario de contacto de AIRON Group: revisa lo que llega y arma el correo (2026-11-23).
+// El formulario de contacto de AIRON Design: revisa lo que llega y arma el correo (2026-11-23).
 // Lo usan el Worker de Cloudflare (worker/index.mjs, que lo envía de verdad)
 // y el servidor local (scripts/servidor-local.mjs, que solo lo muestra en la consola).
 // Sin dependencias: el correo se arma a mano (texto plano, UTF-8). Misma lógica que el de Laionbeats.
@@ -60,11 +60,11 @@ export function revisar(datos, para) {
   if (!/^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i.test(correo)) return { ok: false, estado: 400, texto: T.correo, lang };
   if (mensaje.length > 5000) return { ok: false, estado: 400, texto: T.largo, lang };
 
-  const asunto = `${area.asunto} · AIRON Group · ${nombre}`;
+  const asunto = `${area.asunto} · AIRON Design · ${nombre}`;
   const cuerpo = `${mensaje}\n\n—\nNombre: ${nombre}\nCorreo: ${correo}\nÁrea: ${area.asunto} (${area.correo})\nIdioma de la web: ${lang}\nEnviado desde el formulario de aironstudio.com.ar.\n`;
   const id = `${Date.now().toString(36)}.${Math.random().toString(36).slice(2)}@aironstudio.com.ar`;
   const raw = [
-    `From: ${enc('Web de AIRON Group')} <${DE}>`,
+    `From: ${enc('Web de AIRON Design')} <${DE}>`,
     `To: <${para}>`,
     `Reply-To: ${enc(nombre)} <${correo}>`,
     `Subject: ${enc(asunto)}`,
@@ -92,6 +92,6 @@ export function responder(r, pideJson, volver) {
   }
   const T = TEXTOS[r.lang] || TEXTOS.es;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const html = `<!doctype html><html lang="${r.lang || 'es'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AIRON Group</title><p>${esc(r.texto)}</p><p><a href="${esc(destinoSeguro(volver))}">${esc(T.volver)}</a></p></html>`;
+  const html = `<!doctype html><html lang="${r.lang || 'es'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AIRON Design</title><p>${esc(r.texto)}</p><p><a href="${esc(destinoSeguro(volver))}">${esc(T.volver)}</a></p></html>`;
   return new Response(html, { status: r.estado, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }

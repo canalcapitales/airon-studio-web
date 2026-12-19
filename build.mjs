@@ -21,8 +21,8 @@ const anio = new Date().getFullYear();
 
 // Direcciones de cada página en cada idioma
 const RUTAS = {
-  es: { inicio: '/', design: '/design/', proyectos: '/proyectos/', clientes: '/clientes/', murales: '/murales/', tarifarios: '/herramientas/', calculadora: '/calculadora-murales/', tarifarioDiseno: '/tarifario-diseno/', unicode: '/herramientas/textos-unicode/', mayusculas: '/herramientas/mayusculas-minusculas/', png: '/herramientas/convertir-a-png/', estudio: '/nosotros/', contacto: '/contacto/', gracias: '/gracias/', legales: '/legales/' },
-  en: { inicio: '/en/', design: '/en/design/', proyectos: '/en/projects/', clientes: '/en/clients/', murales: '/en/murals/', tarifarios: '/en/tools/', calculadora: '/en/mural-calculator/', tarifarioDiseno: '/en/design-rates/', unicode: '/en/tools/unicode-text/', mayusculas: '/en/tools/case-converter/', png: '/en/tools/png-converter/', estudio: '/en/about/', contacto: '/en/contact/', gracias: '/en/thanks/', legales: '/en/legal/' },
+  es: { inicio: '/', design: '/design/', proyectos: '/proyectos/', clientes: '/clientes/', murales: '/murales/', tarifarios: '/herramientas/', calculadora: '/calculadora-murales/', tarifarioDiseno: '/tarifario-diseno/', unicode: '/herramientas/textos-unicode/', mayusculas: '/herramientas/mayusculas-minusculas/', png: '/herramientas/convertir-a-png/', estudio: '/nosotros/', contacto: '/contacto/', contactoDesign: '/design/contacto/', gracias: '/gracias/', legales: '/legales/' },
+  en: { inicio: '/en/', design: '/en/design/', proyectos: '/en/projects/', clientes: '/en/clients/', murales: '/en/murals/', tarifarios: '/en/tools/', calculadora: '/en/mural-calculator/', tarifarioDiseno: '/en/design-rates/', unicode: '/en/tools/unicode-text/', mayusculas: '/en/tools/case-converter/', png: '/en/tools/png-converter/', estudio: '/en/about/', contacto: '/en/contact/', contactoDesign: '/en/design/contact/', gracias: '/en/thanks/', legales: '/en/legal/' },
 };
 // Un proyecto con "externo" es un sitio publicado: su tarjeta abre la web en otra pestaña y no tiene página propia
 // Los casos con muro (logos, flyers, portadas) tampoco tienen página propia desde 2026-11-21 (pedido del usuario):
@@ -1170,9 +1170,11 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   const marcado = activo === 'murales' ? 'proyectos' : activo;
   const actual = (id) => (marcado === id ? ' aria-current="page"' : '');
   // Todo lo del estudio vive adentro de AIRON Design (pedido del usuario 2026-12-19): esas páginas llevan su barra,
-  // su firma y su imagen para compartir. El resto (inicio, Contacto, Legales) es de AIRON Group.
-  const enDesign = ['design', 'proyectos', 'murales', 'tarifario', 'estudio'].includes(activo);
+  // su firma y su imagen para compartir. El resto (inicio, Contacto de las marcas, Legales) es de AIRON Group.
+  // El botón Contacto lleva al de AIRON Design en sus páginas y, en las del grupo, a elegir la marca (pedido del usuario 2026-12-19)
+  const enDesign = ['design', 'proyectos', 'murales', 'tarifario', 'estudio', 'contactoDesign'].includes(activo);
   const firma = enDesign ? 'AIRON Design' : 'AIRON Group';
+  const idContacto = enDesign ? 'contactoDesign' : 'contacto';
   const tituloCompleto = titulo ? `${titulo} — ${firma}` : `${firma} — ${enDesign ? T.lema : GRUPO.textos[l].lema}`;
   imagen = imagen || `/img/og/${enDesign ? 'design' : 'grupo'}-${l}.jpg`;
   const enlacesDesign = [['proyectos', R.proyectos, T.nav.proyectos], ['estudio', R.estudio, T.nav.estudio], ['tarifario', R.tarifarios, T.tarifarios.nav]]
@@ -1234,7 +1236,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
       <nav id="menu" class="nav" aria-label="${T.navPrincipal}">
         <a class="nav-link only-menu" href="${R.inicio}"${actual('inicio')}>${T.nav.inicio}</a>
         ${menuMarcas}
-        <a class="nav-link nav-cta" href="${R.contacto}"${actual('contacto')}>${T.nav.contacto}</a>
+        <a class="nav-link nav-cta" href="${R[idContacto]}"${actual(idContacto)}>${T.nav.contacto}</a>
         <div class="nav-redes only-menu">${redes()}</div>
       </nav>
       <nav class="idioma mono" aria-label="${T.idiomaAria}">${selector}</nav>
@@ -1307,7 +1309,7 @@ function marquesinaPublicidad(l, variante = '') {
   const T = TXT[l];
   const A = T.publicidad;
   const hoyTexto = new Date().toISOString().slice(0, 10);
-  const contactoPub = `${RUTAS[l].contacto}?tipo=publicidad&mensaje=${encodeURIComponent(A.mensaje)}`;
+  const contactoPub = `${RUTAS[l].contactoDesign}?tipo=publicidad&mensaje=${encodeURIComponent(A.mensaje)}`;
   // Se suma una marca de origen al enlace, así cada sponsor ve en sus estadísticas las visitas que le llegan desde acá
   const conOrigen = (url) => {
     const u = new URL(url);
@@ -1503,7 +1505,7 @@ const visorHTML = (T) => `
     <span class="visor-contador mono" aria-live="polite"></span>
   </dialog>`;
 
-function ctaBloque(l, titulo, href = RUTAS[l].contacto, boton = TXT[l].escribinos, clase = '') {
+function ctaBloque(l, titulo, href = RUTAS[l].contactoDesign, boton = TXT[l].escribinos, clase = '') {
   return `<section class="cta${clase ? ` ${clase}` : ''}">
     <div class="wrap cta-in">
       <h2 class="cta-title">${titulo}</h2>
@@ -1603,7 +1605,7 @@ function disenoWeb(l, proyectos) {
         <div class="web-home-texto">
           <p class="lead">${W.lead}</p>
           <div class="btn-row">
-            <a class="btn btn-accent btn-lg" href="${RUTAS[l].contacto}?tipo=web" data-magnetic>${W.cta}</a>
+            <a class="btn btn-accent btn-lg" href="${RUTAS[l].contactoDesign}?tipo=web" data-magnetic>${W.cta}</a>
             <a class="btn btn-outline-claro btn-lg" href="${enlaceServicio(l, 'web')}">${W.verTodas}</a>
           </div>
         </div>
@@ -1692,7 +1694,7 @@ function inicio(l) {
     </div>
   </section>
 
-  ${ctaBloque(l, T.ctaInicio, undefined, undefined, 'cta--crema')}
+  ${ctaBloque(l, T.ctaInicio, R.contacto, undefined, 'cta--crema')}
 `,
   });
 }
@@ -1810,7 +1812,7 @@ function design(l, proyectos) {
         <p class="pe-bajada">${T.heroLead}</p>
         <div class="btn-row pe-botones">
           <a class="btn btn-accent btn-lg" href="#areas">${T.verProyectos}</a>
-          <a class="btn btn-lg pe-contacto" href="${R.contacto}">${T.hablemos}</a>
+          <a class="btn btn-lg pe-contacto" href="${R.contactoDesign}">${T.hablemos}</a>
         </div>
       </div>
     </div>
@@ -2103,7 +2105,7 @@ function detalle(l, proyectos, p, i) {
     ? p.enlaces.map((b) => `<a class="btn btn-accent btn-lg" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.texto[l])} ↗</a>`).join('')
     : urbano
       ? ''
-      : `<a class="btn btn-accent btn-lg" href="${RUTAS[l].contacto}?tipo=${esc(tipoContacto(p.categorias[0]))}">${esMarca ? T.botonSinBehance : T.botonProyecto}</a>`;
+      : `<a class="btn btn-accent btn-lg" href="${RUTAS[l].contactoDesign}?tipo=${esc(tipoContacto(p.categorias[0]))}">${esMarca ? T.botonSinBehance : T.botonProyecto}</a>`;
   const cierre = urbano ? T.murales.ctaProyecto : p.cta || (esMarca ? T.ctaSinBehance : T.ctaProyectoGeneral);
   const botonMural = urbano ? `<a class="btn btn-dark btn-lg" href="${RUTAS[l].murales}">${T.murales.botonProyecto}</a>` : '';
   // Dónde está el caso: sus áreas, con enlace a cada una (desde 2026-11-21 no hay páginas de clientes)
@@ -2241,7 +2243,7 @@ function calculadora(l, { compartir = false, titulo = true } = {}) {
   return `<section class="seccion ${titulo ? 'seccion--borde' : 'seccion--top'}" id="calculadora">
     <div class="wrap">
       ${cabecera}
-      <form class="calc" data-tarifario="${esc(JSON.stringify(TARIFARIO))}" data-textos="${esc(JSON.stringify(textos))}" data-contacto="${RUTAS[l].contacto}">
+      <form class="calc" data-tarifario="${esc(JSON.stringify(TARIFARIO))}" data-textos="${esc(JSON.stringify(textos))}" data-contacto="${RUTAS[l].contactoDesign}">
         <div class="calc-campos">
           <fieldset class="calc-grupo">
             <legend class="calc-legend">${C.medidas}</legend>
@@ -2295,7 +2297,7 @@ function calculadora(l, { compartir = false, titulo = true } = {}) {
               <button type="button" class="btn btn-outline calc-bajar" data-formato="png">${C.descargarImagen}</button>
             </div>
           </div>
-          <a class="btn btn-accent btn-lg btn-block calc-pedir" href="${RUTAS[l].contacto}?tipo=mural">${C.pedir}</a>
+          <a class="btn btn-accent btn-lg btn-block calc-pedir" href="${RUTAS[l].contactoDesign}?tipo=mural">${C.pedir}</a>
           <p class="nota calc-fuente">${C.fuente}</p>
           <p class="nota calc-sinjs">${C.sinJs}</p>
         </aside>
@@ -2957,23 +2959,63 @@ const ICONOS_CONTACTO = {
 // Las áreas salen de src/data/contacto.mjs (tarjetas, desplegable y asunto del correo).
 // El formulario lo recibe worker/index.mjs (POST /api/contacto) y llega por correo; sin JavaScript también funciona.
 // Los enlaces viejos con ?tipo=… eligen el área (data-tipos, main.js: formulario).
+// Contacto del grupo (pedido del usuario 2026-12-19): cada marca lleva a su propio contacto. Los enlaces y correos
+// salen de «contacto» y «correos» en src/data/grupo.json; los de AIRON Design van a su formulario (contacto, más abajo)
+function contactoMarcas(l) {
+  const C = GRUPO.textos[l].contacto;
+  const filas = GRUPO.marcas.map((m) => {
+    const afuera = typeof m.contacto !== 'string';
+    const href = afuera ? m.contacto[l] : RUTAS[l][m.contacto];
+    const destino = afuera ? ' target="_blank" rel="noopener"' : '';
+    return `<li class="cm">
+          <a class="cm-logo cm-logo--${m.id}" href="${esc(href)}"${destino} tabindex="-1" aria-hidden="true"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''}></a>
+          <div class="cm-marca"><h2 class="cm-nombre">${esc(m.nombre)}</h2><p>${esc(m.bajada[l])}</p></div>
+          <ul class="cm-correos">${m.correos.map((c) => `<li><a href="mailto:${c.correo}"><span>${esc(c[l])}</span><span class="mono">${c.correo}</span></a></li>`).join('')}</ul>
+          <a class="btn btn-dark cm-ir" href="${esc(href)}"${destino} aria-label="${C.de} ${esc(m.nombre)}">${C.ir} ${afuera ? '↗' : '→'}</a>
+        </li>`;
+  }).join('\n        ');
+  return pagina(l, {
+    clave: 'contacto',
+    titulo: C.titulo,
+    activo: 'contacto',
+    descripcion: C.descripcion,
+    datos: { '@type': 'ContactPage', name: `${C.titulo} — AIRON Group`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: TXT[l].htmlLang },
+    cuerpo: `
+  <section class="seccion seccion--top contacto" id="contacto" aria-labelledby="contacto-t" data-contacto-design="${RUTAS[l].contactoDesign}">
+    <div class="wrap">
+      <div class="contacto-cab">
+        <div>
+          <span class="kicker mono">${C.kicker}</span>
+          <h1 class="contacto-titulo" id="contacto-t">${C.titulo}</h1>
+        </div>
+        <p class="lead contacto-intro">${esc(C.intro)}</p>
+      </div>
+      <ul class="cm-lista">
+        ${filas}
+      </ul>
+    </div>
+  </section>
+`,
+  });
+}
+
 function contacto(l) {
   const T = TXT[l];
   const F = T.form;
   const tipos = Object.fromEntries(AREAS_CONTACTO.flatMap((a) => [[a.id, a.id], ...a.tipos.map((t) => [t, a.id])]));
   const tarjetas = AREAS_CONTACTO.map(
-    (a, i) => `<li><a class="area-contacto" data-area="${a.id}" href="mailto:${a.correo}?subject=${encodeURIComponent(`${a.asunto} · AIRON Group`)}">
+    (a, i) => `<li><a class="area-contacto" data-area="${a.id}" href="mailto:${a.correo}?subject=${encodeURIComponent(`${a.asunto} · AIRON Design`)}">
             <span class="mono area-contacto-num">${num(i)}</span>${svgIcono(ICONOS_CONTACTO[a.id] || ICONOS_CONTACTO.consulta, 'area-contacto-ico')}
             <span class="area-contacto-titulo">${esc(a[l])}</span><span class="mono area-contacto-correo">${a.correo}</span>
           </a></li>`
   ).join('\n          ');
   const opciones = AREAS_CONTACTO.map((a) => `<option value="${a.id}">${esc(a[l])}</option>`).join('');
   return pagina(l, {
-    clave: 'contacto',
+    clave: 'contactoDesign',
     titulo: T.contactoTitulo,
-    activo: 'contacto',
+    activo: 'contactoDesign',
     descripcion: T.contactoDesc,
-    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — AIRON Group`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: T.htmlLang },
+    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — AIRON Design`, url: `${SITIO.url}${RUTAS[l].contactoDesign}`, inLanguage: T.htmlLang },
     cuerpo: `
   <section class="seccion seccion--top contacto" id="contacto" aria-labelledby="contacto-t">
     <div class="wrap">
@@ -2990,7 +3032,7 @@ function contacto(l) {
         </ul>
         <form class="form-contacto" method="post" action="/api/contacto" data-form-contacto data-tipos="${esc(JSON.stringify(tipos))}">
           <input type="hidden" name="lang" value="${l}">
-          <input type="hidden" name="volver" value="${RUTAS[l].contacto}">
+          <input type="hidden" name="volver" value="${RUTAS[l].contactoDesign}">
           <div class="form-trampa" aria-hidden="true"><label>${F.noCompletar} <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <p class="fc-campo"><label class="sr-only" for="fc-nombre">${F.nombre}</label><input id="fc-nombre" name="nombre" type="text" placeholder="${F.nombre}" required maxlength="100" autocomplete="name"></p>
           <p class="fc-campo"><label class="sr-only" for="fc-correo">${F.correo}</label><input id="fc-correo" name="correo" type="email" placeholder="${F.correo}" required maxlength="200" autocomplete="email" inputmode="email"></p>
@@ -3013,9 +3055,9 @@ function contacto(l) {
           <a href="${SITIO.linkedin}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="mono">/in/aironstudio ↗</span></a>
           <a href="${SITIO.instagram}" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="mono">@_aironstudio ↗</span></a>
         </nav>
-        <h2 class="kicker mono contacto-marcas">${GRUPO.textos[l].otras}</h2>
-        <nav class="redes-lista" aria-label="${GRUPO.textos[l].otras}">${GRUPO.marcas.filter(afueraMarca).map((m) => `
-          <a href="${esc(m.url)}" target="_blank" rel="noopener"><span>${esc(m.nombre)}</span><span class="mono">${esc(m.url.replace(/^https?:\/\/|\/$/g, ''))} ↗</span></a>`).join('')}
+        <h2 class="kicker mono contacto-marcas">${GRUPO.textos[l].contacto.otra}</h2>
+        <nav class="redes-lista" aria-label="${GRUPO.textos[l].contacto.otra}">
+          <a href="${RUTAS[l].contacto}"><span>${GRUPO.textos[l].contacto.todas}</span><span class="mono">AIRON Group →</span></a>
         </nav>
       </div>
       <div class="contacto-pasos">
@@ -3033,7 +3075,7 @@ function paginaLegales(l) {
   const L = LEGALES[l];
   const R = RUTAS[l];
   const atajos = (t) =>
-    t.replace('{contacto}', `<a href="${R.contacto}">${L.contacto}</a>`).replace('{licencias}', `<a href="/ia/LICENCIAS.txt">${L.licencias}</a>`);
+    t.replace('{contacto}', `<a href="${R.contactoDesign}">${L.contacto}</a>`).replace('{licencias}', `<a href="/ia/LICENCIAS.txt">${L.licencias}</a>`);
   const bloque = (b) => (Array.isArray(b) ? `<ul>${b.map((x) => `<li>${atajos(x)}</li>`).join('')}</ul>` : `<p>${atajos(b)}</p>`);
   const indice = L.secciones.map((s) => `<li><a href="#${s.id}">${esc(s.titulo)}</a></li>`).join('');
   const secciones = L.secciones
@@ -3161,7 +3203,8 @@ for (const l of IDIOMAS) {
     [R.mayusculas, paginaMayusculas(l)],
     [R.png, paginaPng(l)],
     [R.estudio, estudio(l, proyectos)],
-    [R.contacto, contacto(l)],
+    [R.contacto, contactoMarcas(l)],
+    [R.contactoDesign, contacto(l)],
     [R.legales, paginaLegales(l)],
   ];
   for (const [ruta, html] of paginas) {

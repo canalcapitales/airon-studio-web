@@ -1836,6 +1836,9 @@ function tiras() {
 // Se manda sin recargar y avisa ahí mismo si llegó; lo recibe worker/index.mjs (POST /api/contacto).
 // Sin JavaScript también funciona: el envío común lleva a una página mínima, y las tarjetas abren el correo.
 function formulario() {
+  // Los enlaces viejos a /contacto/?tipo=… son del formulario, que desde 2026-12-19 está en AIRON Design
+  const marcas = document.querySelector('[data-contacto-design]');
+  if (marcas && new URLSearchParams(location.search).has('tipo')) { location.replace(marcas.dataset.contactoDesign + location.search); return; }
   const form = document.querySelector('[data-form-contacto]');
   if (!form || !window.fetch || !window.FormData) return;
   const inicio = Date.now();
@@ -1851,7 +1854,7 @@ function formulario() {
     estado.classList.toggle('ok', !!txt && ok);
     estado.classList.toggle('error', !!txt && !ok);
   };
-  // Si se llega desde un enlace como /contacto/?tipo=mural, se elige esa área
+  // Si se llega desde un enlace como /design/contacto/?tipo=mural, se elige esa área
   const q = new URLSearchParams(location.search);
   let tipos = {};
   try { tipos = JSON.parse(form.dataset.tipos || '{}'); } catch {}
