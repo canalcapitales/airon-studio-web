@@ -1983,6 +1983,8 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 @media (hover: hover) {
   .confian-grupo img { filter: grayscale(1); }
   .confian-oscuro img { filter: grayscale(1) brightness(1.45); }
+  .confian-realce-1 img { filter: grayscale(1) brightness(2.6); }
+  .confian-realce-2 img { filter: grayscale(1) brightness(6); }
   .confian-grupo li:hover img { filter: none; }
 }
 @media (min-width: 900px) { .confian-cabeza { grid-template-columns: 1fr 1fr; } }
