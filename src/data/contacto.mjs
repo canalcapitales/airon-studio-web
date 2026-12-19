@@ -1,4 +1,4 @@
-// Áreas de contacto de AIRON Studio (2026-11-23). UNA sola lista: de acá salen las tarjetas
+// Áreas de contacto de AIRON Group (2026-11-23). UNA sola lista: de acá salen las tarjetas
 // de /contacto/, las opciones del desplegable y el asunto de cada correo (worker/contacto.mjs).
 // - id: lo que manda el formulario (campo «area").
 // - correo: la dirección del área (creada en Email Routing de aironstudio.com.ar, reenvía a la casilla del studio).

@@ -1,4 +1,4 @@
-// AIRON Studio — menú de celular, filtros, visor de imágenes, formulario y animaciones
+// AIRON Group — menú de celular, filtros, visor de imágenes, formulario y animaciones
 document.documentElement.classList.add('js');
 
 // Las animaciones se ven siempre, aunque el teléfono tenga «reducir movimiento» o ahorro de batería
@@ -647,7 +647,7 @@ function pdfConImagenes(paginas, titulo) {
     const dibujo = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
     objeto(h + 2, `<< /Length ${dibujo.length} >>\nstream\n${dibujo}\nendstream`);
   });
-  objeto(info, `<< /Title (${titulo}) /Producer (AIRON Studio) >>`);
+  objeto(info, `<< /Title (${titulo}) /Producer (AIRON Design) >>`);
   const xref = largo;
   let fin = `xref\n0 ${info + 1}\n0000000000 65535 f \n`;
   for (let i = 1; i <= info; i++) fin += `${String(pos[i]).padStart(10, '0')} 00000 n \n`;

@@ -1,17 +1,18 @@
-# AIRON Studio — Web portafolio
+# AIRON Group — Web del grupo y portafolio de AIRON Design
 
-Sitio web de AIRON Studio: Inicio, Proyectos (con filtros), una página por proyecto, Clientes (con una página por cliente), Murales, Herramientas, Nosotros y Contacto.
+Sitio web de AIRON Group (DENOCHE, Laionbeats, CapiTales, LAION y el estudio AIRON Design, antes AIRON Studio): Inicio con el grupo y sus marcas, Trabajos del estudio (un carrusel por área), una página por proyecto, Murales, Herramientas, Nosotros y Contacto.
 
 ## Cómo está organizado
 
 | Archivo / carpeta | Qué es |
 |---|---|
+| `src/data/grupo.json` | **AIRON Group**: las cinco marcas, sus áreas, el fundamento y los textos del grupo, en español e inglés. Imágenes en `src/static/img/grupo/`. |
 | `src/data/proyectos.json` | **La lista de proyectos** en español: títulos, textos, categorías, portadas e imágenes. |
 | `src/data/proyectos.en.json` | **La traducción al inglés** de cada proyecto. |
 | `"previa": 2` (en un proyecto) | Elige qué imagen de la galería aparece al pasar el mouse por su tarjeta (1 = la primera). |
 | `src/data/tarifario-diseno.json` | **Valores del Tarifario de diseño** (118 servicios por rubro y tipo de cliente), adaptado con permiso de la Cámara de Diseñadores de Rafaela. |
 | `src/data/legales.mjs` | **Textos de la página Legales** (privacidad, herramientas, derechos de autor) y **preguntas frecuentes de Herramientas**, en español e inglés. Si cambiás algo, actualizá también la fecha `ACTUALIZADO`. |
-| `src/data/logos.json` | **Muro de logos** del proyecto Branding x AIRON Studio: los 25 logos (archivos en `src/static/img/logos/`), con nombre, rubro, grupo para el filtro y, si lo tiene, el proyecto con su caso completo. |
+| `src/data/logos.json` | **Muro de logos** del proyecto Branding x AIRON Design: los 26 logos (archivos en `src/static/img/logos/`), con nombre, rubro, grupo para el filtro y, si lo tiene, el proyecto con su caso completo. |
 | `src/data/publicidad.json` | **Marquesina de publicidad** (en cada herramienta y arriba del pie en el resto, también en el inicio): anunciantes con logo, enlace y fecha de fin. Los logos van en `src/static/img/publicidad/`. Sin anunciantes vigentes, muestra espacios de ejemplo que llevan a Contacto. |
 | `kit-estetica/` | **Kit de estética** para llevar el diseño de la web a otro proyecto: tipografías, colores, componentes y movimientos, con `demo.html` y una guía para Claude Code. No se publica en la web. |
 | `src/data/tarifario-murales.json` | **Valores de la calculadora de murales** (Tarifario Mural): precio por m² según tramo, tipo de cliente y diseño, más boceto, evento y asistencia. |

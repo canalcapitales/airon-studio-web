@@ -1,4 +1,4 @@
-/* AIRON Studio — estilos del sitio */
+/* AIRON Group — estilos del sitio */
 
 /* Tipografías alojadas en el propio sitio (licencia SIL Open Font License) */
 @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-400.woff2') format('woff2'); }
@@ -1140,7 +1140,7 @@ html:not(.js) .calc-salida { display: none; }
   .cursor.oscuro { color: var(--sobre-bloque); }
 }
 
-/* ---------- muro de logos (Branding x AIRON Studio) ---------- */
+/* ---------- muro de logos (Branding x AIRON Design) ---------- */
 .muro-filtros { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 4px 24px; }
 .muro-filtros::-webkit-scrollbar { display: none; }
 .logos-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
@@ -1813,3 +1813,138 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .herr-carrusel .carrusel-atajos::-webkit-scrollbar { display: none; }
   .herr-carrusel .carrusel-atajos .pill { flex: none; }
 }
+
+/* ---------- AIRON Group (2026-12-19): El grupo, la cinta de la portada y la cabecera de AIRON Design ---------- */
+.en-blanco { filter: invert(1); }
+/* Cinta de la portada: las cinco marcas, cada una sobre su color */
+.portada-cinta--grupo { animation-duration: 90s; }
+.portada-cinta .cinta-marca { display: grid; place-items: center; background: #000; }
+.portada-cinta .cinta-marca img { width: 78%; height: 78%; object-fit: contain; }
+.portada-cinta .cinta-marca--denoche { background: #7C3AED; }
+.portada-cinta .cinta-marca--capitales { background: #FF0000; }
+.portada-cinta .cinta-marca--design { background: #F2F0EB; }
+/* El grupo va sobre rojo: portada negra, grupo rojo, AIRON Design y Áreas en negro, Diseño web rojo */
+.carrusel[data-area="grupo"] { --pleno: #FF0000; --pleno-tinta: #111; --pleno-acento: #111; --pleno-sobre-acento: #F2F0EB; --ancho: clamp(280px, 38vw, 560px); }
+.inicio-grupo .carrusel { padding-top: clamp(40px, 5vw, 72px); }
+.inicio-grupo, .design-cabeza { scroll-margin-top: var(--header-h); }
+.carrusel[data-area="grupo"] .carrusel-info { display: none; }
+.carrusel[data-area="grupo"] .carrusel-item.es-actual { cursor: pointer; }
+.carrusel[data-area="grupo"] .carrusel-item.es-actual .carrusel-tile { outline: 0; }
+.carrusel-tile--marca { container-type: inline-size; background: #000; }
+.carrusel-tile--marca:focus-visible { outline: 3px solid #fff; }
+.carrusel-tile--marca .carrusel-num { display: none; }
+.marca-portada { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 3cqi; padding: 4.6cqi 5cqi; color: #F2F0EB; overflow: hidden; isolation: isolate; }
+.marca-portada::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .6), rgb(0 0 0 / .25) 35%, rgb(0 0 0 / .35) 60%, rgb(0 0 0 / .88)); }
+.marca-portada-top { display: flex; justify-content: space-between; gap: 2cqi; padding-bottom: 2.2cqi; border-bottom: max(1px, .25cqi) solid currentColor; font-size: max(9px, 1.9cqi); letter-spacing: .08em; text-transform: uppercase; }
+.carrusel-tile .marca-portada-fondo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.carrusel-tile--marca:hover .marca-portada-fondo { transform: scale(1.05); }
+.marca-portada-logo { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
+.carrusel-tile .marca-portada-logo img { width: 74cqi; height: 100%; object-fit: contain; }
+.marca-portada-pie { display: flex; align-items: end; justify-content: space-between; gap: 4cqi; }
+.marca-portada-bajada { font-weight: 600; font-size: max(12px, 3cqi); line-height: 1.25; text-wrap: balance; max-width: 22em; }
+.marca-portada-ver { flex: none; padding: 1.2cqi 2.6cqi; border-radius: 99px; background: #F2F0EB; color: #111; font-size: max(9px, 2cqi); font-weight: 600; white-space: nowrap; transition: background var(--dur-micro), color var(--dur-micro); }
+.carrusel-tile--marca:hover .marca-portada-ver { background: #FF0000; color: #fff; }
+/* Cada marca con su color */
+.marca-portada--denoche .marca-portada-ver { background: #B7FF45; }
+.carrusel-tile--marca:hover .marca-portada--denoche .marca-portada-ver { background: #fff; color: #111; }
+/* CapiTales: marco negro para que la mitad roja no se funda con el fondo rojo de la sección */
+.marca-portada--capitales { background: linear-gradient(to right, #FF0000 38%, #000 38%); box-shadow: inset 0 0 0 1.8cqi #000; }
+.marca-portada--capitales::after { display: none; }
+.carrusel-tile .marca-portada-simbolo { position: absolute; z-index: -1; right: -14cqi; top: 50%; width: 62cqi; height: 62cqi; transform: translateY(-50%); opacity: .12; }
+.carrusel-tile .marca-portada--laionbeats .marca-portada-logo img { width: 50cqi; }
+.marca-portada--laionbeats::after { background: linear-gradient(to bottom, rgb(0 0 0 / .66), rgb(0 0 0 / .45) 55%, rgb(0 0 0 / .88)); }
+/* LAION: la foto va más oscura para que el logo se lea sobre el mural */
+.marca-portada--laion::after { background: linear-gradient(to bottom, rgb(0 0 0 / .72), rgb(0 0 0 / .64) 60%, rgb(0 0 0 / .9)); }
+.carrusel-tile .marca-portada--laion .marca-portada-logo img { width: 54cqi; mix-blend-mode: screen; }
+.marca-portada--capitales .marca-portada-bajada { max-width: 10.5em; }
+.marca-portada--design { background: #F2F0EB; color: #111; }
+.marca-portada--design::after { display: none; }
+.marca-portada--design .marca-portada-ver { background: #111; color: #F2F0EB; }
+/* Cabecera de AIRON Design: separa el grupo del trabajo del estudio */
+.design-cabeza, .inicio-areas { background: #111; }
+.design-cabeza { color: #F2F0EB; padding-top: clamp(56px, 7vw, 104px); }
+.design-cabeza-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 88px); align-items: end; padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid rgb(242 240 235 / .2); }
+.design-cabeza-logo { margin: 0; }
+.logo-design { width: 100%; height: auto; color: #F2F0EB; display: block; }
+.design-cabeza-texto { display: grid; justify-items: start; gap: 16px; }
+.design-cabeza-texto p { margin: 0; line-height: 1.5; color: color-mix(in srgb, #F2F0EB 76%, transparent); }
+.design-cabeza-texto .design-cabeza-lema { font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.25; color: #F2F0EB; text-wrap: balance; }
+@media (max-width: 899px) { .design-cabeza-in { grid-template-columns: 1fr; } }
+@media (max-width: 699px) {
+  .carrusel[data-area="grupo"] { --ancho: 84vw; --proporcion: 4 / 5; }
+  .marca-portada { padding: 6cqi; }
+  .marca-portada-top { font-size: 11px; }
+  .marca-portada-pie { flex-direction: column; align-items: start; }
+  .marca-portada-bajada { font-size: 16px; }
+  .marca-portada-ver { font-size: 12px; padding: 8px 14px; }
+}
+.portada-inicio .btn .flecha, .design-cabeza .btn .flecha { margin-left: .4em; }
+/* Esquema del grupo: AIRON Group → tres áreas → cinco marcas, unidos por líneas */
+.carrusel[data-area="grupo"] .carrusel-atajos { display: block; padding-top: clamp(28px, 3.4vw, 48px); }
+.esquema { --linea: 2px; --hueco: clamp(16px, 2vw, 32px); --tramo: clamp(22px, 2.2vw, 32px); color: #111; }
+.esquema ul { list-style: none; margin: 0; padding: 0; }
+.esquema-grupo { width: min(100%, 420px); margin-inline: auto; padding: 22px 34px 24px; border-radius: 10px; background: #111; }
+.logo-esquema { display: block; width: 100%; height: auto; color: #F2F0EB; }
+.esquema-areas { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hueco); padding-top: calc(var(--tramo) * 2) !important; }
+/* Del grupo baja una línea, se abre hacia los costados y baja a cada área */
+.esquema-areas::before { content: ''; position: absolute; top: 0; left: calc(50% - var(--linea) / 2); width: var(--linea); height: var(--tramo); background: #111; }
+.esquema-areas::after { content: ''; position: absolute; top: var(--tramo); left: calc((100% - 2 * var(--hueco)) / 6); right: calc((100% - 2 * var(--hueco)) / 6); height: var(--linea); background: #111; }
+.esquema-area { position: relative; }
+.esquema-area::before { content: ''; position: absolute; top: calc(var(--tramo) * -1); left: calc(50% - var(--linea) / 2); width: var(--linea); height: var(--tramo); background: #111; }
+.esquema-area-nombre { display: grid; justify-items: center; gap: 6px; padding: 14px 16px 16px; border: var(--linea) solid #111; border-radius: 10px; text-align: center; }
+.esquema-area-nombre .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.esquema-area-nombre h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 2.4vw, 36px); line-height: 1.1; text-transform: uppercase; }
+.esquema-marcas { display: grid; }
+.esquema-marcas li { position: relative; padding-top: 16px; }
+.esquema-marcas li::before { content: ''; position: absolute; top: 0; left: calc(50% - var(--linea) / 2); width: var(--linea); height: 16px; background: #111; }
+.esquema-marca { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 18px 15px; border-radius: 10px; background: #111; color: #F2F0EB; text-decoration: none; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
+.esquema-marca b { font-weight: 600; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.2; }
+.esquema-marca span { grid-column: 1; font-size: 15px; line-height: 1.35; opacity: .8; }
+.esquema-marca i { grid-area: 1 / 2 / span 2; align-self: center; font-style: normal; font-size: 18px; }
+.esquema-marca:hover { background: #fff; color: #111; }
+.esquema-marca:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* En celular el esquema se lee como un árbol: la línea baja por la izquierda */
+@media (max-width: 699px) {
+  .esquema { --rama: 22px; }
+  .esquema-grupo { width: 100%; padding: 18px 26px 20px; }
+  .esquema-areas { grid-template-columns: 1fr; gap: 0; padding: 0 0 0 var(--rama) !important; }
+  .esquema-areas::before, .esquema-areas::after { display: none; }
+  .esquema-area { padding-top: 20px; }
+  .esquema-area::before { top: 0; left: calc(var(--rama) * -1 + 10px); height: 100%; }
+  .esquema-area:last-child::before { height: 47px; }
+  .esquema-area::after { content: ''; position: absolute; top: 46px; left: calc(var(--rama) * -1 + 10px); width: calc(var(--rama) - 10px); height: var(--linea); background: #111; }
+  .esquema-area-nombre { grid-template-columns: 1fr auto; align-items: center; justify-items: start; min-height: 54px; padding: 8px 16px; text-align: left; }
+  .esquema-area-nombre .mono { order: 2; }
+  .esquema-marcas { padding-left: var(--rama) !important; }
+  .esquema-marcas li { padding-top: 10px; }
+  .esquema-marcas li::before { left: calc(var(--rama) * -1 + 10px); height: 100%; }
+  .esquema-marcas li:last-child::before { height: calc(50% + 6px); }
+  .esquema-marcas li::after { content: ''; position: absolute; top: calc(50% + 4px); left: calc(var(--rama) * -1 + 10px); width: calc(var(--rama) - 10px); height: var(--linea); background: #111; }
+}
+/* Fundamento del grupo: la idea en una frase y, al lado, por qué existe */
+.fundamento { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px clamp(32px, 5vw, 88px); align-items: start; margin-top: clamp(20px, 2.4vw, 34px); color: #111; }
+.fundamento p { margin: 0; }
+.fundamento .fundamento-titulo { font-weight: 600; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+.fundamento-texto { display: grid; gap: 12px; max-width: 40em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
+@media (max-width: 899px) { .fundamento { grid-template-columns: 1fr; } }
+/* Nosotros: arriba el grupo (con el fundamento y las cinco marcas) y después el estudio */
+.nosotros-grupo .fundamento { color: var(--ink); }
+.nosotros-grupo .page-title { margin-top: 14px; }
+.grupo-lista { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.grupo-lista li + li { border-left: 1px solid var(--ink); }
+.grupo-lista a { position: relative; display: grid; align-content: start; gap: 4px; height: 100%; padding: 18px 34px 22px 18px; color: inherit; text-decoration: none; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
+.grupo-lista .mono { font-size: 12px; margin-bottom: 14px; }
+.grupo-lista b { font-weight: 600; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.2; }
+.grupo-lista span:not(.mono) { font-size: 15px; line-height: 1.35; opacity: .75; }
+.grupo-lista i { position: absolute; top: 14px; right: 16px; font-style: normal; font-size: 17px; }
+.grupo-lista a:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 999px) {
+  .grupo-lista { grid-template-columns: 1fr; }
+  .grupo-lista li + li { border-left: 0; border-top: 1px solid var(--ink); }
+  .grupo-lista a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 32px 15px 0; align-items: baseline; }
+  .grupo-lista .mono { grid-area: 1 / 2 / span 2; margin: 0; align-self: center; }
+  .grupo-lista b, .grupo-lista span:not(.mono) { grid-column: 1; }
+  .grupo-lista i { top: 50%; right: 0; translate: 0 -50%; }
+  .grupo-lista a:hover { background: transparent; color: var(--hover); }
+}
+.contacto-marcas { margin-top: 36px; }
