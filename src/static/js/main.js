@@ -1,4 +1,4 @@
-// AIRON Group — menú de celular, filtros, visor de imágenes, formulario y animaciones
+// AIRON Design — menú de celular, filtros, visor de imágenes, formulario y animaciones
 document.documentElement.classList.add('js');
 
 // Las animaciones se ven siempre, aunque el teléfono tenga «reducir movimiento» o ahorro de batería
@@ -11,14 +11,9 @@ const MSG = EN
   ? { abrir: 'Open menu', cerrar: 'Close menu', temaOscuro: 'Switch to dark mode', temaClaro: 'Switch to light mode', enviando: 'Sending…', error: "It could not be sent. Please try again later or reach us on Instagram." }
   : { abrir: 'Abrir menú', cerrar: 'Cerrar menú', temaOscuro: 'Cambiar a modo oscuro', temaClaro: 'Cambiar a modo claro', enviando: 'Enviando…', error: 'No se pudo enviar. Probá de nuevo en un rato o escribinos por Instagram.' };
 
-// Hasta 2026-12-19 las áreas, Diseño web y los muros estaban en el inicio: esos enlaces viejos siguen en AIRON Design
-if (/^\/(en\/)?$/.test(location.pathname) && /^#(design|areas|diseno-web|muro-.+)$/.test(location.hash)) {
-  location.replace(`${location.pathname}design/${location.hash === '#design' ? '' : location.hash}`);
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   // Cada parte arranca por separado: si una falla, las demás siguen funcionando
-  [menu, tema, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, focoInicio, botonesMagneticos].forEach((iniciar) => {
+  [menu, tema, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, botonesMagneticos].forEach((iniciar) => {
     try { iniciar(); } catch (e) { console.error(e); }
   });
 });
@@ -177,27 +172,6 @@ function textosQueSeArman() {
     { threshold: 1 }
   );
   items.forEach((el) => obs.observe(el));
-}
-
-// ----- Luz roja que sigue al mouse en el carrusel de arriba del inicio (.foco) -----
-// Le pasa al CSS la posición del mouse (--mx, --my) una vez por cuadro. Sin mouse queda quieta arriba a la derecha.
-function focoInicio() {
-  const foco = document.querySelector('.foco');
-  if (!foco || !matchMedia('(pointer: fine)').matches || MOVIMIENTO_REDUCIDO) return;
-  const zona = foco.parentElement;
-  let x = 0, y = 0, pendiente = false;
-  zona.addEventListener('pointermove', (e) => {
-    x = e.clientX;
-    y = e.clientY;
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(() => {
-      pendiente = false;
-      const r = foco.getBoundingClientRect();
-      foco.style.setProperty('--mx', `${x - r.left}px`);
-      foco.style.setProperty('--my', `${y - r.top}px`);
-    });
-  });
 }
 
 // ----- Botones magnéticos: los que tienen data-magnetic se acercan un poco al mouse y vuelven al salir -----
@@ -454,7 +428,7 @@ function bajarArchivo(blob, nombre) {
 // Si el contenido no entra, se vuelve a dibujar un poco más chico.
 async function dibujarPresupuesto(d, X) {
   await Promise.all(['400 40px Anton', '400 20px "Instrument Sans"', '600 20px "Instrument Sans"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
-  const svgLogo = document.querySelector('.subnav .logo-svg') || document.querySelector('.site-header .logo-svg'); // el de AIRON Design
+  const svgLogo = document.querySelector('.site-header .logo-svg');
   const [, , vw, vh] = svgLogo.getAttribute('viewBox').split(' ').map(Number);
   const logo = new Image();
   logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#111111'));
@@ -907,7 +881,7 @@ function tarifarioDiseno() {
 async function hojasPresupuestoDiseno(d, X, C) {
   const plantilla = (t, datos) => t.replace(/\{(\w+)\}/g, (_, k) => datos[k]);
   await Promise.all(['400 40px Anton', '400 20px "Instrument Sans"', '600 20px "Instrument Sans"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
-  const svgLogo = document.querySelector('.subnav .logo-svg') || document.querySelector('.site-header .logo-svg'); // el de AIRON Design
+  const svgLogo = document.querySelector('.site-header .logo-svg');
   const [, , vw, vh] = svgLogo.getAttribute('viewBox').split(' ').map(Number);
   const logo = new Image();
   logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#111111'));
@@ -1836,9 +1810,6 @@ function tiras() {
 // Se manda sin recargar y avisa ahí mismo si llegó; lo recibe worker/index.mjs (POST /api/contacto).
 // Sin JavaScript también funciona: el envío común lleva a una página mínima, y las tarjetas abren el correo.
 function formulario() {
-  // Los enlaces viejos a /contacto/?tipo=… son del formulario, que desde 2026-12-19 está en AIRON Design
-  const marcas = document.querySelector('[data-contacto-design]');
-  if (marcas && new URLSearchParams(location.search).has('tipo')) { location.replace(marcas.dataset.contactoDesign + location.search); return; }
   const form = document.querySelector('[data-form-contacto]');
   if (!form || !window.fetch || !window.FormData) return;
   const inicio = Date.now();
@@ -1854,7 +1825,7 @@ function formulario() {
     estado.classList.toggle('ok', !!txt && ok);
     estado.classList.toggle('error', !!txt && !ok);
   };
-  // Si se llega desde un enlace como /design/contacto/?tipo=mural, se elige esa área
+  // Si se llega desde un enlace como /contacto/?tipo=mural, se elige esa área
   const q = new URLSearchParams(location.search);
   let tipos = {};
   try { tipos = JSON.parse(form.dataset.tipos || '{}'); } catch {}

@@ -15,7 +15,7 @@
     { "id": "maria-rasgido", "nombre": "María Rasgido Propiedades", "grupo": "inmobiliarias", "rubro": { "es": "Inmobiliaria", "en": "Real estate agency" }, "logo": "/img/logos/maria-rasgido.svg", "fondo": "claro", "casos": ["redes-para-marcas"] },
     { "id": "surcipres", "nombre": "Surcipres", "grupo": "empresas", "casos": ["redes-para-marcas"] },
     { "id": "rac3-design", "nombre": "Rac3 Design", "grupo": "creativos", "rubro": { "es": "Estudio de diseño", "en": "Design studio" }, "logo": "/img/logos/rac3-design.svg", "fondo": "claro", "casos": ["redes-para-marcas"] },
-    { "id": "laionbeats", "nombre": "Laionbeats", "delGrupo": true, "grupo": "musica", "rubro": { "es": "Productor musical", "en": "Music producer" }, "logo": "/img/logos/laionbeats.webp", "fondo": "oscuro", "casos": ["spotify-covers", "redes-para-marcas", "portadas", "flyers", "web-laionbeats"] },
+    { "id": "laionbeats", "nombre": "Laionbeats", "grupo": "musica", "rubro": { "es": "Productor musical", "en": "Music producer" }, "logo": "/img/logos/laionbeats.webp", "fondo": "oscuro", "casos": ["spotify-covers", "redes-para-marcas", "portadas", "flyers", "web-laionbeats"] },
     { "id": "franqui-quiroga", "nombre": "Franqui Quiroga", "grupo": "musica", "rubro": { "es": "Artista", "en": "Artist" }, "logo": "/img/logos/franqui-quiroga.svg", "fondo": "claro", "casos": ["spotify-covers"] },
     { "id": "intekno", "nombre": "Intekno", "grupo": "musica", "rubro": { "es": "Fiestas electrónicas", "en": "Electronic music events" }, "casos": ["flyers"] },
     { "id": "tkno-radio", "nombre": "TKNO Radio", "grupo": "musica", "rubro": { "es": "Radio online", "en": "Online radio" }, "casos": ["flyers"] },

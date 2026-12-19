@@ -1,4 +1,4 @@
-// Genera el sitio estático de AIRON Group (el grupo y su estudio, AIRON Design) en la carpeta dist/, en español (/) e inglés (/en/).
+// Genera el sitio estático de AIRON Design en la carpeta dist/, en español (/) e inglés (/en/).
 // Uso: node build.mjs   (no necesita instalar nada)
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, renameSync } from 'node:fs';
@@ -21,8 +21,8 @@ const anio = new Date().getFullYear();
 
 // Direcciones de cada página en cada idioma
 const RUTAS = {
-  es: { inicio: '/', design: '/design/', proyectos: '/proyectos/', clientes: '/clientes/', murales: '/murales/', tarifarios: '/herramientas/', calculadora: '/calculadora-murales/', tarifarioDiseno: '/tarifario-diseno/', unicode: '/herramientas/textos-unicode/', mayusculas: '/herramientas/mayusculas-minusculas/', png: '/herramientas/convertir-a-png/', estudio: '/nosotros/', contacto: '/contacto/', contactoDesign: '/design/contacto/', gracias: '/gracias/', legales: '/legales/' },
-  en: { inicio: '/en/', design: '/en/design/', proyectos: '/en/projects/', clientes: '/en/clients/', murales: '/en/murals/', tarifarios: '/en/tools/', calculadora: '/en/mural-calculator/', tarifarioDiseno: '/en/design-rates/', unicode: '/en/tools/unicode-text/', mayusculas: '/en/tools/case-converter/', png: '/en/tools/png-converter/', estudio: '/en/about/', contacto: '/en/contact/', contactoDesign: '/en/design/contact/', gracias: '/en/thanks/', legales: '/en/legal/' },
+  es: { inicio: '/', proyectos: '/proyectos/', clientes: '/clientes/', murales: '/murales/', tarifarios: '/herramientas/', calculadora: '/calculadora-murales/', tarifarioDiseno: '/tarifario-diseno/', unicode: '/herramientas/textos-unicode/', mayusculas: '/herramientas/mayusculas-minusculas/', png: '/herramientas/convertir-a-png/', estudio: '/nosotros/', contacto: '/contacto/', gracias: '/gracias/', legales: '/legales/' },
+  en: { inicio: '/en/', proyectos: '/en/projects/', clientes: '/en/clients/', murales: '/en/murals/', tarifarios: '/en/tools/', calculadora: '/en/mural-calculator/', tarifarioDiseno: '/en/design-rates/', unicode: '/en/tools/unicode-text/', mayusculas: '/en/tools/case-converter/', png: '/en/tools/png-converter/', estudio: '/en/about/', contacto: '/en/contact/', gracias: '/en/thanks/', legales: '/en/legal/' },
 };
 // Un proyecto con "externo" es un sitio publicado: su tarjeta abre la web en otra pestaña y no tiene página propia
 // Los casos con muro (logos, flyers, portadas) tampoco tienen página propia desde 2026-11-21 (pedido del usuario):
@@ -31,8 +31,6 @@ const esMuro = (p) => !!(p.muroLogos || p.muro);
 const anclaMuro = (p) => `muro-${p.slug}`;
 const hrefP = (l, p, { local = false } = {}) =>
   p.externo || (esMuro(p) ? `${local ? '' : RUTAS[l].proyectos}#${anclaMuro(p)}` : rutaDe(l, 'proyecto', p.slug));
-// Las webs de las marcas del grupo ("delGrupo" en proyectos.json) lo dicen en su bajada: no son trabajos para clientes
-const conGrupo = (l, p) => (p.delGrupo ? `${p.subtitulo} · ${GRUPO.textos[l].delGrupo}` : p.subtitulo);
 const abreAfuera = (p) => (p.externo ? ' target="_blank" rel="noopener"' : '');
 const cursorP = (l, p) => (p.externo ? (l === 'es' ? 'Visitar ↗' : 'Visit ↗') : TXT[l].verCursor);
 const rutaDe = (l, clave, slug) =>
@@ -47,7 +45,7 @@ const TXT = {
     portadaAria: 'Trabajos del estudio',
     descripcion: 'Estudio de diseño multimedial en Buenos Aires desde 2015. Branding, diseño gráfico, diseño web, gráfica musical, motion, arte urbano y fotografía analógica.',
     heroKicker: ['Estudio de diseño multimedial', 'Buenos Aires · desde 2015'],
-    saltar: 'Saltar al contenido', inicioAria: 'AIRON Group — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
+    saltar: 'Saltar al contenido', inicioAria: 'AIRON Design — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
     nav: { inicio: 'Inicio', proyectos: 'Trabajos', web: 'Diseño web', clientes: 'Clientes', estudio: 'Nosotros', contacto: 'Contacto' },
     // Sección Diseño web de AIRON Design (#diseno-web): muestra las webs publicadas y lleva al formulario con "web" elegido
     confian: {
@@ -436,7 +434,7 @@ const TXT = {
     descProyecto: (cats) => `${cats} por AIRON Design, estudio de diseño multimedial en Buenos Aires.`,
     visor: { aria: 'Visor de imágenes', cerrar: 'Cerrar', ant: 'Imagen anterior', sig: 'Imagen siguiente' },
     estudioTitulo: 'Nosotros', elEstudio: 'Nosotros · AIRON Design', estudioH1: 'Diseño con mirada integral',
-    estudioDesc: 'AIRON Design, el estudio de AIRON Group, trabaja desde 2015 en Buenos Aires. Lo dirige Matías González, con diseñadores, programadores y muralistas.',
+    estudioDesc: 'AIRON Design es un estudio de diseño multimedial que trabaja desde 2015 en Buenos Aires. Lo dirige Matías González, con diseñadores, programadores y muralistas.',
     cargoEstudio: 'Fundador y director del estudio',
     equipoKicker: 'Equipo',
     equipoTitulo: 'Un equipo para cada proyecto',
@@ -455,7 +453,7 @@ const TXT = {
       ['Producción gráfica', 'Coordinación de imprenta, ploteo y cartelería para que todo salga igual que en pantalla.'],
     ],
     estudioTextos: [
-      `AIRON Design es el estudio de diseño multimedial de AIRON Group. Nació en ${FUNDACION} como AIRON Studio, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
+      `AIRON Design es un estudio de diseño multimedial. Nació en ${FUNDACION} como AIRON Studio, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
       'Desarrollamos proyectos que combinan estrategia, diseño y comunicación, creando identidades y experiencias visuales capaces de conectar marcas con sus públicos.',
       'Trabajamos en la intersección entre branding, diseño gráfico, diseño web, comunicación digital, arte urbano y fotografía analógica, con una mirada integral, contemporánea y experimental.',
     ],
@@ -529,7 +527,7 @@ const TXT = {
     portadaAria: 'Work by the studio',
     descripcion: 'Multimedia design studio based in Buenos Aires since 2015. Branding, graphic design, web design, music artwork, motion, street art and analog photography.',
     heroKicker: ['Multimedia design studio', 'Buenos Aires · since 2015'],
-    saltar: 'Skip to content', inicioAria: 'AIRON Group — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
+    saltar: 'Skip to content', inicioAria: 'AIRON Design — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
     nav: { inicio: 'Home', proyectos: 'Work', web: 'Web design', clientes: 'Clients', estudio: 'About us', contacto: 'Contact' },
     confian: {
       kicker: 'Clients', titulo: 'Who trusts us',
@@ -916,7 +914,7 @@ const TXT = {
     descProyecto: (cats) => `${cats} by AIRON Design, a multimedia design studio based in Buenos Aires.`,
     visor: { aria: 'Image viewer', cerrar: 'Close', ant: 'Previous image', sig: 'Next image' },
     estudioTitulo: 'About us', elEstudio: 'About us · AIRON Design', estudioH1: 'Design with an all-round vision',
-    estudioDesc: 'AIRON Design, the studio of AIRON Group, was founded in 2015 in Buenos Aires. It is led by Matías González, with designers, developers and muralists.',
+    estudioDesc: 'AIRON Design is a multimedia design studio founded in 2015 in Buenos Aires. It is led by Matías González, with designers, developers and muralists.',
     cargoEstudio: 'Founder and studio director',
     equipoKicker: 'Team',
     equipoTitulo: 'A team for every project',
@@ -935,7 +933,7 @@ const TXT = {
       ['Print production', 'We coordinate printing, vinyl and signage so everything turns out just like on screen.'],
     ],
     estudioTextos: [
-      `AIRON Design is the multimedia design studio of AIRON Group. It was founded in ${FUNDACION} as AIRON Studio, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
+      `AIRON Design is a multimedia design studio. It was founded in ${FUNDACION} as AIRON Studio, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
       'We develop projects that combine strategy, design and communication, creating identities and visual experiences that connect brands with their audiences.',
       'We work where branding, graphic design, web design, digital communication, street art and analog photography meet, with an all-round, contemporary and experimental approach.',
     ],
@@ -1102,15 +1100,12 @@ const conTilde = (h) => h.replace(/<h1 class="(page-title|proyecto-title|hero-ti
   /[ÁÉÍÓÚÑáéíóúñ]/.test(txt.replace(/<[^>]+>/g, '')) ? `<h1 class="${c}${r} con-tilde"${at}>${txt}</h1>` : m);
 
 // Logo en línea: las letras toman el color del texto y la estrella usa el color de acento.
-// AIRON Group (2026-12-19): el grupo reúne cinco marcas y el estudio pasa a ser AIRON Design. Datos en src/data/grupo.json
-const GRUPO = JSON.parse(readFileSync('src/data/grupo.json', 'utf8'));
 const leerLogo = (archivo) => readFileSync(`src/static/img/${archivo}.svg`, 'utf8')
   .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"')
   .replace(/ xmlns="[^"]+"/, '')
   .replace(/\n/g, '');
-const LOGO_SVG = leerLogo('logo-airon-group');
-const LOGO_DESIGN = leerLogo('logo-airon-design');
-const logo = (clase, svg = LOGO_SVG) => svg.replace('<svg', `<svg class="logo-svg ${clase}"`);
+const LOGO_SVG = leerLogo('logo-airon-design');
+const logo = (clase) => LOGO_SVG.replace('<svg', `<svg class="logo-svg ${clase}"`);
 
 const ICONOS_MENU =
   '<svg class="i-abrir" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="17" y2="7"/><line x1="3" y1="13" x2="17" y2="13"/></svg>' +
@@ -1131,32 +1126,13 @@ const organizacion = (l) => ({
   '@id': `${SITIO.url}/#estudio`,
   name: 'AIRON Design',
   alternateName: 'AIRON Studio', // el nombre hasta diciembre de 2026: ayuda a que lo sigan encontrando
-  parentOrganization: { '@id': `${SITIO.url}/#grupo` },
-  url: `${SITIO.url}${RUTAS[l].design}`,
+  url: `${SITIO.url}${RUTAS[l].inicio}`,
   description: TXT[l].descripcion,
   foundingDate: String(FUNDACION),
   logo: `${SITIO.url}/img/logo-airon-design.svg`,
   founder: { '@type': 'Person', name: 'Matías González', jobTitle: TXT[l].cargo, image: `${SITIO.url}/img/foto-perfil-1080.webp` },
   address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
   sameAs: [SITIO.linkedin, SITIO.instagram],
-});
-
-// Cada marca lleva a su web; AIRON Design, a su sección dentro de esta (RUTAS.design)
-const afueraMarca = (m) => m.url.startsWith('http');
-const urlMarca = (l, m) => (afueraMarca(m) ? m.url : RUTAS[l][m.url]);
-const targetMarca = (m) => (afueraMarca(m) ? ' target="_blank" rel="noopener"' : '');
-
-// AIRON Group para los buscadores: el grupo y sus marcas (nombre comercial, no una sociedad)
-const organizacionGrupo = (l) => ({
-  '@type': 'Organization',
-  '@id': `${SITIO.url}/#grupo`,
-  name: 'AIRON Group',
-  url: `${SITIO.url}${RUTAS[l].inicio}`,
-  description: GRUPO.textos[l].descripcion,
-  slogan: GRUPO.textos[l].fundamento.titulo,
-  logo: `${SITIO.url}/img/logo-airon-group.svg`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
-  brand: GRUPO.marcas.map((m) => ({ '@type': 'Brand', name: m.nombre, description: m.bajada[l], url: absoluta(urlMarca(l, m)) })),
 });
 
 // Archivos con "huella" en el nombre: el navegador los guarda y solo los vuelve a bajar si cambian.
@@ -1169,23 +1145,8 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   // Murales no está en el menú: desde esa página se marca Trabajos
   const marcado = activo === 'murales' ? 'proyectos' : activo;
   const actual = (id) => (marcado === id ? ' aria-current="page"' : '');
-  // Todo lo del estudio vive adentro de AIRON Design (pedido del usuario 2026-12-19): esas páginas llevan su barra,
-  // su firma y su imagen para compartir. El resto (inicio, Contacto de las marcas, Legales) es de AIRON Group.
-  // El botón Contacto lleva al de AIRON Design en sus páginas y, en las del grupo, a elegir la marca (pedido del usuario 2026-12-19)
-  const enDesign = ['design', 'proyectos', 'murales', 'tarifario', 'estudio', 'contactoDesign'].includes(activo);
-  const firma = enDesign ? 'AIRON Design' : 'AIRON Group';
-  const idContacto = enDesign ? 'contactoDesign' : 'contacto';
-  const tituloCompleto = titulo ? `${titulo} — ${firma}` : `${firma} — ${enDesign ? T.lema : GRUPO.textos[l].lema}`;
-  imagen = imagen || `/img/og/${enDesign ? 'design' : 'grupo'}-${l}.jpg`;
-  const enlacesDesign = [['proyectos', R.proyectos, T.nav.proyectos], ['estudio', R.estudio, T.nav.estudio], ['tarifario', R.tarifarios, T.tarifarios.nav]]
-    .map(([id, href, nombre]) => `<a class="subnav-link${id === 'tarifario' ? ' subnav-link--herramientas' : ''}" href="${href}"${actual(id)}>${nombre}</a>`)
-    .join('');
-  // Menú: las cinco marcas, en el orden de grupo.json. Las cuatro con web propia abren su sitio; AIRON Design
-  // despliega lo suyo (en computadora al pasar el mouse; en el celular, siempre a la vista debajo del nombre)
-  const menuMarcas = GRUPO.marcas.map((m) => afueraMarca(m)
-    ? `<a class="nav-link" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nombre)}</a>`
-    : `<a class="nav-link" href="${R.design}"${clave === 'design' ? ' aria-current="page"' : enDesign ? ' aria-current="true"' : ''}>${esc(m.nombre)}</a>`)
-    .join('\n        ');
+  const tituloCompleto = titulo ? `${titulo} — AIRON Design` : `AIRON Design — ${T.lema}`;
+  imagen = imagen || `/img/og/design-${l}.jpg`;
   const url = SITIO.url + rutaDe(l, clave, slug);
   const alternas = IDIOMAS.map((x) => `<link rel="alternate" hreflang="${TXT[x].htmlLang}" href="${SITIO.url}${rutaDe(x, clave, slug)}">`).join('\n  ');
   const selector = IDIOMAS.map(
@@ -1193,7 +1154,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
       `<a href="${rutaDe(x, clave, slug)}" hreflang="${TXT[x].htmlLang}" lang="${TXT[x].htmlLang}" title="${TXT[x].nombreIdioma}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`
   ).join('<span aria-hidden="true">/</span>');
   imagen = absoluta(imagen);
-  descripcion = descripcion || GRUPO.textos[l].descripcion;
+  descripcion = descripcion || T.descripcion;
   const jsonld = datos ? `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...datos })}</script>` : '';
   return `<!doctype html>
 <html lang="${T.htmlLang}">
@@ -1209,7 +1170,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${T.ogLocale}">
-  <meta property="og:site_name" content="AIRON Group">
+  <meta property="og:site_name" content="AIRON Design">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(tituloCompleto)}">
   <meta property="og:description" content="${esc(descripcion)}">
@@ -1235,21 +1196,17 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
       <a class="logo" href="${R.inicio}" aria-label="${T.inicioAria}">${logo('logo-header')}</a>
       <nav id="menu" class="nav" aria-label="${T.navPrincipal}">
         <a class="nav-link only-menu" href="${R.inicio}"${actual('inicio')}>${T.nav.inicio}</a>
-        ${menuMarcas}
-        <a class="nav-link nav-cta" href="${R[idContacto]}"${actual(idContacto)}>${T.nav.contacto}</a>
+        <a class="nav-link" href="${R.proyectos}"${actual('proyectos')}>${T.nav.proyectos}</a>
+        <a class="nav-link" href="${R.estudio}"${actual('estudio')}>${T.nav.estudio}</a>
+        <a class="nav-link nav-tarifario" href="${R.tarifarios}"${actual('tarifario')}>${T.tarifarios.nav}</a>
+        <a class="nav-link nav-cta" href="${R.contacto}"${actual('contacto')}>${T.nav.contacto}</a>
         <div class="nav-redes only-menu">${redes()}</div>
       </nav>
       <nav class="idioma mono" aria-label="${T.idiomaAria}">${selector}</nav>
       <button class="tema-btn" type="button" aria-label="${T.temaOscuro}" title="${T.temaOscuro}">${ICONOS_TEMA}</button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="${T.abrirMenu}">${ICONOS_MENU}</button>
     </div>
-  </header>${enDesign ? `
-  <div class="subnav">
-    <div class="wrap subnav-in">
-      <a class="subnav-logo" href="${R.design}" aria-label="AIRON Design"${actual('design')}>${logo('logo-subnav', LOGO_DESIGN)}</a>
-      <nav class="subnav-enlaces" aria-label="AIRON Design">${enlacesDesign}</nav>
-    </div>
-  </div>` : ''}
+  </header>
   <main id="contenido">
 ${cuerpo}
   </main>
@@ -1261,8 +1218,8 @@ ${publicidadEnPie ? marquesinaPublicidad(l) : ''}
         <nav class="footer-redes" aria-label="${T.redes}">${redes()}</nav>
       </div>
       <div class="footer-bottom mono">
-        <span>© ${anio} AIRON Group · ${T.pie[0]}</span>
-        <span class="footer-legal"><a href="${R.legales}"${actual('legales')}>${LEGALES[l].nav}</a><span aria-hidden="true">·</span><span>${enDesign ? T.pie[1] : esc(GRUPO.textos[l].lema)}</span></span>
+        <span>© ${anio} AIRON Design · ${T.pie[0]}</span>
+        <span class="footer-legal"><a href="${R.legales}"${actual('legales')}>${LEGALES[l].nav}</a><span aria-hidden="true">·</span><span>${T.pie[1]}</span></span>
       </div>
     </div>
   </footer>
@@ -1309,7 +1266,7 @@ function marquesinaPublicidad(l, variante = '') {
   const T = TXT[l];
   const A = T.publicidad;
   const hoyTexto = new Date().toISOString().slice(0, 10);
-  const contactoPub = `${RUTAS[l].contactoDesign}?tipo=publicidad&mensaje=${encodeURIComponent(A.mensaje)}`;
+  const contactoPub = `${RUTAS[l].contacto}?tipo=publicidad&mensaje=${encodeURIComponent(A.mensaje)}`;
   // Se suma una marca de origen al enlace, así cada sponsor ve en sus estadísticas las visitas que le llegan desde acá
   const conOrigen = (url) => {
     const u = new URL(url);
@@ -1505,7 +1462,7 @@ const visorHTML = (T) => `
     <span class="visor-contador mono" aria-live="polite"></span>
   </dialog>`;
 
-function ctaBloque(l, titulo, href = RUTAS[l].contactoDesign, boton = TXT[l].escribinos, clase = '') {
+function ctaBloque(l, titulo, href = RUTAS[l].contacto, boton = TXT[l].escribinos, clase = '') {
   return `<section class="cta${clase ? ` ${clase}` : ''}">
     <div class="wrap cta-in">
       <h2 class="cta-title">${titulo}</h2>
@@ -1585,7 +1542,7 @@ function disenoWeb(l, proyectos) {
     .map((p, i) => `<li><button class="vitrina-item${i === 0 ? ' activo' : ''}" type="button" data-i="${i}" aria-pressed="${i === 0}">
             <span class="vitrina-num mono">${num(i)}</span>
             <span class="vitrina-nombre">${esc(p.titulo)}</span>
-            <span class="vitrina-sub">${esc(conGrupo(l, p))}</span>
+            <span class="vitrina-sub">${esc(p.subtitulo)}</span>
             <span class="vitrina-barra" aria-hidden="true"></span>
           </button></li>`)
     .join('\n          ');
@@ -1605,7 +1562,7 @@ function disenoWeb(l, proyectos) {
         <div class="web-home-texto">
           <p class="lead">${W.lead}</p>
           <div class="btn-row">
-            <a class="btn btn-accent btn-lg" href="${RUTAS[l].contactoDesign}?tipo=web" data-magnetic>${W.cta}</a>
+            <a class="btn btn-accent btn-lg" href="${RUTAS[l].contacto}?tipo=web" data-magnetic>${W.cta}</a>
             <a class="btn btn-outline-claro btn-lg" href="${enlaceServicio(l, 'web')}">${W.verTodas}</a>
           </div>
         </div>
@@ -1634,73 +1591,8 @@ function disenoWeb(l, proyectos) {
 }
 
 // ---------- páginas ----------
-// Inicio: solo el grupo (pedido del usuario 2026-12-19). Lo del estudio está en design()
-function inicio(l) {
-  const T = TXT[l];
-  const R = RUTAS[l];
-  const G = GRUPO.textos[l];
-  // La cinta de la portada muestra las cinco marcas del grupo
-  const tira = [...GRUPO.marcas, ...GRUPO.marcas, ...GRUPO.marcas, ...GRUPO.marcas]
-    .map((m) => `<span class="cinta-marca cinta-marca--${m.id}"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''} decoding="async"></span>`).join('');
-  const fondoPortada = `<div class="portada-cinta portada-cinta--grupo">${tira}</div>`;
-  // El grupo: un carrusel con una portada por marca, cada una con su propia imagen y su logo
-  const destinoM = (m) => m.url.replace(/^https?:\/\/|\/$/g, '');
-  const portadaMarca = (m, i) => `<span class="marca-portada marca-portada--${m.id}" aria-hidden="true">
-              ${m.fondo ? `<img class="marca-portada-fondo" src="${esc(m.fondo)}" alt="">` : ''}${m.simbolo ? `<img class="marca-portada-simbolo en-blanco" src="${esc(m.simbolo)}" alt="">` : ''}
-              <span class="marca-portada-top mono"><span>${esc(m.area[l])}</span><span>${G.marca} ${String(i + 1).padStart(2, '0')} / ${String(GRUPO.marcas.length).padStart(2, '0')}</span></span>
-              <span class="marca-portada-logo"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''}></span>
-              <span class="marca-portada-pie"><span class="marca-portada-bajada">${esc(m.bajada[l])}</span><span class="marca-portada-ver mono">${afueraMarca(m) ? `${esc(destinoM(m))} ↗` : G.verTrabajos}</span></span>
-            </span>`;
-  const piezasGrupo = GRUPO.marcas
-    .map((m, i) => piezaCarrusel({
-      n: i + 1, href: urlMarca(l, m), afuera: targetMarca(m), nombre: m.nombre, rubro: m.area[l], aria: `${m.nombre}: ${m.bajada[l]}`,
-      imagen: portadaMarca(m, i), tile: 'carrusel-tile--marca',
-    }))
-    .join('');
-  // Fundamento: por qué existe el grupo, en corto. Va entre el título y el carrusel
-  const fundamento = `<div class="fundamento">
-            <p class="fundamento-titulo">${esc(G.fundamento.titulo)}</p>
-            <div class="fundamento-texto">${G.fundamento.texto.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
-          </div>`;
-  return pagina(l, {
-    clave: 'inicio',
-    activo: 'inicio',
-    datos: { '@graph': [organizacionGrupo(l), organizacion(l), { '@type': 'WebSite', name: 'AIRON Group', alternateName: 'AIRON Studio', url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#grupo` } }] },
-    cuerpo: `
-  <section class="portada-inicio">
-    <div class="portada-fondo" aria-hidden="true">${fondoPortada}</div>
-    <div class="foco" aria-hidden="true"></div>
-    <span class="portada-esquina portada-esquina--1" aria-hidden="true"></span><span class="portada-esquina portada-esquina--2" aria-hidden="true"></span><span class="portada-esquina portada-esquina--3" aria-hidden="true"></span><span class="portada-esquina portada-esquina--4" aria-hidden="true"></span>
-    <div class="wrap portada-in">
-      <div class="portada-kicker mono"><span>${G.kickers[0]}</span><span>${G.kickers[1]}</span></div>
-      <h1 class="portada-logo"><span class="oculto">AIRON Group — ${esc(G.lema)}</span>${logo('logo-portada')}</h1>
-      <div class="portada-pie">
-        <p class="portada-lema">${esc(G.lema)}</p>
-        <p class="portada-sub">${esc(G.bajada).replace(/: (.+)$/, (_, marcas) => `: <span class="portada-marcas">${marcas.replace('AIRON Design', 'AIRON&nbsp;Design')}</span>`)}</p>
-        <div class="btn-row portada-botones">
-          <a class="btn btn-accent btn-lg" href="#grupo" data-magnetic>${G.verGrupo}</a>
-          <a class="btn btn-outline-claro btn-lg" href="${R.contacto}" data-magnetic>${T.hablemos}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="inicio-carrusel inicio-grupo" id="grupo">
-    <div class="wrap">
-      ${carruselHTML(l, {
-        area: 'grupo', formato: 'apaisado', piezas: piezasGrupo, total: GRUPO.marcas.length,
-        kicker: `[★] / ${G.kicker}`, titulo: G.titulo, intro: fundamento,
-      })}
-    </div>
-  </section>
-
-  ${ctaBloque(l, T.ctaInicio, R.contacto, undefined, 'cta--crema')}
-`,
-  });
-}
-
-// AIRON Design: la portada del estudio y todo lo que hasta 2026-12-19 estaba en el inicio de AIRON Studio
-function design(l, proyectos) {
+// Inicio: la portada del estudio, Quiénes confían, Diseño web, los muros, Áreas, los números y cómo trabajamos
+function inicio(l, proyectos) {
   const T = TXT[l];
   const R = RUTAS[l];
   const C = T.cli;
@@ -1799,10 +1691,10 @@ function design(l, proyectos) {
     .map(([t, d], i) => `<li class="paso reveal"><span class="paso-num">${num(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`)
     .join('\n        ');
   return pagina(l, {
-    clave: 'design',
-    activo: 'design',
+    clave: 'inicio',
+    activo: 'inicio',
     descripcion: T.descripcion,
-    datos: organizacion(l),
+    datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'AIRON Design', alternateName: 'AIRON Studio', url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
     cuerpo: `
   <section class="portada-estudio">
     <div class="pe-texto">
@@ -1812,7 +1704,7 @@ function design(l, proyectos) {
         <p class="pe-bajada">${T.heroLead}</p>
         <div class="btn-row pe-botones">
           <a class="btn btn-accent btn-lg" href="#areas">${T.verProyectos}</a>
-          <a class="btn btn-lg pe-contacto" href="${R.contactoDesign}">${T.hablemos}</a>
+          <a class="btn btn-lg pe-contacto" href="${R.contacto}">${T.hablemos}</a>
         </div>
       </div>
     </div>
@@ -1891,7 +1783,7 @@ function listado(l, proyectos) {
       const piezas = comunes
         .map((p, i) =>
           piezaCarrusel({
-            n: i + 1, href: hrefP(l, p), afuera: abreAfuera(p), nombre: p.titulo, rubro: conGrupo(l, p),
+            n: i + 1, href: hrefP(l, p), afuera: abreAfuera(p), nombre: p.titulo, rubro: p.subtitulo,
             imagen: img(p.portada, { alt: T.portadaDe(p.titulo), sizes: '(min-width: 900px) 36vw, 70vw', dims: [640, 501] }),
             boton: `<a class="carrusel-btn mono" href="${hrefP(l, p)}"${abreAfuera(p)}>${p.externo ? CARR[l].verWeb : CARR[l].verProyecto}</a>`,
           })
@@ -2105,7 +1997,7 @@ function detalle(l, proyectos, p, i) {
     ? p.enlaces.map((b) => `<a class="btn btn-accent btn-lg" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.texto[l])} ↗</a>`).join('')
     : urbano
       ? ''
-      : `<a class="btn btn-accent btn-lg" href="${RUTAS[l].contactoDesign}?tipo=${esc(tipoContacto(p.categorias[0]))}">${esMarca ? T.botonSinBehance : T.botonProyecto}</a>`;
+      : `<a class="btn btn-accent btn-lg" href="${RUTAS[l].contacto}?tipo=${esc(tipoContacto(p.categorias[0]))}">${esMarca ? T.botonSinBehance : T.botonProyecto}</a>`;
   const cierre = urbano ? T.murales.ctaProyecto : p.cta || (esMarca ? T.ctaSinBehance : T.ctaProyectoGeneral);
   const botonMural = urbano ? `<a class="btn btn-dark btn-lg" href="${RUTAS[l].murales}">${T.murales.botonProyecto}</a>` : '';
   // Dónde está el caso: sus áreas, con enlace a cada una (desde 2026-11-21 no hay páginas de clientes)
@@ -2151,13 +2043,13 @@ function detalle(l, proyectos, p, i) {
           image: absoluta(p.portada['1280']),
           genre: catsTexto(l, p),
           inLanguage: T.htmlLang,
-          creator: { '@type': 'Organization', name: 'AIRON Design', url: `${SITIO.url}${RUTAS[l].design}` },
+          creator: { '@type': 'Organization', name: 'AIRON Design', url: `${SITIO.url}${RUTAS[l].inicio}` },
         },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: T.nav.inicio, item: `${SITIO.url}${RUTAS[l].inicio}` },
-            { '@type': 'ListItem', position: 2, name: 'AIRON Design', item: `${SITIO.url}${RUTAS[l].design}` },
+            { '@type': 'ListItem', position: 2, name: 'AIRON Design', item: `${SITIO.url}${RUTAS[l].inicio}` },
             { '@type': 'ListItem', position: 3, name: T.nav.proyectos, item: `${SITIO.url}${RUTAS[l].proyectos}` },
             { '@type': 'ListItem', position: 4, name: p.titulo, item: `${SITIO.url}${rutaDe(l, 'proyecto', p.slug)}` },
           ],
@@ -2243,7 +2135,7 @@ function calculadora(l, { compartir = false, titulo = true } = {}) {
   return `<section class="seccion ${titulo ? 'seccion--borde' : 'seccion--top'}" id="calculadora">
     <div class="wrap">
       ${cabecera}
-      <form class="calc" data-tarifario="${esc(JSON.stringify(TARIFARIO))}" data-textos="${esc(JSON.stringify(textos))}" data-contacto="${RUTAS[l].contactoDesign}">
+      <form class="calc" data-tarifario="${esc(JSON.stringify(TARIFARIO))}" data-textos="${esc(JSON.stringify(textos))}" data-contacto="${RUTAS[l].contacto}">
         <div class="calc-campos">
           <fieldset class="calc-grupo">
             <legend class="calc-legend">${C.medidas}</legend>
@@ -2297,7 +2189,7 @@ function calculadora(l, { compartir = false, titulo = true } = {}) {
               <button type="button" class="btn btn-outline calc-bajar" data-formato="png">${C.descargarImagen}</button>
             </div>
           </div>
-          <a class="btn btn-accent btn-lg btn-block calc-pedir" href="${RUTAS[l].contactoDesign}?tipo=mural">${C.pedir}</a>
+          <a class="btn btn-accent btn-lg btn-block calc-pedir" href="${RUTAS[l].contacto}?tipo=mural">${C.pedir}</a>
           <p class="nota calc-fuente">${C.fuente}</p>
           <p class="nota calc-sinjs">${C.sinJs}</p>
         </aside>
@@ -2959,46 +2851,6 @@ const ICONOS_CONTACTO = {
 // Las áreas salen de src/data/contacto.mjs (tarjetas, desplegable y asunto del correo).
 // El formulario lo recibe worker/index.mjs (POST /api/contacto) y llega por correo; sin JavaScript también funciona.
 // Los enlaces viejos con ?tipo=… eligen el área (data-tipos, main.js: formulario).
-// Contacto del grupo (pedido del usuario 2026-12-19): una fila por marca, toda tocable, que lleva a su propio contacto.
-// «contacto» en src/data/grupo.json puede ser un enlace por idioma, un correo («mailto:…») o una página de este sitio
-function contactoMarcas(l) {
-  const C = GRUPO.textos[l].contacto;
-  const filas = GRUPO.marcas.map((m) => {
-    const web = typeof m.contacto !== 'string';
-    const correo = !web && m.contacto.startsWith('mailto:');
-    const href = web ? m.contacto[l] : correo ? m.contacto : RUTAS[l][m.contacto];
-    const destino = web ? new URL(href).host : correo ? href.slice(7) : C.formulario;
-    return `<li><a class="cm" href="${esc(href)}"${web ? ' target="_blank" rel="noopener"' : ''}>
-          <span class="cm-logo cm-logo--${m.id}"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''}></span>
-          <span class="cm-marca"><strong class="cm-nombre">${esc(m.nombre)}</strong><span class="cm-que">${esc(m.bajada[l])}</span><span class="cm-destino mono">${esc(destino)}</span></span>
-          <span class="cm-ir"><span class="cm-ir-texto">${C.ir}</span> <span aria-hidden="true">${web ? '↗' : '→'}</span></span>
-        </a></li>`;
-  }).join('\n        ');
-  return pagina(l, {
-    clave: 'contacto',
-    titulo: C.titulo,
-    activo: 'contacto',
-    descripcion: C.descripcion,
-    datos: { '@type': 'ContactPage', name: `${C.titulo} — AIRON Group`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: TXT[l].htmlLang },
-    cuerpo: `
-  <section class="seccion seccion--top contacto" id="contacto" aria-labelledby="contacto-t" data-contacto-design="${RUTAS[l].contactoDesign}">
-    <div class="wrap">
-      <div class="contacto-cab">
-        <div>
-          <span class="kicker mono">${C.kicker}</span>
-          <h1 class="contacto-titulo" id="contacto-t">${C.titulo}</h1>
-        </div>
-        <p class="lead contacto-intro">${esc(C.intro)}</p>
-      </div>
-      <ul class="cm-lista">
-        ${filas}
-      </ul>
-    </div>
-  </section>
-`,
-  });
-}
-
 function contacto(l) {
   const T = TXT[l];
   const F = T.form;
@@ -3011,11 +2863,11 @@ function contacto(l) {
   ).join('\n          ');
   const opciones = AREAS_CONTACTO.map((a) => `<option value="${a.id}">${esc(a[l])}</option>`).join('');
   return pagina(l, {
-    clave: 'contactoDesign',
+    clave: 'contacto',
     titulo: T.contactoTitulo,
-    activo: 'contactoDesign',
+    activo: 'contacto',
     descripcion: T.contactoDesc,
-    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — AIRON Design`, url: `${SITIO.url}${RUTAS[l].contactoDesign}`, inLanguage: T.htmlLang },
+    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — AIRON Design`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: T.htmlLang },
     cuerpo: `
   <section class="seccion seccion--top contacto" id="contacto" aria-labelledby="contacto-t">
     <div class="wrap">
@@ -3032,7 +2884,7 @@ function contacto(l) {
         </ul>
         <form class="form-contacto" method="post" action="/api/contacto" data-form-contacto data-tipos="${esc(JSON.stringify(tipos))}">
           <input type="hidden" name="lang" value="${l}">
-          <input type="hidden" name="volver" value="${RUTAS[l].contactoDesign}">
+          <input type="hidden" name="volver" value="${RUTAS[l].contacto}">
           <div class="form-trampa" aria-hidden="true"><label>${F.noCompletar} <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <p class="fc-campo"><label class="sr-only" for="fc-nombre">${F.nombre}</label><input id="fc-nombre" name="nombre" type="text" placeholder="${F.nombre}" required maxlength="100" autocomplete="name"></p>
           <p class="fc-campo"><label class="sr-only" for="fc-correo">${F.correo}</label><input id="fc-correo" name="correo" type="email" placeholder="${F.correo}" required maxlength="200" autocomplete="email" inputmode="email"></p>
@@ -3055,10 +2907,6 @@ function contacto(l) {
           <a href="${SITIO.linkedin}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="mono">/in/aironstudio ↗</span></a>
           <a href="${SITIO.instagram}" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="mono">@_aironstudio ↗</span></a>
         </nav>
-        <h2 class="kicker mono contacto-marcas">${GRUPO.textos[l].contacto.otra}</h2>
-        <nav class="redes-lista" aria-label="${GRUPO.textos[l].contacto.otra}">
-          <a href="${RUTAS[l].contacto}"><span>${GRUPO.textos[l].contacto.todas}</span><span class="mono">AIRON Group →</span></a>
-        </nav>
       </div>
       <div class="contacto-pasos">
         <h2 class="kicker mono">${T.pasosTitulo}</h2>
@@ -3075,7 +2923,7 @@ function paginaLegales(l) {
   const L = LEGALES[l];
   const R = RUTAS[l];
   const atajos = (t) =>
-    t.replace('{contacto}', `<a href="${R.contactoDesign}">${L.contacto}</a>`).replace('{licencias}', `<a href="/ia/LICENCIAS.txt">${L.licencias}</a>`);
+    t.replace('{contacto}', `<a href="${R.contacto}">${L.contacto}</a>`).replace('{licencias}', `<a href="/ia/LICENCIAS.txt">${L.licencias}</a>`);
   const bloque = (b) => (Array.isArray(b) ? `<ul>${b.map((x) => `<li>${atajos(x)}</li>`).join('')}</ul>` : `<p>${atajos(b)}</p>`);
   const indice = L.secciones.map((s) => `<li><a href="#${s.id}">${esc(s.titulo)}</a></li>`).join('');
   const secciones = L.secciones
@@ -3191,8 +3039,7 @@ for (const l of IDIOMAS) {
   const proyectos = proyectosEn(l);
   const R = RUTAS[l];
   const paginas = [
-    [R.inicio, inicio(l)],
-    [R.design, design(l, proyectos)],
+    [R.inicio, inicio(l, proyectos)],
     [R.proyectos, listado(l, proyectos)],
     ...proyectos.filter((p) => !p.externo && !esMuro(p)).map((p, i, internos) => [rutaDe(l, 'proyecto', p.slug), detalle(l, internos, p, i)]),
     [R.murales, murales(l, proyectos)],
@@ -3203,8 +3050,7 @@ for (const l of IDIOMAS) {
     [R.mayusculas, paginaMayusculas(l)],
     [R.png, paginaPng(l)],
     [R.estudio, estudio(l, proyectos)],
-    [R.contacto, contactoMarcas(l)],
-    [R.contactoDesign, contacto(l)],
+    [R.contacto, contacto(l)],
     [R.legales, paginaLegales(l)],
   ];
   for (const [ruta, html] of paginas) {

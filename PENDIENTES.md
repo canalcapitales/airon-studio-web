@@ -1,4 +1,4 @@
-# Pendientes — Web AIRON Group
+# Pendientes — Web AIRON Design
 
 Tareas para retomar. Cada una dice qué hace falta y quién lo hace.
 

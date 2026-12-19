@@ -1,5 +1,5 @@
 // Áreas de contacto de AIRON Design (2026-11-23). El contacto de las otras marcas está en grupo.json. UNA sola lista: de acá salen las tarjetas
-// de /design/contacto/, las opciones del desplegable y el asunto de cada correo (worker/contacto.mjs).
+// de /contacto/, las opciones del desplegable y el asunto de cada correo (worker/contacto.mjs).
 // - id: lo que manda el formulario (campo «area").
 // - correo: la dirección del área (creada en Email Routing de aironstudio.com.ar, reenvía a la casilla del studio).
 //   Es la que abre la tarjeta sin JavaScript.
