@@ -2959,20 +2959,20 @@ const ICONOS_CONTACTO = {
 // Las áreas salen de src/data/contacto.mjs (tarjetas, desplegable y asunto del correo).
 // El formulario lo recibe worker/index.mjs (POST /api/contacto) y llega por correo; sin JavaScript también funciona.
 // Los enlaces viejos con ?tipo=… eligen el área (data-tipos, main.js: formulario).
-// Contacto del grupo (pedido del usuario 2026-12-19): cada marca lleva a su propio contacto. Los enlaces y correos
-// salen de «contacto» y «correos» en src/data/grupo.json; los de AIRON Design van a su formulario (contacto, más abajo)
+// Contacto del grupo (pedido del usuario 2026-12-19): una fila por marca, toda tocable, que lleva a su propio contacto.
+// «contacto» en src/data/grupo.json puede ser un enlace por idioma, un correo («mailto:…») o una página de este sitio
 function contactoMarcas(l) {
   const C = GRUPO.textos[l].contacto;
   const filas = GRUPO.marcas.map((m) => {
-    const afuera = typeof m.contacto !== 'string';
-    const href = afuera ? m.contacto[l] : RUTAS[l][m.contacto];
-    const destino = afuera ? ' target="_blank" rel="noopener"' : '';
-    return `<li class="cm">
-          <a class="cm-logo cm-logo--${m.id}" href="${esc(href)}"${destino} tabindex="-1" aria-hidden="true"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''}></a>
-          <div class="cm-marca"><h2 class="cm-nombre">${esc(m.nombre)}</h2><p>${esc(m.bajada[l])}</p></div>
-          <ul class="cm-correos">${m.correos.map((c) => `<li><a href="mailto:${c.correo}"><span>${esc(c[l])}</span><span class="mono">${c.correo}</span></a></li>`).join('')}</ul>
-          <a class="btn btn-dark cm-ir" href="${esc(href)}"${destino} aria-label="${C.de} ${esc(m.nombre)}">${C.ir} ${afuera ? '↗' : '→'}</a>
-        </li>`;
+    const web = typeof m.contacto !== 'string';
+    const correo = !web && m.contacto.startsWith('mailto:');
+    const href = web ? m.contacto[l] : correo ? m.contacto : RUTAS[l][m.contacto];
+    const destino = web ? new URL(href).host : correo ? href.slice(7) : C.formulario;
+    return `<li><a class="cm" href="${esc(href)}"${web ? ' target="_blank" rel="noopener"' : ''}>
+          <span class="cm-logo cm-logo--${m.id}"><img src="${esc(m.logo)}" alt=""${m.blanco ? ' class="en-blanco"' : ''}></span>
+          <span class="cm-marca"><strong class="cm-nombre">${esc(m.nombre)}</strong><span class="cm-que">${esc(m.bajada[l])}</span><span class="cm-destino mono">${esc(destino)}</span></span>
+          <span class="cm-ir"><span class="cm-ir-texto">${C.ir}</span> <span aria-hidden="true">${web ? '↗' : '→'}</span></span>
+        </a></li>`;
   }).join('\n        ');
   return pagina(l, {
     clave: 'contacto',
