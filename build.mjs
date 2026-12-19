@@ -1643,24 +1643,10 @@ function inicio(l) {
       imagen: portadaMarca(m, i), tile: 'carrusel-tile--marca',
     }))
     .join('');
-  // Fundamento: por qué existe el grupo, en corto. Va entre el título y el esquema
+  // Fundamento: por qué existe el grupo, en corto. Va entre el título y el carrusel
   const fundamento = `<div class="fundamento">
             <p class="fundamento-titulo">${esc(G.fundamento.titulo)}</p>
             <div class="fundamento-texto">${G.fundamento.texto.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
-          </div>`;
-  // Esquema del grupo: AIRON Group → áreas → marcas. Va en el lugar de los atajos del carrusel.
-  // No marca la que está en pantalla: todas las marcas tienen que verse con el mismo peso
-  const areasGrupo = [...new Set(GRUPO.marcas.map((m) => m.area[l]))];
-  const esquemaGrupo = `<div class="esquema">
-            <div class="esquema-grupo"><span class="oculto">AIRON Group</span>${logo('logo-esquema')}</div>
-            <ul class="esquema-areas">${areasGrupo.map((a, i) => `
-              <li class="esquema-area">
-                <div class="esquema-area-nombre"><span class="mono">${G.area} ${i + 1}</span><h3>${esc(a)}</h3></div>
-                <ul class="esquema-marcas">${GRUPO.marcas.filter((m) => m.area[l] === a).map((m) => `
-                  <li><a class="esquema-marca" href="${esc(urlMarca(l, m))}"${targetMarca(m)}><b>${esc(m.nombre)}</b><span>${esc(m.rol[l])}</span><i aria-hidden="true">${afueraMarca(m) ? '↗' : '→'}</i></a></li>`).join('')}
-                </ul>
-              </li>`).join('')}
-            </ul>
           </div>`;
   return pagina(l, {
     clave: 'inicio',
@@ -1689,7 +1675,7 @@ function inicio(l) {
     <div class="wrap">
       ${carruselHTML(l, {
         area: 'grupo', formato: 'apaisado', piezas: piezasGrupo, total: GRUPO.marcas.length,
-        kicker: `[★] / ${G.kicker}`, titulo: G.titulo, intro: fundamento, atajos: esquemaGrupo, atajosAria: G.titulo,
+        kicker: `[★] / ${G.kicker}`, titulo: G.titulo, intro: fundamento,
       })}
     </div>
   </section>
