@@ -50,9 +50,13 @@ const TXT = {
     saltar: 'Saltar al contenido', inicioAria: 'AIRON Group — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
     nav: { inicio: 'Inicio', proyectos: 'Trabajos', web: 'Diseño web', clientes: 'Clientes', estudio: 'Nosotros', contacto: 'Contacto' },
     // Sección Diseño web de AIRON Design (#diseno-web): muestra las webs publicadas y lleva al formulario con "web" elegido
+    confian: {
+      kicker: 'Clientes', titulo: 'Quiénes confían en nosotros',
+      texto: (n) => `${n} marcas nos eligieron para su imagen: empresas, comercios, gastronomía, inmobiliarias, música y cultura.`,
+    },
     webHome: {
       kicker: 'Webs a medida', titulo: 'Diseño <em>web</em>',
-      lead: 'Diseñamos y programamos sitios a medida, con la identidad de tu marca: rápidos, seguros y pensados para el celular. Una web que se ve bien, se encuentra en Google y hace que te contacten.',
+      lead: 'Es uno de nuestros fuertes. Diseñamos y programamos sitios a medida, con la identidad de tu marca: rápidos, seguros y pensados para el celular. Una web que se ve bien, se encuentra en Google y hace que te contacten.',
       puntos: ['Diseño a medida', 'Pensadas para el celular', 'Rápidas y seguras', 'Preparadas para Google', 'Sistemas de gestión'],
       cta: 'Quiero mi web →', verTodas: 'Ver todas las webs →', publicadas: 'Webs publicadas', visitar: 'Visitar', elegir: 'Elegí una web para verla', vistaDe: (t) => `Vista completa de la web de ${t}`,
     },
@@ -67,7 +71,7 @@ const TXT = {
       ordenar: 'Ordenar por', porAreas: 'Áreas', porClientes: 'Clientes',
       homeKicker: 'Elegí un área y mirá sus trabajos', homeTitulo: 'Áreas',
       homeTexto: (n) => `${n} áreas, un mismo estudio: de la identidad de marca al mural, de las redes a la web. Tocá un área para ver todos sus trabajos.`, tabsAria: 'Cómo ordenar los trabajos',
-      tabAreas: 'Por área', tabClientes: 'Por cliente', verArea: 'Ver toda el área →', verMurales: 'Ver murales →', verWebs: 'Ver las webs ↓', verClientes: 'Ver todos los clientes →', verCliente: 'Ver cliente →',
+      tabAreas: 'Por área', tabClientes: 'Por cliente', verArea: 'Ver toda el área →', verMurales: 'Ver murales →', verWebs: 'Ver las webs ↑', verClientes: 'Ver todos los clientes →', verCliente: 'Ver cliente →',
       clienteUno: 'Cliente', clientesVarios: 'Clientes', areaUna: 'Área', areasVarias: 'Áreas',
       masDe: (n) => `Más trabajos para ${n}`,
     },
@@ -527,9 +531,13 @@ const TXT = {
     heroKicker: ['Multimedia design studio', 'Buenos Aires · since 2015'],
     saltar: 'Skip to content', inicioAria: 'AIRON Group — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
     nav: { inicio: 'Home', proyectos: 'Work', web: 'Web design', clientes: 'Clients', estudio: 'About us', contacto: 'Contact' },
+    confian: {
+      kicker: 'Clients', titulo: 'Who trusts us',
+      texto: (n) => `${n} brands chose us for their image: companies, shops, food, real estate, music and culture.`,
+    },
     webHome: {
       kicker: 'Custom websites', titulo: '<em>Web</em> design',
-      lead: 'We design and build custom websites with your brand identity: fast, secure and mobile-first. A website that looks good, can be found on Google and gets people to contact you.',
+      lead: 'It’s one of our strengths. We design and build custom websites with your brand identity: fast, secure and mobile-first. A website that looks good, can be found on Google and gets people to contact you.',
       puntos: ['Custom design', 'Mobile-first', 'Fast & secure', 'Google-ready', 'Management systems'],
       cta: 'I want my website →', verTodas: 'See all websites →', publicadas: 'Live websites', visitar: 'Visit', elegir: 'Pick a website to preview it', vistaDe: (t) => `Full view of the ${t} website`,
     },
@@ -543,7 +551,7 @@ const TXT = {
       ordenar: 'Sort by', porAreas: 'Areas', porClientes: 'Clients',
       homeKicker: 'Pick an area and see the work', homeTitulo: 'Areas',
       homeTexto: (n) => `${n} areas, one studio: from brand identity to murals, from social media to the web. Tap an area to see all its work.`, tabsAria: 'How to sort the work',
-      tabAreas: 'By area', tabClientes: 'By client', verArea: 'See the whole area →', verMurales: 'See murals →', verWebs: 'See the websites ↓', verClientes: 'See all clients →', verCliente: 'See client →',
+      tabAreas: 'By area', tabClientes: 'By client', verArea: 'See the whole area →', verMurales: 'See murals →', verWebs: 'See the websites ↑', verClientes: 'See all clients →', verCliente: 'See client →',
       clienteUno: 'Client', clientesVarios: 'Clients', areaUna: 'Area', areasVarias: 'Areas',
       masDe: (n) => `More work for ${n}`,
     },
@@ -1019,8 +1027,8 @@ const CLIENTES = JSON.parse(readFileSync('src/data/clientes.json', 'utf8'));
 CLIENTES.clientes.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
 for (const c of CLIENTES.clientes) for (const s of c.casos) if (!BASE.some((p) => p.slug === s)) throw new Error(`clientes.json: "${c.id}" tiene un caso que no existe: ${s}`);
 const clientesDe = (slug) => CLIENTES.clientes.filter((c) => c.casos.includes(slug));
-// Clientes externos (sin contar los trabajos propios ni las marcas del grupo, "delGrupo" en clientes.json): son los que se cuentan y se muestran como "clientes"
-const CLIENTES_EXTERNOS = CLIENTES.clientes.filter((c) => c.id !== 'airon-studio' && !c.delGrupo);
+// Marcas que confían en el estudio (src/data/confian.json): el carrusel de AIRON Design y el número de clientes salen de acá
+const CONFIAN = JSON.parse(readFileSync('src/data/confian.json', 'utf8')).marcas;
 // Tarifario de diseño (Cámara de Diseñadores de Rafaela, adaptado con permiso)
 const TARIFARIO_DISENO = JSON.parse(readFileSync('src/data/tarifario-diseno.json', 'utf8'));
 
@@ -1512,7 +1520,7 @@ function numeros(l, proyectos, { intro = false } = {}) {
     { valor: anio - FUNDACION },
     { valor: proyectos.length },
     { valor: LOGOS.logos.length }, // identidades de marca (el muro de logos, src/data/logos.json)
-    { valor: CLIENTES_EXTERNOS.length }, // clientes de src/data/clientes.json (sin los trabajos propios ni las marcas del grupo)
+    { valor: CONFIAN.length }, // clientes: los mismos que se ven en «Quiénes confían en nosotros»
     { valor: 47, sufijo: ' m²' },
     { valor: T.servicios.length },
   ];
@@ -1768,11 +1776,23 @@ function design(l, proyectos) {
       });
     })
     .join('');
-  // Los muros (logos, flyers, portadas) se ven enteros en el inicio, con su texto, en el orden de las áreas
-  // Diseño web (rojo) va justo después de Áreas (negro); por eso el muro de logos (rojo) pasa después de Flyers (negro):
-  // negro, rojo, negro, rojo, crema, sin dos plenos iguales seguidos (pedido del usuario 2026-11-23)
-  const ordenMuros = ['flyers', 'logos'];
-  const murosInicio = [...ordenMuros, ...CAT_IDS.filter((id) => !ordenMuros.includes(id))].flatMap((id) => proyectos.filter((p) => esMuro(p) && p.categorias[0] === id));
+  // Orden de la página (pedido del usuario 2026-12-19): quiénes confían, Diseño web (uno de los fuertes), Logos y después
+  // Áreas y los otros muros. Plenos sin dos iguales seguidos (pedido del usuario 2026-11-23): negro, rojo, crema (logos),
+  // negro (áreas), rojo (flyers), crema (portadas) y negro (números); los colores propios de esta página están en .inicio-muro
+  const ordenMuros = ['logos', 'flyers', ...CAT_IDS.filter((id) => !['logos', 'flyers'].includes(id))];
+  const murosInicio = ordenMuros.flatMap((id) => proyectos.filter((p) => esMuro(p) && p.categorias[0] === id));
+  const muroInicio = (p) => `<section class="inicio-carrusel inicio-muro">
+    <div class="wrap">
+      ${muroCarrusel(l, p)}
+    </div>
+  </section>`;
+  // Quiénes confían: dos filas de logos que corren en sentidos opuestos. Cada fila va dos veces para que el giro no se note
+  const filaConfian = (lista, clase = '') => {
+    const ul = (copia) => `<ul class="confian-grupo"${copia ? ' aria-hidden="true"' : ''}>${lista
+      .map((x) => `<li class="confian-${x.fondo}"><img src="${esc(x.archivo)}" alt="${copia ? '' : esc(x.nombre)}" width="600" height="600"></li>`).join('')}</ul>`;
+    return `<div class="confian-fila${clase}">${ul(false)}${ul(true)}</div>`;
+  };
+  const mitad = Math.floor(CONFIAN.length / 2);
   const pasos = T.proceso
     .map(([t, d], i) => `<li class="paso reveal"><span class="paso-num">${num(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`)
     .join('\n        ');
@@ -1799,6 +1819,24 @@ function design(l, proyectos) {
     </nav>
   </section>
 
+  <section class="confian" id="confian" aria-labelledby="confian-t">
+    <div class="wrap confian-cabeza">
+      <div>
+        <p class="confian-kicker mono">[★] / ${T.confian.kicker}</p>
+        <h2 class="confian-titulo" id="confian-t">${T.confian.titulo}</h2>
+      </div>
+      <p class="confian-texto">${esc(T.confian.texto(CONFIAN.length))}</p>
+    </div>
+    <div class="confian-filas">
+      ${filaConfian(CONFIAN.slice(0, mitad))}
+      ${filaConfian(CONFIAN.slice(mitad), ' confian-fila--vuelta')}
+    </div>
+  </section>
+
+  ${disenoWeb(l, proyectos)}
+
+  ${murosInicio.filter((p) => p.muroLogos).map(muroInicio).join('\n  ')}
+
   <section class="inicio-carrusel inicio-areas" id="areas">
     <div class="wrap">
       ${carruselHTML(l, {
@@ -1809,15 +1847,7 @@ function design(l, proyectos) {
     </div>
   </section>
 
-  ${disenoWeb(l, proyectos)}
-
-  ${murosInicio
-    .map((p) => `<section class="inicio-carrusel inicio-muro">
-    <div class="wrap">
-      ${muroCarrusel(l, p)}
-    </div>
-  </section>`)
-    .join('\n  ')}
+  ${murosInicio.filter((p) => !p.muroLogos).map(muroInicio).join('\n  ')}
 
   ${numeros(l, proyectos, { intro: true })}
 

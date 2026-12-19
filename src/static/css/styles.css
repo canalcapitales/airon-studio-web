@@ -1963,3 +1963,31 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .pe-foto, .pe-foto--1 { aspect-ratio: auto; min-height: 0; }
   .pe-foto img { position: absolute; inset: 0; }
 }
+
+/* ---------- Quiénes confían en nosotros (AIRON Design, 2026-12-19) ----------
+   Dos filas de logos derechas que corren en sentidos opuestos. Con mouse van en blanco y negro (todos con el mismo peso)
+   y toman su color al pasar por encima; en el celular, siempre a color. */
+.confian { overflow: hidden; scroll-margin-top: var(--header-h); padding-block: clamp(44px, 5.5vw, 84px); background: #111; color: #F2F0EB; }
+.confian-cabeza { display: grid; gap: 18px 56px; align-items: end; margin-bottom: clamp(28px, 3.2vw, 48px); }
+.confian-kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #FF0000; }
+.confian-titulo { margin-top: clamp(14px, 1.6vw, 22px); padding-top: .06em; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1.04; font-size: clamp(40px, 5.4vw, 80px); text-wrap: balance; }
+.confian-texto { max-width: 30em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: #D9D6CF; }
+.confian-filas { display: grid; gap: clamp(8px, .9vw, 14px); }
+.confian-fila { display: flex; width: max-content; animation: confian-correr 70s linear infinite; }
+.confian-fila--vuelta { animation-direction: reverse; }
+.confian-filas:hover .confian-fila { animation-play-state: paused; }
+.confian-grupo { display: flex; flex: none; gap: clamp(8px, .9vw, 14px); padding: 0 clamp(8px, .9vw, 14px) 0 0; margin: 0; list-style: none; }
+.confian-grupo li { flex: none; width: clamp(128px, 13.5vw, 216px); aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: #000; }
+.confian-grupo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter var(--dur-micro) var(--ease-out); }
+@keyframes confian-correr { to { transform: translateX(-50%); } }
+@media (hover: hover) {
+  .confian-grupo img { filter: grayscale(1); }
+  .confian-oscuro img { filter: grayscale(1) brightness(1.45); }
+  .confian-grupo li:hover img { filter: none; }
+}
+@media (min-width: 900px) { .confian-cabeza { grid-template-columns: 1fr 1fr; } }
+/* Logos va justo después de Diseño web (rojo): en esta página pasa a crema, y Flyers a rojo, para no repetir colores seguidos */
+.inicio-muro .carrusel[data-area="logos"] { --pleno: #F2F0EB; --pleno-tinta: #111; --pleno-acento: #FF0000; --pleno-sobre-acento: #111; }
+.inicio-muro .carrusel[data-area="logos"] .carrusel-nombre { color: #111; }
+.inicio-muro .carrusel[data-area="flyers"] { --pleno: #FF0000; --pleno-tinta: #111; --pleno-acento: #111; --pleno-sobre-acento: #F2F0EB; }
+.inicio-muro .carrusel[data-area="flyers"] .carrusel-nombre { color: #fff; }
