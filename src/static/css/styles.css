@@ -1872,48 +1872,6 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .btn .flecha--atras { margin-right: .4em; }
 /* En el inicio el cierre va en crema: el grupo ya es rojo y no se repiten dos plenos iguales seguidos */
 .cta--crema { background: #F2F0EB; color: #111; }
-/* Esquema del grupo: AIRON Group → tres áreas → cinco marcas, unidos por líneas */
-.carrusel[data-area="grupo"] .carrusel-atajos { display: block; padding-top: clamp(28px, 3.4vw, 48px); }
-.esquema { --linea: 2px; --hueco: clamp(16px, 2vw, 32px); --tramo: clamp(22px, 2.2vw, 32px); color: #111; }
-.esquema ul { list-style: none; margin: 0; padding: 0; }
-.esquema-grupo { width: min(100%, 420px); margin-inline: auto; padding: 22px 34px 24px; border-radius: 10px; background: #111; }
-.logo-esquema { display: block; width: 100%; height: auto; color: #F2F0EB; }
-.esquema-areas { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hueco); padding-top: calc(var(--tramo) * 2) !important; }
-/* Del grupo baja una línea, se abre hacia los costados y baja a cada área */
-.esquema-areas::before { content: ''; position: absolute; top: 0; left: calc(50% - var(--linea) / 2); width: var(--linea); height: var(--tramo); background: #111; }
-.esquema-areas::after { content: ''; position: absolute; top: var(--tramo); left: calc((100% - 2 * var(--hueco)) / 6); right: calc((100% - 2 * var(--hueco)) / 6); height: var(--linea); background: #111; }
-.esquema-area { position: relative; }
-.esquema-area::before { content: ''; position: absolute; top: calc(var(--tramo) * -1); left: calc(50% - var(--linea) / 2); width: var(--linea); height: var(--tramo); background: #111; }
-.esquema-area-nombre { display: grid; justify-items: center; gap: 6px; padding: 14px 16px 16px; border: var(--linea) solid #111; border-radius: 10px; text-align: center; }
-.esquema-area-nombre .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.esquema-area-nombre h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 2.4vw, 36px); line-height: 1.1; text-transform: uppercase; }
-.esquema-marcas { display: grid; }
-.esquema-marcas li { position: relative; padding-top: 16px; }
-.esquema-marcas li::before { content: ''; position: absolute; top: 0; left: calc(50% - var(--linea) / 2); width: var(--linea); height: 16px; background: #111; }
-.esquema-marca { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 18px 15px; border-radius: 10px; background: #111; color: #F2F0EB; text-decoration: none; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
-.esquema-marca b { font-weight: 600; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.2; }
-.esquema-marca span { grid-column: 1; font-size: 15px; line-height: 1.35; opacity: .8; }
-.esquema-marca i { grid-area: 1 / 2 / span 2; align-self: center; font-style: normal; font-size: 18px; }
-.esquema-marca:hover { background: #fff; color: #111; }
-.esquema-marca:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-/* En celular el esquema se lee como un árbol: la línea baja por la izquierda */
-@media (max-width: 699px) {
-  .esquema { --rama: 22px; }
-  .esquema-grupo { width: 100%; padding: 18px 26px 20px; }
-  .esquema-areas { grid-template-columns: 1fr; gap: 0; padding: 0 0 0 var(--rama) !important; }
-  .esquema-areas::before, .esquema-areas::after { display: none; }
-  .esquema-area { padding-top: 20px; }
-  .esquema-area::before { top: 0; left: calc(var(--rama) * -1 + 10px); height: 100%; }
-  .esquema-area:last-child::before { height: 47px; }
-  .esquema-area::after { content: ''; position: absolute; top: 46px; left: calc(var(--rama) * -1 + 10px); width: calc(var(--rama) - 10px); height: var(--linea); background: #111; }
-  .esquema-area-nombre { grid-template-columns: 1fr auto; align-items: center; justify-items: start; min-height: 54px; padding: 8px 16px; text-align: left; }
-  .esquema-area-nombre .mono { order: 2; }
-  .esquema-marcas { padding-left: var(--rama) !important; }
-  .esquema-marcas li { padding-top: 10px; }
-  .esquema-marcas li::before { left: calc(var(--rama) * -1 + 10px); height: 100%; }
-  .esquema-marcas li:last-child::before { height: calc(50% + 6px); }
-  .esquema-marcas li::after { content: ''; position: absolute; top: calc(50% + 4px); left: calc(var(--rama) * -1 + 10px); width: calc(var(--rama) - 10px); height: var(--linea); background: #111; }
-}
 /* Fundamento del grupo: la idea en una frase y, al lado, por qué existe */
 .fundamento { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px clamp(32px, 5vw, 88px); align-items: start; margin-top: clamp(20px, 2.4vw, 34px); color: #111; }
 .fundamento p { margin: 0; }
@@ -1977,3 +1935,4 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .subnav .subnav-link { font-size: 14px; }
 }
 @media (max-width: 379px) { .logo-subnav { width: 70px; } .subnav-enlaces { gap: 10px; } .subnav .subnav-link { font-size: 13px; } }
+.fundamento + .carrusel-escena { margin-top: clamp(30px, 3.6vw, 52px); }

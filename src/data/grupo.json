@@ -6,7 +6,7 @@
       "bajada": "AIRON Group reúne cinco marcas con una misma dirección: DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design.",
       "verTrabajos": "Ver trabajos →",
       "verGrupo": "Conocer el grupo",
-      "kicker": "Cómo está formado",
+      "kicker": "Cinco marcas",
       "titulo": "El grupo",
       "fundamento": {
         "titulo": "De la idea al escenario, en un solo grupo",
@@ -15,7 +15,6 @@
           "Cada marca es especialista en lo suyo y trabaja por su cuenta. Cuando un proyecto necesita más de una, se suman con una misma dirección, sin que tengas que coordinar proveedores distintos."
         ]
       },
-      "area": "Área",
       "otras": "Otras marcas del grupo",
       "delGrupo": "Marca del grupo",
       "descripcion": "AIRON Group: cinco marcas de entretenimiento, música e imagen en Buenos Aires. DENOCHE, Laionbeats, CapiTales, LAION y AIRON Design, estudio de diseño.",
@@ -27,7 +26,7 @@
       "bajada": "AIRON Group brings together five brands under one direction: DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design.",
       "verTrabajos": "See our work →",
       "verGrupo": "Meet the group",
-      "kicker": "How it is organised",
+      "kicker": "Five brands",
       "titulo": "The group",
       "fundamento": {
         "titulo": "From the idea to the stage, in a single group",
@@ -36,7 +35,6 @@
           "Each brand is a specialist and works on its own. When a project needs more than one, they join forces under one direction, so you don’t have to coordinate separate suppliers."
         ]
       },
-      "area": "Area",
       "otras": "Other brands in the group",
       "delGrupo": "Group brand",
       "descripcion": "AIRON Group: five entertainment, music and image brands in Buenos Aires. DENOCHE, Laionbeats, CapiTales, LAION and AIRON Design, a design studio.",
@@ -46,35 +44,30 @@
   "marcas": [
     {
       "id": "denoche", "nombre": "DENOCHE",
-      "rol": { "es": "Ticketera online", "en": "Online ticketing" },
       "area": { "es": "Entretenimiento", "en": "Entertainment" },
       "bajada": { "es": "Ticketera online para recitales, fiestas, teatro y todo tipo de eventos.", "en": "Online ticketing for concerts, parties, theatre and every kind of event." },
       "url": "https://denoche.ar/", "logo": "/img/grupo/denoche-logo.svg", "blanco": true, "fondo": "/img/grupo/denoche-fondo.webp"
     },
     {
       "id": "laionbeats", "nombre": "Laionbeats",
-      "rol": { "es": "Producción musical y shows", "en": "Music production and shows" },
       "area": { "es": "Música", "en": "Music" },
       "bajada": { "es": "Producción musical, discos y shows en vivo.", "en": "Music production, records and live shows." },
       "url": "https://laionbeats.com.ar/", "logo": "/img/grupo/laionbeats-logo.webp", "fondo": "/img/grupo/laionbeats-fondo.webp"
     },
     {
       "id": "capitales", "nombre": "CapiTales",
-      "rol": { "es": "Sello discográfico", "en": "Record label" },
       "area": { "es": "Música", "en": "Music" },
       "bajada": { "es": "Sello discográfico y obra musical de 51 capítulos.", "en": "Record label and a musical work in 51 chapters." },
       "url": "https://capitales.com.ar/", "logo": "/img/grupo/capitales-logo.svg", "blanco": true, "simbolo": "/img/grupo/capitales-simbolo.svg"
     },
     {
       "id": "laion", "nombre": "LAION",
-      "rol": { "es": "Murales y graffiti", "en": "Murals and graffiti" },
       "area": { "es": "Imagen", "en": "Image" },
       "bajada": { "es": "Murales, graffiti y arte urbano.", "en": "Murals, graffiti and street art." },
       "url": "https://laion.com.ar/", "logo": "/img/grupo/laion-logo.webp", "fondo": "/img/grupo/laion-fondo.webp"
     },
     {
       "id": "design", "nombre": "AIRON Design",
-      "rol": { "es": "Estudio de diseño", "en": "Design studio" },
       "area": { "es": "Imagen", "en": "Image" },
       "bajada": { "es": "Identidad de marca, webs, gráfica y motion.", "en": "Brand identity, websites, graphics and motion." },
       "url": "design", "logo": "/img/logo-airon-design.svg"
