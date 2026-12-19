@@ -7,9 +7,9 @@
       "integral"
     ],
     "portada": {
-      "640": "/img/casos/gsp-seguridad-portada-640.webp",
-      "1280": "/img/casos/gsp-seguridad-portada-1280.webp",
-      "1920": "/img/casos/gsp-seguridad-portada-1920.webp",
+      "640": "/img/casos/gsp-seguridad-portada-d-640.webp",
+      "1280": "/img/casos/gsp-seguridad-portada-d-1280.webp",
+      "1920": "/img/casos/gsp-seguridad-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -580,9 +580,9 @@
       "logos"
     ],
     "portada": {
-      "640": "/img/casos/branding-x-airon-studio-portada-v2-640.webp",
-      "1280": "/img/casos/branding-x-airon-studio-portada-v2-1280.webp",
-      "1920": "/img/casos/branding-x-airon-studio-portada-v2-1920.webp",
+      "640": "/img/casos/branding-x-airon-studio-portada-v2-d-640.webp",
+      "1280": "/img/casos/branding-x-airon-studio-portada-v2-d-1280.webp",
+      "1920": "/img/casos/branding-x-airon-studio-portada-v2-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -625,9 +625,9 @@
       "motion"
     ],
     "portada": {
-      "640": "/img/casos/zocalo-fox-sports-portada-640.webp",
-      "1280": "/img/casos/zocalo-fox-sports-portada-1280.webp",
-      "1920": "/img/casos/zocalo-fox-sports-portada-1920.webp",
+      "640": "/img/casos/zocalo-fox-sports-portada-d-640.webp",
+      "1280": "/img/casos/zocalo-fox-sports-portada-d-1280.webp",
+      "1920": "/img/casos/zocalo-fox-sports-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -681,9 +681,9 @@
       "integral"
     ],
     "portada": {
-      "640": "/img/casos/trust-fund-portada-640.webp",
-      "1280": "/img/casos/trust-fund-portada-1280.webp",
-      "1920": "/img/casos/trust-fund-portada-1920.webp",
+      "640": "/img/casos/trust-fund-portada-d-640.webp",
+      "1280": "/img/casos/trust-fund-portada-d-1280.webp",
+      "1920": "/img/casos/trust-fund-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -1415,9 +1415,9 @@
       "urbano"
     ],
     "portada": {
-      "640": "/img/casos/blend-david-portada-640.webp",
-      "1280": "/img/casos/blend-david-portada-1280.webp",
-      "1920": "/img/casos/blend-david-portada-1920.webp",
+      "640": "/img/casos/blend-david-portada-d-640.webp",
+      "1280": "/img/casos/blend-david-portada-d-1280.webp",
+      "1920": "/img/casos/blend-david-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -1439,7 +1439,7 @@
       ],
       [
         "Rol",
-        "Ejecución integral — AIRON Studio"
+        "Ejecución integral — AIRON Design"
       ],
       [
         "Ubicación",
@@ -1733,9 +1733,9 @@
       "urbano"
     ],
     "portada": {
-      "640": "/img/casos/r5-portada-640.webp",
-      "1280": "/img/casos/r5-portada-1280.webp",
-      "1920": "/img/casos/r5-portada-1920.webp",
+      "640": "/img/casos/r5-portada-d-640.webp",
+      "1280": "/img/casos/r5-portada-d-1280.webp",
+      "1920": "/img/casos/r5-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -1918,9 +1918,9 @@
       "urbano"
     ],
     "portada": {
-      "640": "/img/casos/graffiti-portada-640.webp",
-      "1280": "/img/casos/graffiti-portada-1280.webp",
-      "1920": "/img/casos/graffiti-portada-1920.webp",
+      "640": "/img/casos/graffiti-portada-d-640.webp",
+      "1280": "/img/casos/graffiti-portada-d-1280.webp",
+      "1920": "/img/casos/graffiti-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2061,9 +2061,9 @@
       "ilustracion"
     ],
     "portada": {
-      "640": "/img/casos/tags-y-graffiti-digital-portada-640.webp",
-      "1280": "/img/casos/tags-y-graffiti-digital-portada-1280.webp",
-      "1920": "/img/casos/tags-y-graffiti-digital-portada-1920.webp",
+      "640": "/img/casos/tags-y-graffiti-digital-portada-d-640.webp",
+      "1280": "/img/casos/tags-y-graffiti-digital-portada-d-1280.webp",
+      "1920": "/img/casos/tags-y-graffiti-digital-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2341,9 +2341,9 @@
       "branding"
     ],
     "portada": {
-      "640": "/img/casos/flexy-portada-640.webp",
-      "1280": "/img/casos/flexy-portada-1280.webp",
-      "1920": "/img/casos/flexy-portada-1920.webp",
+      "640": "/img/casos/flexy-portada-d-640.webp",
+      "1280": "/img/casos/flexy-portada-d-1280.webp",
+      "1920": "/img/casos/flexy-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2493,9 +2493,9 @@
     ],
     "externo": "https://casaca.ar/",
     "portada": {
-      "640": "/img/casos/web-casaca-portada-640.webp",
-      "1280": "/img/casos/web-casaca-portada-1280.webp",
-      "1920": "/img/casos/web-casaca-portada-1920.webp",
+      "640": "/img/casos/web-casaca-portada-d-640.webp",
+      "1280": "/img/casos/web-casaca-portada-d-1280.webp",
+      "1920": "/img/casos/web-casaca-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2515,9 +2515,9 @@
     ],
     "externo": "https://www.equilibriaweb.com.ar/",
     "portada": {
-      "640": "/img/casos/web-equilibria-portada-640.webp",
-      "1280": "/img/casos/web-equilibria-portada-1280.webp",
-      "1920": "/img/casos/web-equilibria-portada-1920.webp",
+      "640": "/img/casos/web-equilibria-portada-d-640.webp",
+      "1280": "/img/casos/web-equilibria-portada-d-1280.webp",
+      "1920": "/img/casos/web-equilibria-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2530,6 +2530,7 @@
   },
   {
     "slug": "web-laion",
+    "delGrupo": true,
     "titulo": "LAION",
     "subtitulo": "Sitio web · Graffiti writer",
     "categorias": [
@@ -2537,9 +2538,9 @@
     ],
     "externo": "https://laion.com.ar/",
     "portada": {
-      "640": "/img/casos/web-laion-portada-640.webp",
-      "1280": "/img/casos/web-laion-portada-1280.webp",
-      "1920": "/img/casos/web-laion-portada-1920.webp",
+      "640": "/img/casos/web-laion-portada-d-640.webp",
+      "1280": "/img/casos/web-laion-portada-d-1280.webp",
+      "1920": "/img/casos/web-laion-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2552,6 +2553,7 @@
   },
   {
     "slug": "web-laionbeats",
+    "delGrupo": true,
     "titulo": "Laionbeats",
     "subtitulo": "Sitio web · Productor musical",
     "categorias": [
@@ -2559,9 +2561,9 @@
     ],
     "externo": "https://laionbeats.com.ar/",
     "portada": {
-      "640": "/img/casos/web-laionbeats-portada-640.webp",
-      "1280": "/img/casos/web-laionbeats-portada-1280.webp",
-      "1920": "/img/casos/web-laionbeats-portada-1920.webp",
+      "640": "/img/casos/web-laionbeats-portada-d-640.webp",
+      "1280": "/img/casos/web-laionbeats-portada-d-1280.webp",
+      "1920": "/img/casos/web-laionbeats-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2574,6 +2576,7 @@
   },
   {
     "slug": "web-denoche",
+    "delGrupo": true,
     "titulo": "DENOCHE",
     "subtitulo": "Plataforma de venta de entradas",
     "categorias": [
@@ -2581,9 +2584,9 @@
     ],
     "externo": "https://denoche.ar/",
     "portada": {
-      "640": "/img/casos/web-denoche-portada-640.webp",
-      "1280": "/img/casos/web-denoche-portada-1280.webp",
-      "1920": "/img/casos/web-denoche-portada-1920.webp",
+      "640": "/img/casos/web-denoche-portada-d-640.webp",
+      "1280": "/img/casos/web-denoche-portada-d-1280.webp",
+      "1920": "/img/casos/web-denoche-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2603,9 +2606,9 @@
     ],
     "externo": "https://kaizenpanes.com.ar/",
     "portada": {
-      "640": "/img/casos/web-kaizen-portada-640.webp",
-      "1280": "/img/casos/web-kaizen-portada-1280.webp",
-      "1920": "/img/casos/web-kaizen-portada-1920.webp",
+      "640": "/img/casos/web-kaizen-portada-d-640.webp",
+      "1280": "/img/casos/web-kaizen-portada-d-1280.webp",
+      "1920": "/img/casos/web-kaizen-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2618,6 +2621,7 @@
   },
   {
     "slug": "web-futbol-denoche",
+    "delGrupo": true,
     "titulo": "DENOCHE Fútbol",
     "subtitulo": "Web app · Fútbol 5 entre amigos",
     "categorias": [
@@ -2625,9 +2629,9 @@
     ],
     "externo": "https://www.futbol.denoche.ar/",
     "portada": {
-      "640": "/img/casos/web-futbol-denoche-portada-640.webp",
-      "1280": "/img/casos/web-futbol-denoche-portada-1280.webp",
-      "1920": "/img/casos/web-futbol-denoche-portada-1920.webp",
+      "640": "/img/casos/web-futbol-denoche-portada-d-640.webp",
+      "1280": "/img/casos/web-futbol-denoche-portada-d-1280.webp",
+      "1920": "/img/casos/web-futbol-denoche-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2647,9 +2651,9 @@
     ],
     "externo": "https://tienda-mony.pages.dev/",
     "portada": {
-      "640": "/img/casos/web-mony-portada-640.webp",
-      "1280": "/img/casos/web-mony-portada-1280.webp",
-      "1920": "/img/casos/web-mony-portada-1920.webp",
+      "640": "/img/casos/web-mony-portada-d-640.webp",
+      "1280": "/img/casos/web-mony-portada-d-1280.webp",
+      "1920": "/img/casos/web-mony-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -2668,9 +2672,9 @@
       "integral"
     ],
     "portada": {
-      "640": "/img/casos/equilibria-portada-640.webp",
-      "1280": "/img/casos/equilibria-portada-1280.webp",
-      "1920": "/img/casos/equilibria-portada-1920.webp",
+      "640": "/img/casos/equilibria-portada-d-640.webp",
+      "1280": "/img/casos/equilibria-portada-d-1280.webp",
+      "1920": "/img/casos/equilibria-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -3206,9 +3210,9 @@
       "branding"
     ],
     "portada": {
-      "640": "/img/casos/empresa-black-portada-640.webp",
-      "1280": "/img/casos/empresa-black-portada-1280.webp",
-      "1920": "/img/casos/empresa-black-portada-1920.webp",
+      "640": "/img/casos/empresa-black-portada-d-640.webp",
+      "1280": "/img/casos/empresa-black-portada-d-1280.webp",
+      "1920": "/img/casos/empresa-black-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -3349,9 +3353,9 @@
       "integral"
     ],
     "portada": {
-      "640": "/img/casos/affum-portada-640.webp",
-      "1280": "/img/casos/affum-portada-1280.webp",
-      "1920": "/img/casos/affum-portada-1920.webp",
+      "640": "/img/casos/affum-portada-d-640.webp",
+      "1280": "/img/casos/affum-portada-d-1280.webp",
+      "1920": "/img/casos/affum-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -3613,9 +3617,9 @@
       "integral"
     ],
     "portada": {
-      "640": "/img/casos/kaizen-portada-640.webp",
-      "1280": "/img/casos/kaizen-portada-1280.webp",
-      "1920": "/img/casos/kaizen-portada-1920.webp",
+      "640": "/img/casos/kaizen-portada-d-640.webp",
+      "1280": "/img/casos/kaizen-portada-d-1280.webp",
+      "1920": "/img/casos/kaizen-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -3896,9 +3900,9 @@
       "ploteo"
     ],
     "portada": {
-      "640": "/img/casos/ploteo-vehicular-portada-640.webp",
-      "1280": "/img/casos/ploteo-vehicular-portada-1280.webp",
-      "1920": "/img/casos/ploteo-vehicular-portada-1920.webp",
+      "640": "/img/casos/ploteo-vehicular-portada-d-640.webp",
+      "1280": "/img/casos/ploteo-vehicular-portada-d-1280.webp",
+      "1920": "/img/casos/ploteo-vehicular-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -3988,9 +3992,9 @@
       "musical"
     ],
     "portada": {
-      "640": "/img/casos/spotify-covers-portada-640.webp",
-      "1280": "/img/casos/spotify-covers-portada-1280.webp",
-      "1920": "/img/casos/spotify-covers-portada-1920.webp",
+      "640": "/img/casos/spotify-covers-portada-d-640.webp",
+      "1280": "/img/casos/spotify-covers-portada-d-1280.webp",
+      "1920": "/img/casos/spotify-covers-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -4033,9 +4037,9 @@
       "flyers"
     ],
     "portada": {
-      "640": "/img/casos/flyers-portada-640.webp",
-      "1280": "/img/casos/flyers-portada-1280.webp",
-      "1920": "/img/casos/flyers-portada-1920.webp",
+      "640": "/img/casos/flyers-portada-d-640.webp",
+      "1280": "/img/casos/flyers-portada-d-1280.webp",
+      "1920": "/img/casos/flyers-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -4078,9 +4082,9 @@
       "ilustracion"
     ],
     "portada": {
-      "640": "/img/casos/tag-integridad-portada-640.webp",
-      "1280": "/img/casos/tag-integridad-portada-1280.webp",
-      "1920": "/img/casos/tag-integridad-portada-1920.webp",
+      "640": "/img/casos/tag-integridad-portada-d-640.webp",
+      "1280": "/img/casos/tag-integridad-portada-d-1280.webp",
+      "1920": "/img/casos/tag-integridad-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -4171,9 +4175,9 @@
       "redes"
     ],
     "portada": {
-      "640": "/img/casos/redes-para-marcas-portada-640.webp",
-      "1280": "/img/casos/redes-para-marcas-portada-1280.webp",
-      "1920": "/img/casos/redes-para-marcas-portada-1920.webp",
+      "640": "/img/casos/redes-para-marcas-portada-d-640.webp",
+      "1280": "/img/casos/redes-para-marcas-portada-d-1280.webp",
+      "1920": "/img/casos/redes-para-marcas-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -4510,9 +4514,9 @@
       "redes"
     ],
     "portada": {
-      "640": "/img/casos/portadas-portada-640.webp",
-      "1280": "/img/casos/portadas-portada-1280.webp",
-      "1920": "/img/casos/portadas-portada-1920.webp",
+      "640": "/img/casos/portadas-portada-d-640.webp",
+      "1280": "/img/casos/portadas-portada-d-1280.webp",
+      "1920": "/img/casos/portadas-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
@@ -4593,9 +4597,9 @@
       "foto"
     ],
     "portada": {
-      "640": "/img/casos/analogic-photos-portada-640.webp",
-      "1280": "/img/casos/analogic-photos-portada-1280.webp",
-      "1920": "/img/casos/analogic-photos-portada-1920.webp",
+      "640": "/img/casos/analogic-photos-portada-d-640.webp",
+      "1280": "/img/casos/analogic-photos-portada-d-1280.webp",
+      "1920": "/img/casos/analogic-photos-portada-d-1920.webp",
       "_wh": [
         1920,
         1502
