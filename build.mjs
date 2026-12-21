@@ -1105,10 +1105,32 @@ const leerLogo = (archivo) => readFileSync(`src/static/img/${archivo}.svg`, 'utf
   .replace(/\n/g, '');
 const LOGO_SVG = leerLogo('logo-vektor9');
 const logo = (clase) => LOGO_SVG.replaceAll('v9l', `v9-${clase}`).replace('<svg', `<svg class="logo-svg ${clase}"`);
-// Logo de la portada del inicio, armado por partes para su entrada (idea del usuario 2026-12-21): el logo se lee VEK arriba
-// y TOR abajo, y la O de TOR con su cola es a la vez el 9. Se separan la placa negra, las letras V E K T R, la O y la cola
-// (cada letra con su sombra). La placa negra va entera desde el principio (pedido del usuario: no recortarla); solo la cola
-// blanca aparece después, cuando se prende el 9.
+// Puntos de anclaje de un trazado SVG (el final de cada tramo), en coordenadas absolutas
+function anclas(d) {
+  const t = d.match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/g) || [];
+  const N = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7 };
+  const pts = [];
+  let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0;
+  while (i < t.length) {
+    if (/[a-zA-Z]/.test(t[i])) cmd = t[i++];
+    const lc = cmd.toLowerCase(), rel = cmd === lc;
+    if (lc === 'z') { x = sx; y = sy; if (i < t.length && !/[a-zA-Z]/.test(t[i])) break; continue; }
+    const a = t.slice(i, (i += N[lc])).map(Number);
+    if (lc === 'h') x = rel ? x + a[0] : a[0];
+    else if (lc === 'v') y = rel ? y + a[0] : a[0];
+    else { x = rel ? x + a.at(-2) : a.at(-2); y = rel ? y + a.at(-1) : a.at(-1); }
+    if (lc === 'm') { sx = x; sy = y; cmd = rel ? 'l' : 'L'; }
+    pts.push([x, y]);
+  }
+  return pts;
+}
+
+// Logo de la portada del inicio, armado para su entrada «trazo vectorial» (elegida por el usuario 2026-12-21 entre tres
+// opciones): como en un programa de diseño, aparece la caja de selección con sus tiradores, se dibujan los contornos de la
+// placa y de cada letra con sus puntos de anclaje, y después se rellena el logo. El logo se lee VEK arriba y TOR abajo, y la
+// O de TOR con su cola es a la vez el 9: se separan la placa negra y las letras V E K T O R y la cola (cada una con su sombra).
+// Los trazos, los puntos y la caja van acá en el HTML; su momento es una clase pv9-tN (N pasos de 50 ms, en styles.css),
+// porque la política de seguridad no deja poner estilos sueltos en el HTML.
 function logoPortada() {
   const svg = logo('logo-portada');
   const fin = svg.indexOf('</defs>') + 7;
@@ -1122,14 +1144,41 @@ function logoPortada() {
   // 1 V, 2 E, 3 K (arriba); 4 T, 5 O, 6 R (abajo); 7 la cola del 9 (debajo de la O)
   const letra = ([x, y]) => (y < 500 ? (x < 340 ? 1 : x < 650 ? 2 : 3) : x < 340 ? 4 : x < 740 ? (y < 620 ? 5 : 7) : 6);
   const grupos = {};
+  const contorno = {};
+  const trazado = (e) => e.match(/ d="([^"]+)"/)[1];
   for (const e of partes.slice(1)) {
     const sombra = e.includes('opacity=".3"');
-    (grupos[letra(pos(e))] ||= []).push(sombra ? e.replace(/^<(path|rect) /, '<$1 class="pv9-sombra" ') : e);
+    const k = letra(pos(e));
+    (grupos[k] ||= []).push(sombra ? e.replace(/^<(path|rect) /, '<$1 class="pv9-sombra" ') : e);
+    if (!sombra) contorno[k] = trazado(e);
   }
+  if (Object.keys(contorno).length !== 7) throw new Error('logo-vektor9.svg cambió: revisar logoPortada()');
   const g = (k) => `<g class="pv9-letra pv9-l${k}">${grupos[k].join('')}</g>`;
   const placa = partes[0].replace('<path ', '<path class="pv9-placa" ');
-  return svg.slice(0, fin) + placa
-    + `<g class="pv9-resto">${[1, 2, 3, 4, 6].map(g).join('')}</g><g class="pv9-o">${g(5)}</g><g class="pv9-cola">${g(7)}</g></svg>`;
+  const paso = (s) => `pv9-t${Math.round(s * 20)}`; // momento en pasos de 50 ms
+  // Caja de selección con sus 8 tiradores, un poco por fuera del logo
+  const [vx, vy, vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);
+  const m = 14;
+  let tiradores = '', n = 0;
+  [vx - m, vx + vw / 2, vx + vw + m].forEach((x, i) => [vy - m, vy + vh / 2, vy + vh + m].forEach((y, j) => {
+    if (i !== 1 || j !== 1) tiradores += `<rect class="pv9-tirador ${paso(0.55 + n++ * 0.03)}" x="${x - 5}" y="${y - 5}" width="10" height="10"/>`;
+  }));
+  const caja = `<g class="pv9-caja"><rect class="pv9-marco" pathLength="1" x="${vx - m}" y="${vy - m}" width="${vw + 2 * m}" height="${vh + 2 * m}"/>${tiradores}</g>`;
+  // Contornos: primero la placa, después V E K, T O R y la cola del 9 (inicio y duración en segundos). Cada punto de anclaje
+  // aparece cuando el trazo pasa por él (aproximado por la distancia recorrida).
+  const orden = [[trazado(partes[0]), 0.2, 1.35], ...[1, 2, 3, 4, 5, 6].map((k, i) => [contorno[k], 0.5 + i * 0.12, 0.9]), [contorno[7], 1.35, 0.55]];
+  let lineas = '', puntos = '';
+  orden.forEach(([d, inicio, dura], i) => {
+    lineas += `<path class="pv9-trazo pv9-trazo${i} ${paso(inicio)}" pathLength="1" d="${d}"/>`;
+    const pts = anclas(d);
+    let largo = 0;
+    const recorrido = pts.map((p, j) => (largo += j ? Math.hypot(p[0] - pts[j - 1][0], p[1] - pts[j - 1][1]) : 0));
+    pts.forEach(([x, y], j) => {
+      puntos += `<rect class="pv9-nodo ${paso(inicio + (dura * recorrido[j]) / (largo || 1))}" x="${(x - 3.2).toFixed(1)}" y="${(y - 3.2).toFixed(1)}" width="6.4" height="6.4"/>`;
+    });
+  });
+  return svg.slice(0, fin) + placa + [1, 2, 3, 4, 6, 5, 7].map(g).join('')
+    + `${caja}<g class="pv9-trazos">${lineas}</g><g class="pv9-nodos">${puntos}</g></svg>`;
 }
 
 const ICONOS_MENU =
