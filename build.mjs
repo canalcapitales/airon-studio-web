@@ -10,7 +10,7 @@ import { AREAS_CONTACTO } from './src/data/contacto.mjs';
 const OUT = 'dist';
 const SITIO = {
   // Dirección pública de la web. Cambiarla cuando se conecte el dominio propio.
-  url: 'https://aironstudio.com.ar',
+  url: 'https://vektor9.com.ar', // dirección principal desde 2026-12-21 (aironstudio.com.ar lleva acá con una redirección de Cloudflare)
   linkedin: 'https://www.linkedin.com/in/aironstudio/',
   instagram: 'https://www.instagram.com/_aironstudio/',
 };
@@ -415,7 +415,7 @@ const TXT = {
       cta: 'Anunciá tu marca acá',
       ejemplo: 'Espacio disponible para tu marca',
       abre: 'se abre en otra pestaña',
-      mensaje: 'Hola, me interesa anunciar mi marca en la marquesina de aironstudio.com.ar. ¿Me pasan información?',
+      mensaje: 'Hola, me interesa anunciar mi marca en la marquesina de vektor9.com.ar. ¿Me pasan información?',
     },
     heroLead: 'Branding, diseño gráfico, diseño web, sistemas de gestión, gráfica musical, motion, arte urbano y fotografía analógica.',
     verProyectos: 'Explorá las áreas →', hablemos: 'Contacto', disciplinasAria: 'Disciplinas',
@@ -894,7 +894,7 @@ const TXT = {
       cta: 'Advertise your brand here',
       ejemplo: 'Space available for your brand',
       abre: 'opens in a new tab',
-      mensaje: 'Hi, I’m interested in advertising my brand on the aironstudio.com.ar banner. Could you send me more information?',
+      mensaje: 'Hi, I’m interested in advertising my brand on the vektor9.com.ar banner. Could you send me more information?',
     },
     heroLead: 'Branding, graphic design, web design, management systems, music artwork, motion, street art and analog photography.',
     verProyectos: 'Explore our areas →', hablemos: 'Contact', disciplinasAria: 'Disciplines',
@@ -1290,7 +1290,7 @@ function marquesinaPublicidad(l, variante = '') {
   const conOrigen = (url) => {
     const u = new URL(url);
     if (!u.searchParams.has('utm_source')) {
-      u.searchParams.set('utm_source', 'aironstudio.com.ar');
+      u.searchParams.set('utm_source', 'vektor9.com.ar');
       u.searchParams.set('utm_medium', 'marquesina');
     }
     return u.toString();
