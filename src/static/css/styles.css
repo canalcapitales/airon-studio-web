@@ -1792,35 +1792,43 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .pv9-logo .logo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pv9-brillo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat 120% 0 / 300% 100%;
   -webkit-mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; }
-.pv9-pie { display: grid; justify-items: center; gap: 12px; text-align: center; animation: pv9-sube .9s var(--ease-out) 3.4s both; }
+.pv9-pie { display: grid; justify-items: center; gap: 12px; text-align: center; animation: pv9-sube .9s var(--ease-out) 3.3s both; }
 .pv9-rubro { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1; font-size: clamp(28px, 3.6vw, 54px); padding-top: .08em;
   background: var(--cromo-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pv9-bajada { max-width: 44em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; color: var(--texto-2); text-wrap: balance; }
 .pv9-botones { justify-content: center; margin-top: 8px; }
 .pv9-contacto { background: rgba(12, 13, 14, .5); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pv9-contacto:hover { background: var(--ink); color: var(--bg); }
-/* La entrada del logo, en cuatro segundos */
+/* La entrada del logo (fluida, pedido del usuario 2026-12-21: sin rebotes ni titileos, todo encadenado y suave):
+   0,1 s la placa · 0,3–1,6 s V E K T O R de a una · 2,0 s se apagan · 2,6 s se prende la O y baja la cola (el 9) ·
+   3,3 s se prende todo · 3,7 s brillo cromo */
 .pv9-letra, .pv9-o, .pv9-cola { transform-box: fill-box; }
-.pv9-placa { transform-box: fill-box; transform-origin: center; animation: pv9-placa .6s var(--ease-out) .2s both; }
-.pv9-letra { transform-origin: 50% 100%; animation: pv9-prende .5s ease-out both; }
-.pv9-l1 { animation-delay: .6s; } .pv9-l2 { animation-delay: .84s; } .pv9-l3 { animation-delay: 1.08s; }
-.pv9-l4 { animation-delay: 1.32s; } .pv9-l5 { animation-delay: 1.56s; } .pv9-l6 { animation-delay: 1.8s; }
-.pv9-l7 { animation: pv9-cae .5s cubic-bezier(.2, 1.5, .4, 1) 2.85s both; }
-.pv9-resto { animation: pv9-resto 4s linear both; }
-.pv9-o { transform-origin: center; animation: pv9-o 4s linear both; }
-.pv9-cola { animation: pv9-cola 4s linear both; }
-.pv9-logo .logo-svg { animation: pv9-resplandor 1.1s ease 3.5s both; }
-.pv9-brillo { animation: pv9-brillo 1.2s ease-in-out 3.75s both; }
+.pv9-placa { transform-box: fill-box; transform-origin: center; animation: pv9-placa .7s var(--ease-out) .1s both; }
+.pv9-letra { animation: pv9-prende .7s cubic-bezier(.22, .8, .3, 1) both; }
+.pv9-l1 { animation-delay: .3s; } .pv9-l2 { animation-delay: .46s; } .pv9-l3 { animation-delay: .62s; }
+.pv9-l4 { animation-delay: .78s; } .pv9-l5 { animation-delay: .94s; } .pv9-l6 { animation-delay: 1.1s; }
+.pv9-l7 { animation: pv9-baja .75s cubic-bezier(.22, .8, .3, 1) 2.6s both; }
+.pv9-resto { animation: pv9-resto 4s both; }
+.pv9-o { animation: pv9-o 4s both; }
+.pv9-cola { animation: pv9-cola 4s both; }
+.pv9-logo .logo-svg { animation: pv9-resplandor 1.6s ease-in-out 3.1s both; }
+.pv9-brillo { animation: pv9-brillo 1.4s ease-in-out 3.7s both; }
 @keyframes pv9-aparece { from { opacity: 0; } }
 @keyframes pv9-sube { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pv9-correr { to { transform: translateX(-50%); } }
-@keyframes pv9-placa { from { opacity: 0; transform: scale(.94); } }
-@keyframes pv9-prende { 0% { opacity: 0; transform: translateY(-34%) scale(.7); } 38% { opacity: 1; transform: translateY(5%) scale(1.06); } 52% { opacity: .3; } 64% { opacity: 1; transform: translateY(-1%) scale(.99); } 100% { opacity: 1; transform: none; } }
-@keyframes pv9-cae { from { transform: translateY(-40%); } }
-@keyframes pv9-resto { 0%, 57.5% { opacity: 1; } 62%, 87% { opacity: .12; } 88.5% { opacity: .75; } 90% { opacity: .2; } 92.5%, 100% { opacity: 1; } }
-@keyframes pv9-o { 0%, 57.5% { opacity: 1; transform: none; } 62%, 71% { opacity: .12; transform: none; } 72.5% { opacity: .9; transform: scale(1.1); } 74% { opacity: .3; } 77% { opacity: 1; transform: scale(.98); } 80%, 100% { opacity: 1; transform: none; } }
-@keyframes pv9-cola { 0%, 71% { opacity: 0; } 72.5% { opacity: .85; } 74% { opacity: .25; } 76%, 100% { opacity: 1; } }
-@keyframes pv9-resplandor { 0%, 100% { filter: none; } 35% { filter: drop-shadow(0 0 22px rgba(255, 255, 255, .4)); } }
+@keyframes pv9-placa { from { opacity: 0; transform: scale(.97); } }
+@keyframes pv9-prende { from { opacity: 0; transform: translateY(12%); } }
+@keyframes pv9-baja { from { transform: translateY(-30%); } }
+@keyframes pv9-resto {
+  0%, 50% { opacity: 1; animation-timing-function: ease-in-out; }
+  62%, 82% { opacity: .14; animation-timing-function: ease-in-out; }
+  95%, 100% { opacity: 1; } }
+@keyframes pv9-o {
+  0%, 50% { opacity: 1; animation-timing-function: ease-in-out; }
+  62%, 65% { opacity: .14; animation-timing-function: ease-out; }
+  80%, 100% { opacity: 1; } }
+@keyframes pv9-cola { 0%, 65% { opacity: 0; animation-timing-function: ease-out; } 80%, 100% { opacity: 1; } }
+@keyframes pv9-resplandor { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 45% { filter: drop-shadow(0 0 26px rgba(255, 255, 255, .35)); } }
 @keyframes pv9-brillo { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 @media (max-width: 759px) {
   .pv9-logo { width: min(90vw, max(280px, calc((100svh - var(--header-h) - 330px) * 2.4))); }
