@@ -24,9 +24,9 @@ function tema() {
   const html = document.documentElement;
   const boton = document.querySelector('.tema-btn');
   if (!boton) return;
-  const sistema = matchMedia('(prefers-color-scheme: dark)');
   const meta = document.querySelector('meta[name="theme-color"]');
-  const oscuro = () => (html.dataset.tema ? html.dataset.tema === 'oscuro' : sistema.matches);
+  // VEKTOR9 abre en negro para todos; el modo claro es solo si el visitante lo elige con el botón
+  const oscuro = () => html.dataset.tema !== 'claro';
   const pintar = () => {
     const texto = oscuro() ? MSG.temaClaro : MSG.temaOscuro;
     boton.setAttribute('aria-label', texto);
@@ -41,7 +41,6 @@ function tema() {
     } catch (e) {}
     pintar();
   });
-  sistema.addEventListener('change', pintar);
   pintar();
 }
 
@@ -424,7 +423,7 @@ function bajarArchivo(blob, nombre) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-// Dibuja el presupuesto en una hoja A4 (1240 × 1754 px, 150 ppp) con la identidad de AIRON.
+// Dibuja el presupuesto en una hoja A4 (1240 × 1754 px, 150 ppp) con la identidad de VEKTOR9 (negro y acero).
 // Si el contenido no entra, se vuelve a dibujar un poco más chico.
 async function dibujarPresupuesto(d, X) {
   await Promise.all(['400 40px Anton', '400 20px "Instrument Sans"', '600 20px "Instrument Sans"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
@@ -445,7 +444,7 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   c.width = W;
   c.height = H;
   const x = c.getContext('2d');
-  const TINTA = '#111111', FONDO = '#F2F0EB', GRIS = '#5A5750', ROJO = '#FF0000';
+  const TINTA = '#0C0D0E', FONDO = '#ECEDEF', GRIS = '#55595F', ACERO = '#6B7078';
   const px = (n) => Math.round(n * e);
   const letra = (peso, tam, familia, color = TINTA, espacio = 0) => {
     x.font = `${peso} ${px(tam)}px ${familia}`;
@@ -476,7 +475,7 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   // Logo y, a la derecha, tipo de documento, fecha y número
   x.drawImage(logo, M, M, 380, (380 * vh) / vw);
   x.textAlign = 'right';
-  letra(500, 22, MONO, ROJO, 2);
+  letra(500, 22, MONO, ACERO, 2);
   x.fillText(X.doc.titulo.toUpperCase(), W - M, M + 22);
   letra(400, 22, MONO, GRIS, 1);
   x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + 56);
@@ -549,10 +548,10 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   letra(500, 22, MONO, TINTA, 2);
   x.fillText(X.total.toUpperCase(), M, y);
   let tamano = 96;
-  letra(400, tamano, 'Anton', ROJO);
+  letra(400, tamano, 'Anton', ACERO);
   while (x.measureText(d.total).width > W - M * 2 && tamano > 44) {
     tamano -= 4;
-    letra(400, tamano, 'Anton', ROJO);
+    letra(400, tamano, 'Anton', ACERO);
   }
   y += px(tamano) + 4;
   x.fillText(d.total, M - 2, y);
@@ -562,7 +561,7 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   for (const aviso of [...d.avisos, d.noIncluye, X.doc.validez]) {
     letra(400, 22, SANS);
     const lineas = envolver(aviso, W - M * 2 - 28);
-    x.fillStyle = ROJO;
+    x.fillStyle = ACERO;
     x.fillRect(M, y - px(12), 9, 9);
     letra(400, 22, SANS);
     lineas.forEach((l, j) => x.fillText(l, M + 28, y + j * px(29)));
@@ -577,7 +576,7 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   // Pie negro con los datos de contacto
   x.fillStyle = TINTA;
   x.fillRect(0, H - PIE, W, PIE);
-  x.fillStyle = ROJO;
+  x.fillStyle = ACERO;
   x.fillRect(M, H - PIE / 2 - 7, 14, 14);
   x.font = '500 24px "IBM Plex Mono"';
   if ('letterSpacing' in x) x.letterSpacing = '2px';
@@ -888,7 +887,7 @@ async function hojasPresupuestoDiseno(d, X, C) {
   await logo.decode();
 
   const W = 1240, H = 1754, M = 96, PIE = 110, LIMITE = H - PIE - 50;
-  const TINTA = '#111111', FONDO = '#F2F0EB', GRIS = '#5A5750', ROJO = '#FF0000', LINEA = '#D5D1C8';
+  const TINTA = '#0C0D0E', FONDO = '#ECEDEF', GRIS = '#55595F', ACERO = '#6B7078', LINEA = '#D3D6DA';
   const MONO = '"IBM Plex Mono"', SANS = '"Instrument Sans"';
   const hojas = [];
   let x, y;
@@ -927,7 +926,7 @@ async function hojasPresupuestoDiseno(d, X, C) {
     const ancho = primera ? 380 : 260;
     x.drawImage(logo, M, M, ancho, (ancho * vh) / vw);
     x.textAlign = 'right';
-    letra(500, 22, MONO, ROJO, 2);
+    letra(500, 22, MONO, ACERO, 2);
     x.fillText(X.doc.titulo.toUpperCase(), W - M, M + 22);
     letra(400, 22, MONO, GRIS, 1);
     x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + 56);
@@ -1027,10 +1026,10 @@ async function hojasPresupuestoDiseno(d, X, C) {
   letra(500, 22, MONO, TINTA, 2);
   x.fillText(X.total.toUpperCase(), M, y);
   tam = 96;
-  letra(400, tam, 'Anton', ROJO);
+  letra(400, tam, 'Anton', ACERO);
   while (x.measureText(d.dinero(d.total)).width > W - M * 2 && tam > 44) {
     tam -= 4;
-    letra(400, tam, 'Anton', ROJO);
+    letra(400, tam, 'Anton', ACERO);
   }
   y += tam + 4;
   x.fillText(d.dinero(d.total), M - 2, y);
@@ -1044,7 +1043,7 @@ async function hojasPresupuestoDiseno(d, X, C) {
     espacio(lineas.length * 29 + 14);
     y += 14;
     if (cuadro) {
-      x.fillStyle = ROJO;
+      x.fillStyle = ACERO;
       x.fillRect(M, y + 10, 9, 9);
     }
     letra(400, 22, SANS);
@@ -1066,7 +1065,7 @@ async function hojasPresupuestoDiseno(d, X, C) {
     const c = h.getContext('2d');
     c.fillStyle = TINTA;
     c.fillRect(0, H - PIE, W, PIE);
-    c.fillStyle = ROJO;
+    c.fillStyle = ACERO;
     c.fillRect(M, H - PIE / 2 - 7, 14, 14);
     c.font = '500 22px "IBM Plex Mono"';
     if ('letterSpacing' in c) c.letterSpacing = '2px';

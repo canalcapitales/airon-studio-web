@@ -1167,7 +1167,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   <link rel="canonical" href="${url}">
   ${alternas}
   <link rel="alternate" hreflang="x-default" href="${SITIO.url}${rutaDe('es', clave, slug)}">
-  <meta name="theme-color" content="#F2F0EB">
+  <meta name="theme-color" content="#0C0D0E">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${T.ogLocale}">
@@ -2289,7 +2289,7 @@ function paginaTarifarios(l) {
     .map(([ruta, titulo, texto, boton], i) => {
       const x = P.extra[ruta] || {};
       const n2 = String(i + 1).padStart(2, '0');
-      const portada = `<span class="herr-portada herr-portada--${i % 2 ? 'negra' : 'roja'}" aria-hidden="true">
+      const portada = `<span class="herr-portada herr-portada--${i % 2 ? 'negra' : 'cromo'}" aria-hidden="true">
               <span class="herr-top mono"><span>★ ${esc(P.etiqueta)}</span><span>${n2} / ${String(total).padStart(2, '0')}</span></span>
               <span class="herr-num">${n2}</span>
               <span class="herr-centro">
@@ -2351,7 +2351,7 @@ function paginaTarifarios(l) {
     </div>
   </section>
   ${marquesinaPublicidad(l, 'compacta')}
-  <section class="seccion faq-roja">
+  <section class="seccion faq-cromo">
     <div class="wrap faq-grid">
       <div>
         <span class="kicker mono">${F.kicker}</span>
