@@ -13,7 +13,7 @@ const MSG = EN
 
 document.addEventListener('DOMContentLoaded', () => {
   // Cada parte arranca por separado: si una falla, las demás siguen funcionando
-  [menu, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, botonesMagneticos].forEach((iniciar) => {
+  [menu, apariciones, contadores, textosQueSeArman, cursorMira, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, botonesMagneticos].forEach((iniciar) => {
     try { iniciar(); } catch (e) { console.error(e); }
   });
 });
@@ -176,15 +176,16 @@ function botonesMagneticos() {
   });
 }
 
-// ----- Cursor con la estrella del logo (solo en computadora) -----
-function cursorEstrella() {
+// ----- Cursor «mira vectorial» de VEKTOR9 (solo en computadora; elegido por el usuario 2026-12-21, reemplaza la estrella de AIRON) -----
+function cursorMira() {
   if (!matchMedia('(pointer: fine)').matches || MOVIMIENTO_REDUCIDO) return;
   const html = document.documentElement;
   const cursor = document.createElement('div');
   cursor.className = 'cursor';
   cursor.setAttribute('aria-hidden', 'true');
   cursor.innerHTML =
-    '<svg viewBox="731.8 70.7 352.3 352.3" fill="currentColor"><path d="M1084.08,246.8c-158.73,9.62-166.53,17.42-176.15,176.15-9.62-158.73-17.42-166.53-176.15-176.15,158.73-9.62,166.53-17.42,176.15-176.15,9.62,158.73,17.42,166.53,176.15,176.15Z"/></svg><span></span>';
+    '<svg viewBox="0 0 34 34"><line class="mira-a" x1="17" y1="1" x2="17" y2="12"/><line class="mira-b" x1="17" y1="22" x2="17" y2="33"/>' +
+    '<line class="mira-c" x1="1" y1="17" x2="12" y2="17"/><line class="mira-d" x1="22" y1="17" x2="33" y2="17"/><rect x="12.5" y="12.5" width="9" height="9"/></svg><span></span>';
   document.body.appendChild(cursor);
   const etiqueta = cursor.querySelector('span');
   html.classList.add('cursor-activo');
@@ -196,11 +197,11 @@ function cursorEstrella() {
     const enlace = sobre.closest('a, button, [role="button"], label, summary');
     cursor.classList.toggle('ver', !!tarjeta);
     cursor.classList.toggle('enlace', !tarjeta && !!enlace);
-    // Sobre fondos negros o rojos la estrella se pone clara para que no se pierda
+    // Sobre bloques oscuros la mira usa el blanco del texto
     cursor.classList.toggle('oscuro', !!sobre.closest('.site-footer, .numeros, .franja, .menu-open .nav, .cta, .btn-accent'));
     if (tarjeta) etiqueta.textContent = tarjeta.dataset.cursor;
   };
-  // La estrella va pegada al mouse y solo se redibuja cuando el mouse se mueve (una vez por cuadro)
+  // La mira va pegada al mouse y solo se redibuja cuando el mouse se mueve (una vez por cuadro)
   const dibujar = () => {
     pendiente = false;
     cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;

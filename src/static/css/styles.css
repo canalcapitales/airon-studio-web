@@ -1093,23 +1093,30 @@ html:not(.js) .calc-salida { display: none; }
 .web-home .armando, .faq-cromo .armando, .cta .armando { color: #61666D !important; }
 .carrusel .armando { color: var(--pleno-acento) !important; }
 
-/* ---------- cursor estrella (solo computadora) ---------- */
+/* ---------- cursor «mira vectorial» (solo computadora; desde 2026-12-21, antes la estrella de AIRON) ---------- */
 .cursor { display: none; }
 @media (pointer: fine) {
   .cursor-activo, .cursor-activo * { cursor: none !important; }
   .cursor-activo input, .cursor-activo textarea, .cursor-activo select { cursor: text !important; }
   .cursor {
     display: flex; position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
-    width: 28px; height: 28px; margin: -14px 0 0 -14px; align-items: center; justify-content: center;
+    width: 34px; height: 34px; margin: -17px 0 0 -17px; align-items: center; justify-content: center;
     border-radius: 999px; color: var(--acento); transition: width var(--dur-micro) var(--ease-out), height var(--dur-micro) var(--ease-out), margin var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
     opacity: 0; will-change: transform;
   }
   .cursor.visible { opacity: 1; }
-  .cursor svg { width: 22px; height: 22px; transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
+  .cursor svg { width: 34px; height: 34px; overflow: visible; transition: opacity var(--dur-micro) var(--ease-out); }
+  .cursor line, .cursor rect { fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform var(--dur-micro) var(--ease-out); }
+  .cursor rect { transform-origin: 17px 17px; transform: scale(0); }
   .cursor span { position: absolute; font: 600 14px/1 var(--f-texto); color: var(--sobre-acento); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out); }
-  .cursor.enlace svg { transform: scale(1.5) rotate(45deg); }
+  /* En un enlace la cruz se abre y aparece el cuadradito de un punto de ancla */
+  .cursor.enlace .mira-a { transform: translateY(-5px); }
+  .cursor.enlace .mira-b { transform: translateY(5px); }
+  .cursor.enlace .mira-c { transform: translateX(-5px); }
+  .cursor.enlace .mira-d { transform: translateX(5px); }
+  .cursor.enlace rect { transform: scale(1); }
   .cursor:not(.ver) { color: #fff; mix-blend-mode: difference; }
-  .cursor.ver { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--acento); }
+  .cursor.ver { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--cromo); }
   .cursor.ver svg { opacity: 0; }
   .cursor.ver span { opacity: 1; }
   .cursor.oscuro { color: var(--sobre-bloque); }
