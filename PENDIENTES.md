@@ -1,4 +1,4 @@
-# Pendientes — Web AIRON Design
+# Pendientes — Web VEKTOR9
 
 Tareas para retomar. Cada una dice qué hace falta y quién lo hace.
 
@@ -105,7 +105,7 @@ Los sistemas de gestión forman parte del área **Web y sistemas** (filtro en Pr
 ## Otros detalles anotados
 
 - **CapiTales (diseño web):** agregarlo cuando se lance (01/04/2027) o antes si hay permiso, con capturas, rol y año.
-- **Branding x AIRON Design:** ~~faltaban identidades en el muro~~ ✔ El muro muestra las 26 identidades de `src/data/logos.json` (el número se calcula solo).
+- **Branding x VEKTOR9:** ~~faltaban identidades en el muro~~ ✔ El muro muestra las 26 identidades de `src/data/logos.json` (el número se calcula solo).
 - **Muro de logos:** ✔ Reemplazado por los logos nuevos (hoy 26) (`src/data/logos.json`). Para sumar uno: el archivo va en `src/static/img/logos/` y se agrega una línea en ese JSON.
 - **Traducción al inglés:** revisarla (`src/data/proyectos.en.json`). Cada proyecto nuevo necesita su texto en inglés.
 

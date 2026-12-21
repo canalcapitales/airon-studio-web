@@ -1,4 +1,4 @@
-// Genera el sitio estático de AIRON Design en la carpeta dist/, en español (/) e inglés (/en/).
+// Genera el sitio estático de VEKTOR9 en la carpeta dist/, en español (/) e inglés (/en/).
 // Uso: node build.mjs   (no necesita instalar nada)
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, renameSync } from 'node:fs';
@@ -45,9 +45,9 @@ const TXT = {
     portadaAria: 'Trabajos del estudio',
     descripcion: 'Estudio de diseño multimedial en Buenos Aires desde 2015. Branding, diseño gráfico, diseño web, gráfica musical, motion, arte urbano y fotografía analógica.',
     heroKicker: ['Estudio de diseño multimedial', 'Buenos Aires · desde 2015'],
-    saltar: 'Saltar al contenido', inicioAria: 'AIRON Design — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
+    saltar: 'Saltar al contenido', inicioAria: 'VEKTOR9 — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
     nav: { inicio: 'Inicio', proyectos: 'Trabajos', web: 'Diseño web', clientes: 'Clientes', estudio: 'Nosotros', contacto: 'Contacto' },
-    // Sección Diseño web de AIRON Design (#diseno-web): muestra las webs publicadas y lleva al formulario con "web" elegido
+    // Sección Diseño web de VEKTOR9 (#diseno-web): muestra las webs publicadas y lleva al formulario con "web" elegido
     confian: {
       kicker: 'Clientes', titulo: 'Quiénes confían en nosotros',
       texto: (n) => `${n} marcas nos eligieron para su imagen: empresas, comercios, gastronomía, inmobiliarias, música y cultura.`,
@@ -62,7 +62,7 @@ const TXT = {
     cli: {
       titulo: 'Clientes', kicker: 'Explorá nuestros trabajos',
       lead: 'Las marcas, empresas y artistas con los que trabajamos. Cada cliente reúne todos sus trabajos, de todas las áreas.',
-      desc: 'Clientes de AIRON Design: empresas, inmobiliarias, gastronomía, comercios y artistas, con todos sus trabajos de branding, redes, gráfica, web y murales.',
+      desc: 'Clientes de VEKTOR9: empresas, inmobiliarias, gastronomía, comercios y artistas, con todos sus trabajos de branding, redes, gráfica, web y murales.',
       todos: 'Todos', filtrar: 'Filtrar clientes por rubro', uno: 'cliente', varios: 'clientes', trabajo: 'trabajo', trabajos: 'trabajos',
       colecciones: 'Colecciones', enColecciones: 'También en las colecciones', coleccionesTexto: 'Series que reúnen piezas para muchos clientes: marcas, portadas, flyers y redes.',
       masMarcas: 'Más marcas que diseñamos', masMarcasTexto: 'Identidades que forman parte del muro de marcas.', verMuro: 'Ver el muro de marcas →',
@@ -140,7 +140,7 @@ const TXT = {
       lead: 'Pegá o escribí un texto y copialo en el formato que necesites: todo en mayúsculas, todo en minúsculas, con mayúscula después de cada punto o con mayúscula en cada palabra. Funciona en tu navegador: el texto no se envía a ningún lado.',
       campo: 'Tu texto',
       ejemplo: 'Pegá o escribí acá tu texto',
-      inicial: 'hola. ESTE ES UN TEXTO de ejemplo para AIRON design.\n¿querés probar con el tuyo?',
+      inicial: 'hola. ESTE ES UN TEXTO de ejemplo para VEKTOR9.\n¿querés probar con el tuyo?',
       copiar: 'Copiar',
       copiado: 'Copiado ✓',
       limpiar: 'Borrar',
@@ -399,7 +399,7 @@ const TXT = {
         h1: 'Calculadora de murales',
         lead: 'Calculá cuánto cobrar (o cuánto cuesta) un mural según el Tarifario Mural 2026 de la comunidad de muralistas de Argentina. Cargá las medidas, elegí las opciones y descargá el presupuesto en PDF o imagen.',
         compartir: 'Link directo para compartir la calculadora',
-        muralesKicker: 'AIRON Design',
+        muralesKicker: 'VEKTOR9',
         muralesTitulo: '¿Buscás quién pinte tu mural?',
         muralesTexto: 'Diseñamos y pintamos murales para locales, oficinas y marcas, desde la identidad de cada cliente.',
         muralesBoton: 'Conocé nuestros murales →',
@@ -426,19 +426,19 @@ const TXT = {
     numeros: ['Años de estudio', 'Trabajos en el portafolio', 'Identidades de marca', 'Clientes', 'Nuestro mural más grande', 'Disciplinas creativas'],
     portafolio: 'Explorá nuestros trabajos', proyectos: 'Trabajos', todos: 'Todos', filtrarAria: 'Filtrar por categoría', proyectosCont: 'proyectos', sinProyectos: 'Estamos preparando los proyectos de esta categoría.', sinProyectosCta: 'Contanos qué necesitás →',
     listadoLead: 'Diseño integral, branding, redes sociales, ploteo vehicular, flyers, gráfica musical, motion, diseño web, murales, fotografía e ilustración. Cada proyecto está en su área principal.',
-    listadoDesc: 'Portafolio de AIRON Design: diseño integral para empresas, branding, redes sociales, ploteo vehicular, flyers, gráfica musical, motion, diseño web, murales, fotografía e ilustración.',
+    listadoDesc: 'Portafolio de VEKTOR9: diseño integral para empresas, branding, redes sociales, ploteo vehicular, flyers, gráfica musical, motion, diseño web, murales, fotografía e ilustración.',
     portadaDe: (t) => `Portada del proyecto ${t}`, imagenDe: (t, k, n) => `${t} — imagen ${k} de ${n}`, ampliar: 'Ampliar', muro: { titulo: 'Muro de marcas', texto: 'Logos diseñados para artistas, comercios, empresas e instituciones. Filtrá por rubro y tocá cada marca para verla en grande.', todas: 'Todas', marcas: 'marcas', rubros: 'rubros', verCaso: 'Ver caso', filtrar: 'Filtrar marcas por rubro' },
     videoDe: (t) => `Video del proyecto ${t}`, videoPausar: 'Pausar video', videoSeguir: 'Reproducir video',volver: '← Todos los trabajos', fichaAria: 'Ficha del proyecto', imagenesAria: 'Imágenes del proyecto',
     ctaSinBehance: '¿Tu marca es la próxima?', botonSinBehance: 'Pedí tu marca →', ctaProyectoGeneral: '¿Tenés un proyecto en mente?', botonProyecto: 'Pedí tu presupuesto →', otros: 'Otros proyectos', anterior: '← Anterior', siguiente: 'Siguiente →',
-    proyectoDe: 'Proyecto de AIRON Design.',
-    descProyecto: (cats) => `${cats} por AIRON Design, estudio de diseño multimedial en Buenos Aires.`,
+    proyectoDe: 'Proyecto de VEKTOR9.',
+    descProyecto: (cats) => `${cats} por VEKTOR9, estudio de diseño multimedial en Buenos Aires.`,
     visor: { aria: 'Visor de imágenes', cerrar: 'Cerrar', ant: 'Imagen anterior', sig: 'Imagen siguiente' },
-    estudioTitulo: 'Nosotros', elEstudio: 'Nosotros · AIRON Design', estudioH1: 'Diseño con mirada integral',
-    estudioDesc: 'AIRON Design es un estudio de diseño multimedial que trabaja desde 2015 en Buenos Aires. Lo dirige Matías González, con diseñadores, programadores y muralistas.',
+    estudioTitulo: 'Nosotros', elEstudio: 'Nosotros · VEKTOR9', estudioH1: 'Diseño con mirada integral',
+    estudioDesc: 'VEKTOR9 es un estudio de diseño multimedial que trabaja desde 2015 en Buenos Aires. Lo dirige Matías González, con diseñadores, programadores y muralistas.',
     cargoEstudio: 'Fundador y director del estudio',
     equipoKicker: 'Equipo',
     equipoTitulo: 'Un equipo para cada proyecto',
-    equipoTexto: 'AIRON Design reúne profesionales de distintas disciplinas. Según lo que necesita cada marca armamos el equipo justo, y Matías González coordina el proyecto de principio a fin: es tu contacto directo en cada etapa.',
+    equipoTexto: 'VEKTOR9 reúne profesionales de distintas disciplinas. Según lo que necesita cada marca armamos el equipo justo, y Matías González coordina el proyecto de principio a fin: es tu contacto directo en cada etapa.',
     equipo: [
       ['Dirección creativa', 'Matías González, fundador del estudio. Define el concepto, coordina al equipo y cuida que cada pieza cumpla su objetivo.'],
       ['Diseño gráfico y de marca', 'Identidades, logos, manuales de marca, packaging y piezas gráficas.'],
@@ -453,11 +453,11 @@ const TXT = {
       ['Producción gráfica', 'Coordinación de imprenta, ploteo y cartelería para que todo salga igual que en pantalla.'],
     ],
     estudioTextos: [
-      `AIRON Design es un estudio de diseño multimedial. Nació en ${FUNDACION} como AIRON Studio, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
+      `VEKTOR9 es un estudio de diseño multimedial. Nació en ${FUNDACION} como AIRON Studio, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
       'Desarrollamos proyectos que combinan estrategia, diseño y comunicación, creando identidades y experiencias visuales capaces de conectar marcas con sus públicos.',
       'Trabajamos en la intersección entre branding, diseño gráfico, diseño web, comunicación digital, arte urbano y fotografía analógica, con una mirada integral, contemporánea y experimental.',
     ],
-    retrato: 'Retrato de Matías González, fundador de AIRON Design', cargo: 'Diseñador en Comunicación Visual', formacionAria: 'Facultad de Artes, Universidad Nacional de La Plata',
+    retrato: 'Retrato de Matías González, fundador de VEKTOR9', cargo: 'Diseñador en Comunicación Visual', formacionAria: 'Facultad de Artes, Universidad Nacional de La Plata',
     disciplinas: 'Disciplinas', marcasTitulo: 'Marcas y medios con los que trabajamos', ctaEstudio: 'Trabajemos juntos',
     procesoKicker: 'Método', procesoTitulo: 'Cómo trabajamos',
     proceso: [
@@ -484,7 +484,7 @@ const TXT = {
     // Página de cada cliente
     clientePag: {
       kicker: 'Cliente', trabajosTitulo: 'Trabajos', areasTitulo: 'Áreas involucradas', volver: '← Todos los clientes',
-      desc: (n, r, a) => `${n}${r ? ` (${r})` : ''}: trabajos de ${a} realizados por AIRON Design, estudio de diseño multimedial.`,
+      desc: (n, r, a) => `${n}${r ? ` (${r})` : ''}: trabajos de ${a} realizados por VEKTOR9, estudio de diseño multimedial.`,
       resumen: (n, a) => `${n} ${n === 1 ? 'trabajo' : 'trabajos'} en ${a} ${a === 1 ? 'área' : 'áreas'}`,
       otros: 'Otros clientes', cta: '¿Querés que tu marca sea la próxima?',
     },
@@ -527,7 +527,7 @@ const TXT = {
     portadaAria: 'Work by the studio',
     descripcion: 'Multimedia design studio based in Buenos Aires since 2015. Branding, graphic design, web design, music artwork, motion, street art and analog photography.',
     heroKicker: ['Multimedia design studio', 'Buenos Aires · since 2015'],
-    saltar: 'Skip to content', inicioAria: 'AIRON Design — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
+    saltar: 'Skip to content', inicioAria: 'VEKTOR9 — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
     nav: { inicio: 'Home', proyectos: 'Work', web: 'Web design', clientes: 'Clients', estudio: 'About us', contacto: 'Contact' },
     confian: {
       kicker: 'Clients', titulo: 'Who trusts us',
@@ -542,7 +542,7 @@ const TXT = {
     cli: {
       titulo: 'Clients', kicker: 'Explore our work',
       lead: 'The brands, companies and artists we work with. Each client brings together all of their work, across every area.',
-      desc: 'AIRON Design clients: companies, real estate, food, retail and artists, with all their branding, social media, graphic, web and mural work.',
+      desc: 'VEKTOR9 clients: companies, real estate, food, retail and artists, with all their branding, social media, graphic, web and mural work.',
       todos: 'All', filtrar: 'Filter clients by sector', uno: 'client', varios: 'clients', trabajo: 'project', trabajos: 'projects',
       colecciones: 'Collections', enColecciones: 'Also in the collections', coleccionesTexto: 'Series that bring together pieces for many clients: brands, covers, flyers and social media.',
       masMarcas: 'More brands we designed', masMarcasTexto: 'Identities that are part of the brand wall.', verMuro: 'See the brand wall →',
@@ -620,7 +620,7 @@ const TXT = {
       lead: 'Paste or type any text and copy it in the format you need: all caps, all lowercase, a capital after every full stop or a capital on every word. It runs in your browser: your text is not sent anywhere.',
       campo: 'Your text',
       ejemplo: 'Paste or type your text here',
-      inicial: 'hello. THIS IS A SAMPLE text for AIRON design.\nwant to try yours?',
+      inicial: 'hello. THIS IS A SAMPLE text for VEKTOR9.\nwant to try yours?',
       copiar: 'Copy',
       copiado: 'Copied ✓',
       limpiar: 'Clear',
@@ -879,7 +879,7 @@ const TXT = {
         h1: 'Mural calculator',
         lead: 'Work out how much to charge for (or how much it costs to commission) a mural, based on the 2026 Mural Rate Guide by Argentina’s muralist community. Enter the measurements, pick the options and download the estimate as a PDF or image.',
         compartir: 'Direct link to share the calculator',
-        muralesKicker: 'AIRON Design',
+        muralesKicker: 'VEKTOR9',
         muralesTitulo: 'Looking for someone to paint your mural?',
         muralesTexto: 'We design and paint murals for stores, offices and brands, starting from each client’s identity.',
         muralesBoton: 'See our murals →',
@@ -906,19 +906,19 @@ const TXT = {
     numeros: ['Years as a studio', 'Projects in the portfolio', 'Brand identities', 'Clients', 'Our largest mural', 'Creative disciplines'],
     portafolio: 'Explore our work', proyectos: 'Work', todos: 'All', filtrarAria: 'Filter by category', proyectosCont: 'projects', sinProyectos: 'We are preparing the projects in this category.', sinProyectosCta: 'Tell us what you need →',
     listadoLead: 'Integrated design, branding, social media, vehicle wraps, flyers, music artwork, motion, web design, murals, photography and illustration. Each project sits in its main area.',
-    listadoDesc: 'AIRON Design portfolio: integrated design for companies, branding, social media, vehicle wraps, flyers, music artwork, motion, web design, murals, photography and illustration.',
+    listadoDesc: 'VEKTOR9 portfolio: integrated design for companies, branding, social media, vehicle wraps, flyers, music artwork, motion, web design, murals, photography and illustration.',
     portadaDe: (t) => `Cover of the project ${t}`, imagenDe: (t, k, n) => `${t} — image ${k} of ${n}`, ampliar: 'Enlarge', muro: { titulo: 'Brand wall', texto: 'Logos designed for artists, shops, companies and institutions. Filter by industry and tap any brand to see it large.', todas: 'All', marcas: 'brands', rubros: 'industries', verCaso: 'View case', filtrar: 'Filter brands by industry' },
     videoDe: (t) => `Video of the project ${t}`, videoPausar: 'Pause video', videoSeguir: 'Play video',volver: '← All work', fichaAria: 'Project details', imagenesAria: 'Project images',
     ctaSinBehance: 'Is your brand next?', botonSinBehance: 'Get your brand →', ctaProyectoGeneral: 'Got a project in mind?', botonProyecto: 'Get a quote →', otros: 'More projects', anterior: '← Previous', siguiente: 'Next →',
-    proyectoDe: 'A project by AIRON Design.',
-    descProyecto: (cats) => `${cats} by AIRON Design, a multimedia design studio based in Buenos Aires.`,
+    proyectoDe: 'A project by VEKTOR9.',
+    descProyecto: (cats) => `${cats} by VEKTOR9, a multimedia design studio based in Buenos Aires.`,
     visor: { aria: 'Image viewer', cerrar: 'Close', ant: 'Previous image', sig: 'Next image' },
-    estudioTitulo: 'About us', elEstudio: 'About us · AIRON Design', estudioH1: 'Design with an all-round vision',
-    estudioDesc: 'AIRON Design is a multimedia design studio founded in 2015 in Buenos Aires. It is led by Matías González, with designers, developers and muralists.',
+    estudioTitulo: 'About us', elEstudio: 'About us · VEKTOR9', estudioH1: 'Design with an all-round vision',
+    estudioDesc: 'VEKTOR9 is a multimedia design studio founded in 2015 in Buenos Aires. It is led by Matías González, with designers, developers and muralists.',
     cargoEstudio: 'Founder and studio director',
     equipoKicker: 'Team',
     equipoTitulo: 'A team for every project',
-    equipoTexto: 'AIRON Design brings together professionals from different disciplines. We build the right team for what each brand needs, and Matías González leads the project from start to finish: he is your direct contact at every stage.',
+    equipoTexto: 'VEKTOR9 brings together professionals from different disciplines. We build the right team for what each brand needs, and Matías González leads the project from start to finish: he is your direct contact at every stage.',
     equipo: [
       ['Creative direction', 'Matías González, founder of the studio. He defines the concept, leads the team and makes sure every piece meets its goal.'],
       ['Graphic and brand design', 'Identities, logos, brand guidelines, packaging and graphic pieces.'],
@@ -933,11 +933,11 @@ const TXT = {
       ['Print production', 'We coordinate printing, vinyl and signage so everything turns out just like on screen.'],
     ],
     estudioTextos: [
-      `AIRON Design is a multimedia design studio. It was founded in ${FUNDACION} as AIRON Studio, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
+      `VEKTOR9 is a multimedia design studio. It was founded in ${FUNDACION} as AIRON Studio, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
       'We develop projects that combine strategy, design and communication, creating identities and visual experiences that connect brands with their audiences.',
       'We work where branding, graphic design, web design, digital communication, street art and analog photography meet, with an all-round, contemporary and experimental approach.',
     ],
-    retrato: 'Portrait of Matías González, founder of AIRON Design', cargo: 'Visual Communication Designer', formacionAria: 'Faculty of Arts, National University of La Plata',
+    retrato: 'Portrait of Matías González, founder of VEKTOR9', cargo: 'Visual Communication Designer', formacionAria: 'Faculty of Arts, National University of La Plata',
     disciplinas: 'Disciplines', marcasTitulo: 'Brands and media we have worked with', ctaEstudio: "Let's work together",
     procesoKicker: 'Method', procesoTitulo: 'How we work',
     proceso: [
@@ -961,7 +961,7 @@ const TXT = {
     disciplinasFicha: 'Disciplines', relacionados: 'Related projects',
     clientePag: {
       kicker: 'Client', trabajosTitulo: 'Work', areasTitulo: 'Areas involved', volver: '← All clients',
-      desc: (n, r, a) => `${n}${r ? ` (${r})` : ''}: ${a} work by AIRON Design, a multimedia design studio.`,
+      desc: (n, r, a) => `${n}${r ? ` (${r})` : ''}: ${a} work by VEKTOR9, a multimedia design studio.`,
       resumen: (n, a) => `${n} ${n === 1 ? 'project' : 'projects'} across ${a} ${a === 1 ? 'area' : 'areas'}`,
       otros: 'Other clients', cta: 'Want your brand to be next?',
     },
@@ -1025,7 +1025,7 @@ const CLIENTES = JSON.parse(readFileSync('src/data/clientes.json', 'utf8'));
 CLIENTES.clientes.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
 for (const c of CLIENTES.clientes) for (const s of c.casos) if (!BASE.some((p) => p.slug === s)) throw new Error(`clientes.json: "${c.id}" tiene un caso que no existe: ${s}`);
 const clientesDe = (slug) => CLIENTES.clientes.filter((c) => c.casos.includes(slug));
-// Marcas que confían en el estudio (src/data/confian.json): el carrusel de AIRON Design y el número de clientes salen de acá
+// Marcas que confían en el estudio (src/data/confian.json): el carrusel de VEKTOR9 y el número de clientes salen de acá
 const CONFIAN = JSON.parse(readFileSync('src/data/confian.json', 'utf8')).marcas;
 // Tarifario de diseño (Cámara de Diseñadores de Rafaela, adaptado con permiso)
 const TARIFARIO_DISENO = JSON.parse(readFileSync('src/data/tarifario-diseno.json', 'utf8'));
@@ -1099,13 +1099,14 @@ function portadaPagina(p, T) {
 const conTilde = (h) => h.replace(/<h1 class="(page-title|proyecto-title|hero-title)([^"]*)"([^>]*)>([\s\S]*?)<\/h1>/g, (m, c, r, at, txt) =>
   /[ÁÉÍÓÚÑáéíóúñ]/.test(txt.replace(/<[^>]+>/g, '')) ? `<h1 class="${c}${r} con-tilde"${at}>${txt}</h1>` : m);
 
-// Logo en línea: las letras toman el color del texto y la estrella usa el color de acento.
+// Logo en línea (VEKTOR9, desde 2026-12-21): tiene sus propios colores (cromado con borde negro), sirve sobre claro y oscuro.
+// Cada copia lleva sus degradados con otro nombre (id), así el del pie no depende del de la cabecera.
 const leerLogo = (archivo) => readFileSync(`src/static/img/${archivo}.svg`, 'utf8')
   .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"')
   .replace(/ xmlns="[^"]+"/, '')
   .replace(/\n/g, '');
-const LOGO_SVG = leerLogo('logo-airon-design');
-const logo = (clase) => LOGO_SVG.replace('<svg', `<svg class="logo-svg ${clase}"`);
+const LOGO_SVG = leerLogo('logo-vektor9');
+const logo = (clase) => LOGO_SVG.replaceAll('v9l', `v9-${clase}`).replace('<svg', `<svg class="logo-svg ${clase}"`);
 
 const ICONOS_MENU =
   '<svg class="i-abrir" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="17" y2="7"/><line x1="3" y1="13" x2="17" y2="13"/></svg>' +
@@ -1124,12 +1125,12 @@ function redes() {
 const organizacion = (l) => ({
   '@type': 'Organization',
   '@id': `${SITIO.url}/#estudio`,
-  name: 'AIRON Design',
-  alternateName: 'AIRON Studio', // el nombre hasta diciembre de 2026: ayuda a que lo sigan encontrando
+  name: 'VEKTOR9',
+  alternateName: ['AIRON Design', 'AIRON Studio'], // los nombres anteriores (AIRON Studio hasta 2026-12-19, AIRON Design hasta 2026-12-21): ayudan a que lo sigan encontrando
   url: `${SITIO.url}${RUTAS[l].inicio}`,
   description: TXT[l].descripcion,
   foundingDate: String(FUNDACION),
-  logo: `${SITIO.url}/img/logo-airon-design.svg`,
+  logo: `${SITIO.url}/img/logo-vektor9.svg`,
   founder: { '@type': 'Person', name: 'Matías González', jobTitle: TXT[l].cargo, image: `${SITIO.url}/img/foto-perfil-1080.webp` },
   address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
   sameAs: [SITIO.linkedin, SITIO.instagram],
@@ -1145,7 +1146,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   // Murales no está en el menú: desde esa página se marca Trabajos
   const marcado = activo === 'murales' ? 'proyectos' : activo;
   const actual = (id) => (marcado === id ? ' aria-current="page"' : '');
-  const tituloCompleto = titulo ? `${titulo} — AIRON Design` : `AIRON Design — ${T.lema}`;
+  const tituloCompleto = titulo ? `${titulo} — VEKTOR9` : `VEKTOR9 — ${T.lema}`;
   imagen = imagen || `/img/og/design-${l}.jpg`;
   const url = SITIO.url + rutaDe(l, clave, slug);
   const alternas = IDIOMAS.map((x) => `<link rel="alternate" hreflang="${TXT[x].htmlLang}" href="${SITIO.url}${rutaDe(x, clave, slug)}">`).join('\n  ');
@@ -1170,7 +1171,7 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${T.ogLocale}">
-  <meta property="og:site_name" content="AIRON Design">
+  <meta property="og:site_name" content="VEKTOR9">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(tituloCompleto)}">
   <meta property="og:description" content="${esc(descripcion)}">
@@ -1218,7 +1219,7 @@ ${publicidadEnPie ? marquesinaPublicidad(l) : ''}
         <nav class="footer-redes" aria-label="${T.redes}">${redes()}</nav>
       </div>
       <div class="footer-bottom mono">
-        <span>© ${anio} AIRON Design · ${T.pie[0]}</span>
+        <span>© ${anio} VEKTOR9 · ${T.pie[0]}</span>
         <span class="footer-legal"><a href="${R.legales}"${actual('legales')}>${LEGALES[l].nav}</a><span aria-hidden="true">·</span><span>${T.pie[1]}</span></span>
       </div>
     </div>
@@ -1652,7 +1653,7 @@ function inicio(l, proyectos) {
     en: { integral: ['Identity', 'Stationery', 'Fleet', 'Social'], logos: ['Logotypes', 'Icons', 'Redesign'], branding: ['Systems', 'Stationery', 'Manuals'], redes: ['Content', 'Templates', 'Campaigns'], ploteo: ['Fleets', 'Vehicles', 'Vans'], flyers: ['Parties', 'Events', 'Shows'], musical: ['Covers', 'Playlists', 'Spotify'], motion: ['TV', 'Social', 'Animation'], web: ['Sites', 'Systems', 'Mobile'], urbano: ['Murals', 'Graffiti', 'Interiors'], foto: ['Film', 'Analog', 'Author'], ilustracion: ['Tags', 'Digital graffiti', 'Merch'] },
   };
   const portadaArea = (id, i) => `<span class="area-portada" aria-hidden="true">
-              <span class="area-portada-top mono"><span>★ AIRON DESIGN</span><span>${l === 'es' ? 'ÁREA' : 'AREA'} ${String(i + 1).padStart(2, '0')} / ${String(ids.length).padStart(2, '0')}</span></span>
+              <span class="area-portada-top mono"><span>★ VEKTOR9</span><span>${l === 'es' ? 'ÁREA' : 'AREA'} ${String(i + 1).padStart(2, '0')} / ${String(ids.length).padStart(2, '0')}</span></span>
               <span class="area-portada-num">${String(i + 1).padStart(2, '0')}</span>
               <span class="area-portada-nombre">${esc(nombreCat(l, id))}</span>
               <span class="area-portada-bajada">${esc(descArea(id))}</span>
@@ -1694,13 +1695,13 @@ function inicio(l, proyectos) {
     clave: 'inicio',
     activo: 'inicio',
     descripcion: T.descripcion,
-    datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'AIRON Design', alternateName: 'AIRON Studio', url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
+    datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'VEKTOR9', alternateName: ['AIRON Design', 'AIRON Studio'], url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
     cuerpo: `
   <section class="portada-estudio">
     <div class="pe-texto">
       <p class="pe-kicker mono"><span>${T.heroKicker[0]}</span><span>${T.heroKicker[1]}</span></p>
       <div class="pe-frase">
-        <h1 class="pe-titulo"><span class="oculto">AIRON Design — </span>${T.lemaLineas.map((x, i) => `<span>${esc(x)}${i === T.lemaLineas.length - 1 ? '' : ' '}</span>`).join('')}</h1>
+        <h1 class="pe-titulo"><span class="oculto">VEKTOR9 — </span>${T.lemaLineas.map((x, i) => `<span>${esc(x)}${i === T.lemaLineas.length - 1 ? '' : ' '}</span>`).join('')}</h1>
         <p class="pe-bajada">${T.heroLead}</p>
         <div class="btn-row pe-botones">
           <a class="btn btn-accent btn-lg" href="#areas">${T.verProyectos}</a>
@@ -1802,7 +1803,7 @@ function listado(l, proyectos) {
     descripcion: T.listadoDesc,
     datos: {
       '@type': 'CollectionPage',
-      name: `AIRON Design — ${T.proyectos}`,
+      name: `VEKTOR9 — ${T.proyectos}`,
       url: `${SITIO.url}${RUTAS[l].proyectos}`,
       inLanguage: T.htmlLang,
       hasPart: proyectos.map((p) => ({ '@type': 'CreativeWork', name: p.titulo, url: p.externo || `${SITIO.url}${hrefP(l, p)}` })),
@@ -2043,13 +2044,13 @@ function detalle(l, proyectos, p, i) {
           image: absoluta(p.portada['1280']),
           genre: catsTexto(l, p),
           inLanguage: T.htmlLang,
-          creator: { '@type': 'Organization', name: 'AIRON Design', url: `${SITIO.url}${RUTAS[l].inicio}` },
+          creator: { '@type': 'Organization', name: 'VEKTOR9', url: `${SITIO.url}${RUTAS[l].inicio}` },
         },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: T.nav.inicio, item: `${SITIO.url}${RUTAS[l].inicio}` },
-            { '@type': 'ListItem', position: 2, name: 'AIRON Design', item: `${SITIO.url}${RUTAS[l].inicio}` },
+            { '@type': 'ListItem', position: 2, name: 'VEKTOR9', item: `${SITIO.url}${RUTAS[l].inicio}` },
             { '@type': 'ListItem', position: 3, name: T.nav.proyectos, item: `${SITIO.url}${RUTAS[l].proyectos}` },
             { '@type': 'ListItem', position: 4, name: p.titulo, item: `${SITIO.url}${rutaDe(l, 'proyecto', p.slug)}` },
           ],
@@ -2793,7 +2794,7 @@ function estudio(l, proyectos) {
     titulo: T.estudioTitulo,
     activo: 'estudio',
     descripcion: T.estudioDesc,
-    datos: { '@type': 'AboutPage', name: `AIRON Design — ${T.estudioTitulo}`, url: `${SITIO.url}${RUTAS[l].estudio}`, inLanguage: T.htmlLang, about: organizacion(l) },
+    datos: { '@type': 'AboutPage', name: `VEKTOR9 — ${T.estudioTitulo}`, url: `${SITIO.url}${RUTAS[l].estudio}`, inLanguage: T.htmlLang, about: organizacion(l) },
     cuerpo: `
   <section class="seccion seccion--top">
     <div class="wrap sobre-grid">
@@ -2856,7 +2857,7 @@ function contacto(l) {
   const F = T.form;
   const tipos = Object.fromEntries(AREAS_CONTACTO.flatMap((a) => [[a.id, a.id], ...a.tipos.map((t) => [t, a.id])]));
   const tarjetas = AREAS_CONTACTO.map(
-    (a, i) => `<li><a class="area-contacto" data-area="${a.id}" href="mailto:${a.correo}?subject=${encodeURIComponent(`${a.asunto} · AIRON Design`)}">
+    (a, i) => `<li><a class="area-contacto" data-area="${a.id}" href="mailto:${a.correo}?subject=${encodeURIComponent(`${a.asunto} · VEKTOR9`)}">
             <span class="mono area-contacto-num">${num(i)}</span>${svgIcono(ICONOS_CONTACTO[a.id] || ICONOS_CONTACTO.consulta, 'area-contacto-ico')}
             <span class="area-contacto-titulo">${esc(a[l])}</span><span class="mono area-contacto-correo">${a.correo}</span>
           </a></li>`
@@ -2867,7 +2868,7 @@ function contacto(l) {
     titulo: T.contactoTitulo,
     activo: 'contacto',
     descripcion: T.contactoDesc,
-    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — AIRON Design`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: T.htmlLang },
+    datos: { '@type': 'ContactPage', name: `${T.contactoTitulo} — VEKTOR9`, url: `${SITIO.url}${RUTAS[l].contacto}`, inLanguage: T.htmlLang },
     cuerpo: `
   <section class="seccion seccion--top contacto" id="contacto" aria-labelledby="contacto-t">
     <div class="wrap">

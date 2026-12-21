@@ -1,4 +1,4 @@
-/* AIRON Design — estilos del sitio */
+/* VEKTOR9 — estilos del sitio */
 
 /* Tipografías alojadas en el propio sitio (licencia SIL Open Font License) */
 @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-400.woff2') format('woff2'); }
@@ -109,15 +109,10 @@ ul { padding: 0; list-style: none; }
 .header-in { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
 .logo { display: block; color: var(--ink); }
 .logo-svg { display: block; height: auto; }
-/* Sube el logo para que la palabra AIRON (no la estrella) quede centrada con el texto del menú */
-.logo-header { width: clamp(150px, 16vw, 232px); transform: translateY(calc(-27% - 2px)); }
-.logo-estrella { fill: var(--acento); transition: fill var(--dur-micro) var(--ease-out); }
-.logo, .footer-logo { transition: color var(--dur-micro) var(--ease-out); }
-/* Al pasar el mouse: las letras pasan a rojo y la estrella a negro (en el pie, a blanco) */
-.logo:hover, .logo:focus-visible { color: var(--acento); }
-.logo:hover .logo-estrella, .logo:focus-visible .logo-estrella { fill: var(--ink); }
-.footer-logo:hover, .footer-logo:focus-visible { color: var(--acento); }
-.footer-logo:hover .logo-estrella, .footer-logo:focus-visible .logo-estrella { fill: var(--sobre-bloque); }
+/* Logo VEKTOR9 (desde 2026-12-21): dos renglones, con sus propios colores. Se mide por el alto para que entre en la cabecera */
+.logo-header { width: auto; height: clamp(42px, 4.4vw, 60px); aspect-ratio: 918 / 382; }
+.logo, .footer-logo { transition: opacity var(--dur-micro) var(--ease-out); }
+.logo:hover, .footer-logo:hover { opacity: .8; }
 .nav { display: flex; align-items: center; gap: 40px; margin-left: auto; }
 .idioma { display: flex; align-items: center; gap: 2px; margin-left: 32px; font-size: 13px; }
 .idioma a { display: flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px; text-decoration: none; color: var(--muted); }
@@ -458,7 +453,7 @@ ul { padding: 0; list-style: none; }
 .site-footer .wrap { display: flex; flex-direction: column; gap: 48px; padding-block: 64px; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .footer-logo { display: block; color: var(--sobre-bloque); }
-.logo-footer { width: clamp(220px, 30vw, 420px); }
+.logo-footer { width: clamp(200px, 24vw, 320px); }
 .footer-redes { display: flex; flex-wrap: wrap; gap: 8px 36px; }
 .footer-redes a { min-height: 44px; display: flex; align-items: center; font-weight: 500; font-size: 18px; text-decoration: none; }
 .footer-redes a:hover { color: var(--acento); }
@@ -1141,7 +1136,7 @@ html:not(.js) .calc-salida { display: none; }
   .cursor.oscuro { color: var(--sobre-bloque); }
 }
 
-/* ---------- muro de logos (Branding x AIRON Design) ---------- */
+/* ---------- muro de logos (Branding x VEKTOR9) ---------- */
 .muro-filtros { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 4px 24px; }
 .muro-filtros::-webkit-scrollbar { display: none; }
 .logos-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
@@ -1179,7 +1174,7 @@ html:not(.js) .calc-salida { display: none; }
 @media (max-width: 1099px) { .logos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .logo-caso { top: 6px; left: 6px; font-size: 10px; } }
 
-@media (min-width: 1100px) and (max-width: 1279px) { .logo-header { width: 140px; } .nav { gap: 18px; padding-left: 24px; } }
+@media (min-width: 1100px) and (max-width: 1279px) { .logo-header { height: 52px; } .nav { gap: 18px; padding-left: 24px; } }
 /* Formación: logo de la Facultad de Artes y la UNLP en un solo color (toma el color del texto) */
 .formacion-logo { display: block; width: 200px; max-width: 100%; aspect-ratio: 1240 / 240; margin-top: 12px; background: var(--ink); -webkit-mask: url('/img/formacion-fda-unlp.webp') center / contain no-repeat; mask: url('/img/formacion-fda-unlp.webp') center / contain no-repeat; opacity: .85; }
 
@@ -1783,7 +1778,7 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   html:not(.js) .nav { flex-wrap: wrap; }
 }
 
-/* ---------- Portada de AIRON Design (2026-12-19) ----------
+/* ---------- Portada de VEKTOR9 (2026-12-19) ----------
    Sobria, fondo claro en los dos modos, texto a la izquierda
    y tres trabajos en una grilla fija que llega al borde derecho. Sin giros ni efectos de juego (pedido del usuario). */
 .portada-estudio { background: #F2F0EB; color: #111; }
@@ -1832,7 +1827,7 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   .pe-foto img { position: absolute; inset: 0; }
 }
 
-/* ---------- Quiénes confían en nosotros (AIRON Design, 2026-12-19) ----------
+/* ---------- Quiénes confían en nosotros (VEKTOR9, 2026-12-19) ----------
    Dos filas de logos derechas que corren en sentidos opuestos. Con mouse van en blanco y negro (todos con el mismo peso)
    y toman su color al pasar por encima; en el celular, siempre a color. */
 .confian { overflow: hidden; scroll-margin-top: var(--header-h); padding-block: clamp(44px, 5.5vw, 84px); background: #111; color: #F2F0EB; }
