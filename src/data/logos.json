@@ -229,6 +229,17 @@
       "fondo": "claro"
     },
     {
+      "archivo": "/img/logos/airon-group.svg",
+      "nombre": "AIRON Group",
+      "rubro": {
+        "es": "Grupo de entretenimiento, música e imagen",
+        "en": "Entertainment, music & imaging group"
+      },
+      "grupo": "empresas",
+      "caso": null,
+      "fondo": "oscuro"
+    },
+    {
       "archivo": "/img/logos/m93.svg",
       "nombre": "M93",
       "rubro": {

@@ -20,6 +20,7 @@
     { "id": "intekno", "nombre": "Intekno", "grupo": "musica", "rubro": { "es": "Fiestas electrónicas", "en": "Electronic music events" }, "casos": ["flyers"] },
     { "id": "tkno-radio", "nombre": "TKNO Radio", "grupo": "musica", "rubro": { "es": "Radio online", "en": "Online radio" }, "casos": ["flyers"] },
     { "id": "casaca", "nombre": "Casaca", "grupo": "cultura", "rubro": { "es": "Centro cultural de Hip Hop", "en": "Hip hop cultural center" }, "logo": "/img/logos/casaca.svg", "fondo": "oscuro", "casos": ["web-casaca"] },
+    { "id": "airon-group", "nombre": "AIRON Group", "grupo": "empresas", "rubro": { "es": "Grupo de entretenimiento, música e imagen", "en": "Entertainment, music & imaging group" }, "logo": "/img/logos/airon-group.svg", "fondo": "oscuro", "casos": ["web-airon-group"] },
     { "id": "tag-integridad", "nombre": "Tag Integridad", "grupo": "cultura", "casos": ["tag-integridad"] },
     { "id": "airon-studio", "nombre": "VEKTOR9", "grupo": "creativos", "rubro": { "es": "Trabajos propios", "en": "Our own work" }, "logo": "/img/logos/vektor9.svg", "fondo": "claro", "casos": ["analogic-photos"] }
   ],

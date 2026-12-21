@@ -2661,6 +2661,28 @@
     "videos": []
   },
   {
+    "slug": "web-airon-group",
+    "titulo": "AIRON Group",
+    "subtitulo": "Sitio web · Grupo empresarial",
+    "categorias": [
+      "web"
+    ],
+    "externo": "https://airongroup.com.ar/",
+    "portada": {
+      "640": "/img/casos/web-airon-group-portada-e-640.webp",
+      "1280": "/img/casos/web-airon-group-portada-e-1280.webp",
+      "1920": "/img/casos/web-airon-group-portada-e-1920.webp",
+      "_wh": [
+        1920,
+        1502
+      ]
+    },
+    "ficha": [],
+    "bloques": [],
+    "galeria": [],
+    "videos": []
+  },
+  {
     "slug": "equilibria",
     "titulo": "Equilibria — Marca",
     "subtitulo": "Identidad y presencia digital integral",
