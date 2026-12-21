@@ -1107,7 +1107,8 @@ const LOGO_SVG = leerLogo('logo-vektor9');
 const logo = (clase) => LOGO_SVG.replaceAll('v9l', `v9-${clase}`).replace('<svg', `<svg class="logo-svg ${clase}"`);
 // Logo de la portada del inicio, armado por partes para su entrada (idea del usuario 2026-12-21): el logo se lee VEK arriba
 // y TOR abajo, y la O de TOR con su cola es a la vez el 9. Se separan la placa negra, las letras V E K T R, la O y la cola
-// (cada letra con su sombra), y la placa lleva un recorte que esconde la parte de la cola hasta que se prende el 9.
+// (cada letra con su sombra). La placa negra va entera desde el principio (pedido del usuario: no recortarla); solo la cola
+// blanca aparece después, cuando se prende el 9.
 function logoPortada() {
   const svg = logo('logo-portada');
   const fin = svg.indexOf('</defs>') + 7;
@@ -1126,8 +1127,8 @@ function logoPortada() {
     (grupos[letra(pos(e))] ||= []).push(sombra ? e.replace(/^<(path|rect) /, '<$1 class="pv9-sombra" ') : e);
   }
   const g = (k) => `<g class="pv9-letra pv9-l${k}">${grupos[k].join('')}</g>`;
-  const placa = partes[0].replace('<path ', '<path class="pv9-placa" clip-path="url(#v9-portada-cola)" ');
-  return svg.slice(0, fin) + '<clipPath id="v9-portada-cola"><rect class="pv9-corte" x="0" y="-352" width="1100" height="1000"/></clipPath>' + placa
+  const placa = partes[0].replace('<path ', '<path class="pv9-placa" ');
+  return svg.slice(0, fin) + placa
     + `<g class="pv9-resto">${[1, 2, 3, 4, 6].map(g).join('')}</g><g class="pv9-o">${g(5)}</g><g class="pv9-cola">${g(7)}</g></svg>`;
 }
 
