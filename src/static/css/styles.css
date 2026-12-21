@@ -1802,7 +1802,6 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 /* La entrada del logo, en cuatro segundos */
 .pv9-letra, .pv9-o, .pv9-cola { transform-box: fill-box; }
 .pv9-placa { transform-box: fill-box; transform-origin: center; animation: pv9-placa .6s var(--ease-out) .2s both; }
-.pv9-corte { transform: translateY(352px); animation: pv9-baja-cola .45s var(--ease-out) 2.85s both; }
 .pv9-letra { transform-origin: 50% 100%; animation: pv9-prende .5s ease-out both; }
 .pv9-l1 { animation-delay: .6s; } .pv9-l2 { animation-delay: .84s; } .pv9-l3 { animation-delay: 1.08s; }
 .pv9-l4 { animation-delay: 1.32s; } .pv9-l5 { animation-delay: 1.56s; } .pv9-l6 { animation-delay: 1.8s; }
@@ -1816,7 +1815,6 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 @keyframes pv9-sube { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pv9-correr { to { transform: translateX(-50%); } }
 @keyframes pv9-placa { from { opacity: 0; transform: scale(.94); } }
-@keyframes pv9-baja-cola { from { transform: none; } }
 @keyframes pv9-prende { 0% { opacity: 0; transform: translateY(-34%) scale(.7); } 38% { opacity: 1; transform: translateY(5%) scale(1.06); } 52% { opacity: .3; } 64% { opacity: 1; transform: translateY(-1%) scale(.99); } 100% { opacity: 1; transform: none; } }
 @keyframes pv9-cae { from { transform: translateY(-40%); } }
 @keyframes pv9-resto { 0%, 57.5% { opacity: 1; } 62%, 87% { opacity: .12; } 88.5% { opacity: .75; } 90% { opacity: .2; } 92.5%, 100% { opacity: 1; } }
