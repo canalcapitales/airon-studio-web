@@ -73,7 +73,7 @@ const TXT = {
       clienteUno: 'Cliente', clientesVarios: 'Clientes', areaUna: 'Área', areasVarias: 'Áreas',
       masDe: (n) => `Más trabajos para ${n}`,
     },
-    idiomaAria: 'Idioma', temaOscuro: 'Cambiar a modo oscuro',
+    idiomaAria: 'Idioma',
     // ---------- herramientas (página que las reúne), tarifario de diseño, textos Unicode y PNG ----------
     tarifarios: {
       nav: 'Herramientas',
@@ -553,7 +553,7 @@ const TXT = {
       clienteUno: 'Client', clientesVarios: 'Clients', areaUna: 'Area', areasVarias: 'Areas',
       masDe: (n) => `More work for ${n}`,
     },
-    idiomaAria: 'Language', temaOscuro: 'Switch to dark mode',
+    idiomaAria: 'Language',
     // ---------- rates hub and design rate guide ----------
     tarifarios: {
       nav: 'Tools',
@@ -1112,10 +1112,6 @@ const ICONOS_MENU =
   '<svg class="i-abrir" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="17" y2="7"/><line x1="3" y1="13" x2="17" y2="13"/></svg>' +
   '<svg class="i-cerrar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></svg>';
 
-// Luna (se ve en modo claro) y sol (se ve en modo oscuro)
-const ICONOS_TEMA =
-  '<svg class="i-luna" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>' +
-  '<svg class="i-sol" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>';
 
 function redes() {
   return `<a href="${SITIO.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -1186,7 +1182,6 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
   <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${ASSETS.css}">
-  <script src="${ASSETS.tema}"></script>
   <script src="${ASSETS.vt}"></script>
   <script src="${ASSETS.js}" defer></script>${jsonld}
 </head>
@@ -1204,7 +1199,6 @@ function pagina(l, { clave, slug, titulo, descripcion, activo = '', imagen, dato
         <div class="nav-redes only-menu">${redes()}</div>
       </nav>
       <nav class="idioma mono" aria-label="${T.idiomaAria}">${selector}</nav>
-      <button class="tema-btn" type="button" aria-label="${T.temaOscuro}" title="${T.temaOscuro}">${ICONOS_TEMA}</button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="${T.abrirMenu}">${ICONOS_MENU}</button>
     </div>
   </header>
@@ -3032,7 +3026,6 @@ cpSync('src/static', OUT, { recursive: true });
 ASSETS.css = conHuella('css/styles.css');
 ASSETS.js = conHuella('js/main.js');
 ASSETS.vt = conHuella('js/transiciones.js');
-ASSETS.tema = conHuella('js/tema.js');
 
 const archivo = (ruta) => `${ruta.replace(/^\//, '')}index.html`;
 const paraMapa = [];

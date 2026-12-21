@@ -8,41 +8,15 @@ const MOVIMIENTO_REDUCIDO = false;
 
 const EN = document.documentElement.lang.startsWith('en');
 const MSG = EN
-  ? { abrir: 'Open menu', cerrar: 'Close menu', temaOscuro: 'Switch to dark mode', temaClaro: 'Switch to light mode', enviando: 'Sending…', error: "It could not be sent. Please try again later or reach us on Instagram." }
-  : { abrir: 'Abrir menú', cerrar: 'Cerrar menú', temaOscuro: 'Cambiar a modo oscuro', temaClaro: 'Cambiar a modo claro', enviando: 'Enviando…', error: 'No se pudo enviar. Probá de nuevo en un rato o escribinos por Instagram.' };
+  ? { abrir: 'Open menu', cerrar: 'Close menu', enviando: 'Sending…', error: "It could not be sent. Please try again later or reach us on Instagram." }
+  : { abrir: 'Abrir menú', cerrar: 'Cerrar menú', enviando: 'Enviando…', error: 'No se pudo enviar. Probá de nuevo en un rato o escribinos por Instagram.' };
 
 document.addEventListener('DOMContentLoaded', () => {
   // Cada parte arranca por separado: si una falla, las demás siguen funcionando
-  [menu, tema, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, botonesMagneticos].forEach((iniciar) => {
+  [menu, apariciones, contadores, textosQueSeArman, cursorEstrella, calculadora, tarifarioDiseno, textosUnicode, mayusculasMinusculas, convertidorPng, visor, tiras, videosLoop, escenas, formulario, filtros, areasInicio, carrusel, sponsors, vitrinaWeb, botonesMagneticos].forEach((iniciar) => {
     try { iniciar(); } catch (e) { console.error(e); }
   });
 });
-
-// ----- Modo claro / oscuro -----
-// Si el visitante nunca tocó el botón, la web sigue el modo de su compu o celular.
-function tema() {
-  const html = document.documentElement;
-  const boton = document.querySelector('.tema-btn');
-  if (!boton) return;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  // VEKTOR9 abre en negro para todos; el modo claro es solo si el visitante lo elige con el botón
-  const oscuro = () => html.dataset.tema !== 'claro';
-  const pintar = () => {
-    const texto = oscuro() ? MSG.temaClaro : MSG.temaOscuro;
-    boton.setAttribute('aria-label', texto);
-    boton.title = texto;
-    if (meta) meta.content = getComputedStyle(html).getPropertyValue('--bg').trim();
-  };
-  boton.addEventListener('click', () => {
-    const nuevo = oscuro() ? 'claro' : 'oscuro';
-    html.dataset.tema = nuevo;
-    try {
-      localStorage.setItem('tema', nuevo);
-    } catch (e) {}
-    pintar();
-  });
-  pintar();
-}
 
 // ----- Menú de celular -----
 function menu() {

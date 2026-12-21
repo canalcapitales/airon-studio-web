@@ -10,7 +10,7 @@
 
 :root {
   /* Paleta VEKTOR9 (2026-12-21, opción «negro y cromo» elegida por el usuario): negro de fondo y el cromo
-     de las letras del logo. El sitio abre en negro; el botón de tema pasa a la versión clara (gris aluminio). */
+     de las letras del logo. Solo modo oscuro (pedido del usuario 2026-12-21: sin modo claro). */
   --bg: #0C0D0E;
   --ink: #ECEDEF;
   --texto-2: #B9BDC3;
@@ -47,15 +47,6 @@
   color-scheme: dark;
 }
 
-/* Modo claro (botón de tema): gris aluminio con texto negro; los bloques en cromo y negro no cambian */
-:root[data-tema="claro"] {
-  --bg: #ECEDEF; --ink: #0C0D0E; --texto-2: #3A3E44; --muted: #55595F; --placeholder: #D5D8DC;
-  --acento: #6B7078; --hover: #5D6268; --superficie: #FFFFFF; --tenue: #868B92; --bloque: #0C0D0E;
-  --sobre-acento: #FFFFFF; --acento-texto: #4A4F56;
-  --titulo-cromo: linear-gradient(180deg, #5D6268 0%, #0C0D0E 90%);
-  --boton-acento: #0C0D0E;
-  color-scheme: light;
-}
 @media (min-width: 700px) { :root { --gutter: 40px; } }
 @media (min-width: 1100px) { :root { --gutter: 72px; --header-h: 96px; } }
 
@@ -136,22 +127,12 @@ ul { padding: 0; list-style: none; }
 .nav-tarifario:hover { color: #111; opacity: .88; }
 .nav-tarifario[aria-current="page"] { text-decoration: none; box-shadow: inset 0 0 0 2px #111; }
 .only-menu, .menu-btn { display: none; }
-/* Botón de modo claro / oscuro (se muestra solo si el navegador puede usarlo) */
-.tema-btn {
-  display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: 12px;
-  border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
-}
-.con-tema .tema-btn { display: flex; }
-.tema-btn:hover { color: var(--hover); }
-.tema-btn .i-luna, :root[data-tema="claro"] .tema-btn .i-sol { display: none; }
-:root[data-tema="claro"] .tema-btn .i-luna { display: block; }
 .menu-btn .i-cerrar, .menu-btn[aria-expanded="true"] .i-abrir { display: none; }
 .menu-btn[aria-expanded="true"] .i-cerrar { display: block; }
 
 /* Menú desplegable (botón ☰) hasta 1099 px: con todos los enlaces, la fila no entra en pantallas medianas */
 @media (max-width: 1099px) {
   .idioma { margin-left: auto; }
-  .tema-btn { margin: 0 8px 0 4px; }
   .menu-btn {
     display: flex; align-items: center; justify-content: center;
     width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 999px;
