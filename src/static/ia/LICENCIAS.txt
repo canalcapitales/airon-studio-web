@@ -1,4 +1,4 @@
-Archivos de la herramienta "Quitar fondo con IA" (aironstudio.com.ar/herramientas/convertir-a-png/)
+Archivos de la herramienta "Quitar fondo con IA" (vektor9.com.ar/herramientas/convertir-a-png/)
 
 1) ONNX Runtime Web 1.30.0 — ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm
    Origen: paquete oficial "onnxruntime-web" publicado en npm por Microsoft (https://github.com/microsoft/onnxruntime)
