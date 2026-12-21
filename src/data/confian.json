@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Carrusel «Quiénes confían en nosotros» de VEKTOR9 (pedido del usuario 2026-12-19). Solo clientes: no van las marcas propias (VEKTOR9, AIRON, DENOCHE, Laionbeats, CapiTales, LAION, RAC3) ni trabajos de concurso (San Martín de los Andes). Logos cuadrados con fondo blanco (claro) o negro (oscuro), en el orden de la lista. «realce» (1 o 2) aclara en blanco y negro los logos de color oscuro sobre negro, que si no se pierden. La cantidad es el número de «Clientes» de El estudio en números.",
+  "_ayuda": "Carrusel «Quiénes confían en nosotros» de VEKTOR9 (pedido del usuario 2026-12-19). Solo clientes: no van las marcas propias (VEKTOR9, AIRON, DENOCHE, Laionbeats, CapiTales, LAION, RAC3) ni trabajos de concurso (San Martín de los Andes). Logos cuadrados con fondo blanco (claro) o negro (oscuro), en el orden de la lista. Siempre a color (pedido del usuario 2026-12-21). La cantidad es el número de «Clientes» de El estudio en números.",
   "marcas": [
     {"nombre": "GSP Seguridad", "archivo": "/img/logos/gsp.svg", "fondo": "claro"},
     {"nombre": "Kaizen", "archivo": "/img/logos/kaizen.svg", "fondo": "oscuro"},
@@ -19,17 +19,17 @@
     {"nombre": "R5", "archivo": "/img/logos/r5.webp", "fondo": "claro"},
     {"nombre": "Coolsnow", "archivo": "/img/logos/coolsnow.svg", "fondo": "oscuro"},
     {"nombre": "Southside Sport", "archivo": "/img/logos/southside-sport-600.webp", "fondo": "claro"},
-    {"nombre": "Renacer", "archivo": "/img/logos/renacer.webp", "fondo": "oscuro", "realce": 1},
+    {"nombre": "Renacer", "archivo": "/img/logos/renacer.webp", "fondo": "oscuro"},
     {"nombre": "TKNO Radio", "archivo": "/img/logos/tkno-radio.webp", "fondo": "claro"},
     {"nombre": "Eleven Games", "archivo": "/img/logos/eleven-games.webp", "fondo": "oscuro"},
     {"nombre": "M93", "archivo": "/img/logos/m93.svg", "fondo": "claro"},
     {"nombre": "A.S.A Club", "archivo": "/img/logos/asa-skate.svg", "fondo": "oscuro"},
     {"nombre": "JU Plant Based Food", "archivo": "/img/logos/ju.webp", "fondo": "claro"},
-    {"nombre": "Meliphone", "archivo": "/img/logos/meliphone.svg", "fondo": "oscuro", "realce": 2},
+    {"nombre": "Meliphone", "archivo": "/img/logos/meliphone.svg", "fondo": "oscuro"},
     {"nombre": "94 Cypherground", "archivo": "/img/logos/94-cypherground.svg", "fondo": "claro"},
     {"nombre": "Plaga Records", "archivo": "/img/logos/plaga-records.webp", "fondo": "oscuro"},
     {"nombre": "Franqui Quiroga", "archivo": "/img/logos/franqui-quiroga.svg", "fondo": "claro"},
-    {"nombre": "Fermani", "archivo": "/img/logos/fermani.svg", "fondo": "oscuro", "realce": 1},
+    {"nombre": "Fermani", "archivo": "/img/logos/fermani.svg", "fondo": "oscuro"},
     {"nombre": "iPhone Store SMA", "archivo": "/img/logos/iphone-store-sma.svg", "fondo": "oscuro"}
   ]
 }
