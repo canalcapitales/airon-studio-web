@@ -1766,55 +1766,71 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
   html:not(.js) .nav { flex-wrap: wrap; }
 }
 
-/* ---------- Portada de VEKTOR9 (2026-12-19) ----------
-   Sobria, sobre el fondo del sitio (negro; aluminio en modo claro), título en cromo, texto a la izquierda
-   y tres trabajos en una grilla fija que llega al borde derecho. Sin giros ni efectos de juego (pedido del usuario). */
-.portada-estudio { background: var(--bg); color: var(--ink); }
-.pe-texto { display: flex; flex-direction: column; gap: 30px; padding: 26px var(--gutter) 36px; }
-.pe-kicker { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
-.pe-kicker span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: .8em; background: var(--acento); vertical-align: .08em; }
-.pe-frase { display: grid; gap: 20px; justify-items: start; animation: pe-sube .8s var(--ease-out) backwards; }
-.pe-titulo { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1.06; font-size: clamp(32px, 10.2vw, 76px); }
-.pe-titulo > span:not(.oculto) { display: block; background: var(--titulo-cromo); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* El cromo se pinta solo dentro de cada renglón: un poco de aire arriba para que no se corte la tilde de la Ñ */
-.pe-titulo > span:not(.oculto) { padding-top: .2em; margin-top: -.2em; }
-.pe-bajada { max-width: 33em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--texto-2); }
-.pe-botones { margin-top: 8px; }
-.pe-contacto { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.pe-contacto:hover { background: var(--ink); color: var(--bg); }
-.pe-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.pe-foto { position: relative; display: block; overflow: hidden; aspect-ratio: 1; background: #111; color: #111; text-decoration: none; animation: pe-abre 1s var(--ease-out) .12s backwards; }
-.pe-foto--2 { animation-delay: .24s; }
-.pe-foto--3 { animation-delay: .36s; }
-.pe-foto--1 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-.pe-foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
-.pe-foto--3 img { object-position: 50% 22%; }
-.pe-foto:hover img { scale: 1.03; }
-.pe-dato { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 10px 16px 8px; background: var(--bg); font-size: 14px; line-height: 1.35; color: var(--texto-2); transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.pe-dato b { margin-right: .5em; font-weight: 600; color: var(--ink); transition: color var(--dur-micro) var(--ease-out); }
-.pe-foto:hover .pe-dato, .pe-foto:focus-visible .pe-dato { background: var(--cromo); color: #33373C; }
-.pe-foto:hover .pe-dato b, .pe-foto:focus-visible .pe-dato b { color: #0C0D0E; }
-.pe-foto:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
-@keyframes pe-sube { from { opacity: 0; transform: translateY(14px); } }
-@keyframes pe-abre { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@media (max-width: 599px) {
-  .pe-botones { width: 100%; }
-  .pe-botones .btn { flex: 1 1 auto; }
-  .pe-dato { padding: 8px 12px 6px; font-size: 13px; }
-  .pe-foto:not(.pe-foto--1) .pe-dato b { display: block; }
+/* ---------- Portada de VEKTOR9 (2026-12-21) ----------
+   Como la del grupo (pedido del usuario): el logo grande al medio sobre un carrusel continuo de logos diseñados por el
+   estudio, a color, en diagonal; abajo el rubro, la bajada y los botones. Entrada del logo (idea del usuario): VEKTOR
+   aparece letra por letra, se apagan todas, se prende la O con su cola (el 9) y queda todo prendido con un brillo cromo.
+   El estado final es el de base: con «reducir movimiento» se ve quieta y completa. */
+.portada-v9 { position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: calc(100svh - var(--header-h)); background: var(--bg); color: var(--ink); }
+.portada-v9::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 56% at 50% 50%, rgba(12, 13, 14, .9) 0%, rgba(12, 13, 14, .74) 55%, rgba(12, 13, 14, .5) 100%); }
+.pv9-fondo { position: absolute; z-index: -2; inset: -25% -15%; display: flex; flex-direction: column; justify-content: center; gap: 18px; transform: rotate(-7deg); animation: pv9-aparece 1.4s ease .05s both; }
+.pv9-fila { display: flex; gap: 18px; padding-right: 18px; width: max-content; animation: pv9-correr 110s linear infinite; }
+.pv9-fila--vuelta { animation-direction: reverse; animation-duration: 130s; }
+.pv9-fila span { flex: none; display: grid; place-items: center; width: clamp(150px, 16vw, 250px); aspect-ratio: 1; border-radius: 10px; background: #fff; }
+.pv9-fila .pv9-oscuro { background: #000; box-shadow: inset 0 0 0 1px #2B2E33; }
+.pv9-fila img { width: 72%; height: 72%; object-fit: contain; }
+.pv9-esquina { position: absolute; z-index: 3; width: clamp(18px, 2.2vw, 28px); aspect-ratio: 1; border: 0 solid var(--acento); pointer-events: none; animation: pv9-aparece .8s var(--ease-out) .1s both; }
+.pv9-esquina--1 { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.pv9-esquina--2 { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.pv9-esquina--3 { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.pv9-esquina--4 { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.pv9-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(26px, 3.4vw, 44px) var(--gutter) clamp(30px, 4vw, 52px); }
+.pv9-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; animation: pv9-aparece .8s var(--ease-out) .1s both; }
+.pv9-kicker span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--acento); vertical-align: 1px; }
+.pv9-logo { position: relative; align-self: center; margin: 0; width: min(80vw, 1000px, max(280px, calc((100svh - var(--header-h) - 330px) * 2.4))); aspect-ratio: 918 / 382; }
+.pv9-logo .logo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pv9-brillo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat 120% 0 / 300% 100%;
+  -webkit-mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; }
+.pv9-pie { display: grid; justify-items: center; gap: 12px; text-align: center; animation: pv9-sube .9s var(--ease-out) 3.4s both; }
+.pv9-rubro { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1; font-size: clamp(28px, 3.6vw, 54px); padding-top: .08em;
+  background: var(--cromo-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pv9-bajada { max-width: 44em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; color: var(--texto-2); text-wrap: balance; }
+.pv9-botones { justify-content: center; margin-top: 8px; }
+.pv9-contacto { background: rgba(12, 13, 14, .5); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pv9-contacto:hover { background: var(--ink); color: var(--bg); }
+/* La entrada del logo, en cuatro segundos */
+.pv9-letra, .pv9-o, .pv9-cola { transform-box: fill-box; }
+.pv9-placa { transform-box: fill-box; transform-origin: center; animation: pv9-placa .6s var(--ease-out) .2s both; }
+.pv9-corte { transform: translateY(352px); animation: pv9-baja-cola .45s var(--ease-out) 2.85s both; }
+.pv9-letra { transform-origin: 50% 100%; animation: pv9-prende .5s ease-out both; }
+.pv9-l1 { animation-delay: .6s; } .pv9-l2 { animation-delay: .84s; } .pv9-l3 { animation-delay: 1.08s; }
+.pv9-l4 { animation-delay: 1.32s; } .pv9-l5 { animation-delay: 1.56s; } .pv9-l6 { animation-delay: 1.8s; }
+.pv9-l7 { animation: pv9-cae .5s cubic-bezier(.2, 1.5, .4, 1) 2.85s both; }
+.pv9-resto { animation: pv9-resto 4s linear both; }
+.pv9-o { transform-origin: center; animation: pv9-o 4s linear both; }
+.pv9-cola { animation: pv9-cola 4s linear both; }
+.pv9-logo .logo-svg { animation: pv9-resplandor 1.1s ease 3.5s both; }
+.pv9-brillo { animation: pv9-brillo 1.2s ease-in-out 3.75s both; }
+@keyframes pv9-aparece { from { opacity: 0; } }
+@keyframes pv9-sube { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pv9-correr { to { transform: translateX(-50%); } }
+@keyframes pv9-placa { from { opacity: 0; transform: scale(.94); } }
+@keyframes pv9-baja-cola { from { transform: none; } }
+@keyframes pv9-prende { 0% { opacity: 0; transform: translateY(-34%) scale(.7); } 38% { opacity: 1; transform: translateY(5%) scale(1.06); } 52% { opacity: .3; } 64% { opacity: 1; transform: translateY(-1%) scale(.99); } 100% { opacity: 1; transform: none; } }
+@keyframes pv9-cae { from { transform: translateY(-40%); } }
+@keyframes pv9-resto { 0%, 57.5% { opacity: 1; } 62%, 87% { opacity: .12; } 88.5% { opacity: .75; } 90% { opacity: .2; } 92.5%, 100% { opacity: 1; } }
+@keyframes pv9-o { 0%, 57.5% { opacity: 1; transform: none; } 62%, 71% { opacity: .12; transform: none; } 72.5% { opacity: .9; transform: scale(1.1); } 74% { opacity: .3; } 77% { opacity: 1; transform: scale(.98); } 80%, 100% { opacity: 1; transform: none; } }
+@keyframes pv9-cola { 0%, 71% { opacity: 0; } 72.5% { opacity: .85; } 74% { opacity: .25; } 76%, 100% { opacity: 1; } }
+@keyframes pv9-resplandor { 0%, 100% { filter: none; } 35% { filter: drop-shadow(0 0 22px rgba(255, 255, 255, .4)); } }
+@keyframes pv9-brillo { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+@media (max-width: 759px) {
+  .pv9-logo { width: min(90vw, max(280px, calc((100svh - var(--header-h) - 330px) * 2.4))); }
+  .pv9-botones { width: 100%; }
+  .pv9-botones .btn { flex: 1 1 auto; }
 }
-@media (min-width: 700px) and (max-width: 1099px) {
-  .pe-foto { aspect-ratio: 4 / 3; }
-  .pe-fotos .pe-foto--1 { aspect-ratio: 2; }
-}
-@media (min-width: 1100px) {
-  .portada-estudio { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(560px, calc(100svh - var(--header-h)), 860px); }
-  .pe-texto { justify-self: end; justify-content: space-between; width: min(100%, 792px); padding: 40px 48px 56px var(--gutter); }
-  .pe-frase { gap: 24px; }
-  .pe-titulo { font-size: clamp(50px, 4.75vw, 76px); }
-  .pe-fotos { grid-template-rows: 1.22fr 1fr; }
-  .pe-foto, .pe-foto--1 { aspect-ratio: auto; min-height: 0; }
-  .pe-foto img { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .portada-v9 *, .portada-v9 *::before, .portada-v9 *::after { animation: none !important; }
 }
 
 /* ---------- Quiénes confían en nosotros (VEKTOR9, 2026-12-19) ----------

@@ -42,7 +42,6 @@ const TXT = {
     htmlLang: 'es-AR', ogLocale: 'es_AR', nombreIdioma: 'Español',
     lema: 'Diseño que construye marcas, ideas y experiencias',
     lemaLineas: ['Diseño que construye', 'marcas, ideas', 'y experiencias'],
-    portadaAria: 'Trabajos del estudio',
     descripcion: 'Estudio de diseño multimedial en Buenos Aires desde 2015. Branding, diseño gráfico, diseño web, gráfica musical, motion, arte urbano y fotografía analógica.',
     heroKicker: ['Estudio de diseño multimedial', 'Buenos Aires · desde 2015'],
     saltar: 'Saltar al contenido', inicioAria: 'VEKTOR9 — Inicio', abrirMenu: 'Abrir menú', navPrincipal: 'Principal', redes: 'Redes',
@@ -524,7 +523,6 @@ const TXT = {
     htmlLang: 'en', ogLocale: 'en_US', nombreIdioma: 'English',
     lema: 'Design that builds brands, ideas and experiences',
     lemaLineas: ['Design that builds', 'brands, ideas', 'and experiences'],
-    portadaAria: 'Work by the studio',
     descripcion: 'Multimedia design studio based in Buenos Aires since 2015. Branding, graphic design, web design, music artwork, motion, street art and analog photography.',
     heroKicker: ['Multimedia design studio', 'Buenos Aires · since 2015'],
     saltar: 'Skip to content', inicioAria: 'VEKTOR9 — Home', abrirMenu: 'Open menu', navPrincipal: 'Main', redes: 'Social media',
@@ -1107,6 +1105,31 @@ const leerLogo = (archivo) => readFileSync(`src/static/img/${archivo}.svg`, 'utf
   .replace(/\n/g, '');
 const LOGO_SVG = leerLogo('logo-vektor9');
 const logo = (clase) => LOGO_SVG.replaceAll('v9l', `v9-${clase}`).replace('<svg', `<svg class="logo-svg ${clase}"`);
+// Logo de la portada del inicio, armado por partes para su entrada (idea del usuario 2026-12-21): el logo se lee VEK arriba
+// y TOR abajo, y la O de TOR con su cola es a la vez el 9. Se separan la placa negra, las letras V E K T R, la O y la cola
+// (cada letra con su sombra), y la placa lleva un recorte que esconde la parte de la cola hasta que se prende el 9.
+function logoPortada() {
+  const svg = logo('logo-portada');
+  const fin = svg.indexOf('</defs>') + 7;
+  const cuerpo = svg.slice(fin, svg.lastIndexOf('</svg>'));
+  const partes = cuerpo.match(/<(?:path|rect)[^>]*\/>/g) || [];
+  if (partes.length !== 15) throw new Error(`logo-vektor9.svg cambió (${partes.length} partes): revisar logoPortada()`);
+  const pos = (e) => {
+    const m = e.match(/ d="M([\d.]+),([\d.]+)/);
+    return m ? [+m[1], +m[2]] : [+e.match(/ x="([\d.]+)"/)[1], +e.match(/ y="([\d.]+)"/)[1]];
+  };
+  // 1 V, 2 E, 3 K (arriba); 4 T, 5 O, 6 R (abajo); 7 la cola del 9 (debajo de la O)
+  const letra = ([x, y]) => (y < 500 ? (x < 340 ? 1 : x < 650 ? 2 : 3) : x < 340 ? 4 : x < 740 ? (y < 620 ? 5 : 7) : 6);
+  const grupos = {};
+  for (const e of partes.slice(1)) {
+    const sombra = e.includes('opacity=".3"');
+    (grupos[letra(pos(e))] ||= []).push(sombra ? e.replace(/^<(path|rect) /, '<$1 class="pv9-sombra" ') : e);
+  }
+  const g = (k) => `<g class="pv9-letra pv9-l${k}">${grupos[k].join('')}</g>`;
+  const placa = partes[0].replace('<path ', '<path class="pv9-placa" clip-path="url(#v9-portada-cola)" ');
+  return svg.slice(0, fin) + '<clipPath id="v9-portada-cola"><rect class="pv9-corte" x="0" y="-352" width="1100" height="1000"/></clipPath>' + placa
+    + `<g class="pv9-resto">${[1, 2, 3, 4, 6].map(g).join('')}</g><g class="pv9-o">${g(5)}</g><g class="pv9-cola">${g(7)}</g></svg>`;
+}
 
 const ICONOS_MENU =
   '<svg class="i-abrir" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="17" y2="7"/><line x1="3" y1="13" x2="17" y2="13"/></svg>' +
@@ -1608,17 +1631,15 @@ function inicio(l, proyectos) {
   const atajosAreas = portadaAreas
     .map(({ id, n }) => `<a class="pill" href="${hrefArea(id)}">${esc(nombreCat(l, id))}<span class="mono">${n}</span></a>`)
     .join('');
-  // Portada (pedido del usuario 2026-12-19: que no sea igual a la del grupo, seria y profesional): el texto a la izquierda
-  // sobre fondo claro y tres trabajos en una grilla fija a la derecha, cada uno con su cliente y su área. Las fotos no
-  // repiten las de areas-portada.json, que se ven justo debajo. La primera va a lo ancho. [cliente, slug, área, foto, anchos]
-  const fotosPortada = [
-    ['GSP Seguridad', 'ploteo-vehicular', 'ploteo', '/img/p/ploteo-vehicular/g02', [640, 1200], [1200, 798]],
-    ['AFFUM', 'affum', 'integral', '/img/proyectos/affum/frasco-5', [800, 1600], [1600, 1200]],
-    ['Blend David', 'blend-david', 'urbano', '/img/proyectos/blend-david/noche-1', [800, 1600], [1600, 2133]],
-  ].map(([cliente, slug, area, foto, ws, [w, h]], i) => `<a class="pe-foto pe-foto--${i + 1}" href="${hrefP(l, proyectos.find((p) => p.slug === slug), { local: true })}">
-        <img src="${foto}-${ws[1]}.webp" srcset="${ws.map((x) => `${foto}-${x}.webp ${x}w`).join(', ')}" sizes="${i ? '(min-width: 1100px) 25vw, 50vw' : '(min-width: 1100px) 50vw, 100vw'}" width="${w}" height="${h}" alt=""${i ? '' : ' fetchpriority="high"'}>
-        <span class="pe-dato"><b>${esc(cliente)}</b> ${esc(nombreCat(l, area))}</span>
-      </a>`).join('\n      ');
+  // Portada (pedido del usuario 2026-12-21: como la del grupo): el logo grande al medio y detrás un carrusel continuo de
+  // logos diseñados por el estudio (logos.json), a color. Sin las marcas propias (pedido: no relacionarlas) ni logos repetidos.
+  const PROPIAS = ['Laionbeats', 'Laion Prods', 'VEKTOR9', 'Laion', 'RAC3 Design'];
+  const logosPortada = LOGOS.logos.filter((x, i, todos) => !PROPIAS.includes(x.nombre) && todos.findIndex((y) => y.nombre === x.nombre) === i);
+  const mitadLogos = Math.ceil(logosPortada.length / 2);
+  const filaPortada = (lista, vuelta) => `<div class="pv9-fila${vuelta ? ' pv9-fila--vuelta' : ''}">${[...lista, ...lista]
+    .map((x) => `<span class="pv9-${x.fondo === 'oscuro' ? 'oscuro' : 'claro'}"><img src="${esc(x.archivo)}" alt="" decoding="async"></span>`).join('')}</div>`;
+  const fondoPortada = filaPortada(logosPortada.slice(0, mitadLogos), false) + filaPortada(logosPortada.slice(mitadLogos), true)
+    + filaPortada(logosPortada.filter((x, i) => i % 2), false); // la tercera fila mezcla las dos, así no se ven en el mismo orden
   // Portada propia de cada área (pedido del usuario 2026-11-23): no repite la portada del trabajo, así al entrar a
   // Trabajos no se ve la misma imagen. Pleno rojo, el nombre del área enorme y tres fotos de sus trabajos teñidas de rojo.
   // Fotos chicas de la portada del área: nunca la portada del trabajo (trae la marca en grande, pedido del usuario).
@@ -1691,21 +1712,21 @@ function inicio(l, proyectos) {
     descripcion: T.descripcion,
     datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'VEKTOR9', alternateName: ['AIRON Design', 'AIRON Studio'], url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
     cuerpo: `
-  <section class="portada-estudio">
-    <div class="pe-texto">
-      <p class="pe-kicker mono"><span>${T.heroKicker[0]}</span><span>${T.heroKicker[1]}</span></p>
-      <div class="pe-frase">
-        <h1 class="pe-titulo"><span class="oculto">VEKTOR9 — </span>${T.lemaLineas.map((x, i) => `<span>${esc(x)}${i === T.lemaLineas.length - 1 ? '' : ' '}</span>`).join('')}</h1>
-        <p class="pe-bajada">${T.heroLead}</p>
-        <div class="btn-row pe-botones">
+  <section class="portada-v9">
+    <div class="pv9-fondo" aria-hidden="true">${fondoPortada}</div>
+    <span class="pv9-esquina pv9-esquina--1" aria-hidden="true"></span><span class="pv9-esquina pv9-esquina--2" aria-hidden="true"></span><span class="pv9-esquina pv9-esquina--3" aria-hidden="true"></span><span class="pv9-esquina pv9-esquina--4" aria-hidden="true"></span>
+    <div class="pv9-in">
+      <p class="pv9-kicker mono"><span>${esc(T.lemaLineas.join(' '))}</span><span>${T.heroKicker[1]}</span></p>
+      <h1 class="pv9-logo"><span class="oculto">VEKTOR9 — ${esc(T.heroKicker[0])}</span>${logoPortada()}<span class="pv9-brillo" aria-hidden="true"></span></h1>
+      <div class="pv9-pie">
+        <p class="pv9-rubro">${T.heroKicker[0]}</p>
+        <p class="pv9-bajada">${T.heroLead}</p>
+        <div class="btn-row pv9-botones">
           <a class="btn btn-accent btn-lg" href="#areas">${T.verProyectos}</a>
-          <a class="btn btn-lg pe-contacto" href="${R.contacto}">${T.hablemos}</a>
+          <a class="btn btn-lg pv9-contacto" href="${R.contacto}">${T.hablemos}</a>
         </div>
       </div>
     </div>
-    <nav class="pe-fotos" aria-label="${esc(T.portadaAria)}">
-      ${fotosPortada}
-    </nav>
   </section>
 
   <section class="confian" id="confian" aria-labelledby="confian-t">
