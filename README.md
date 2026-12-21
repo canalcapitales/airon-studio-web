@@ -49,7 +49,7 @@ La web se publica con **Cloudflare Workers** (plan gratis). La configuración es
 
 ## Formulario de contacto
 
-Desde el 2026-11-23 el formulario lo recibe la propia web (sin servicios externos): el programa `worker/index.mjs` atiende `/api/contacto` y manda el mensaje por correo con el «send_email» de Cloudflare, desde `web@aironstudio.com.ar`.
+Desde el 2026-11-23 el formulario lo recibe la propia web (sin servicios externos): el programa `worker/index.mjs` atiende `/api/contacto` y manda el mensaje por correo con el «send_email» de Cloudflare, desde `web@vektor9.com.ar`.
 
 - **Las áreas** (tarjetas, desplegable y asunto del correo) están en `src/data/contacto.mjs`. Cada área tiene su dirección (`proyectos@`, `web@`, `murales@`…), creada en Cloudflare → Email Routing.
 - **La casilla que recibe todo** es el secreto `DESTINO` del Worker (Cloudflare → Workers → airon-studio-web → Settings → Variables and Secrets). Tiene que ser una dirección verificada en Email Routing. No está en el código porque el repositorio es público.

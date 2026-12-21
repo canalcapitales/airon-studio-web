@@ -1,6 +1,6 @@
 // Worker de VEKTOR9 (2026-11-23): la web son archivos (dist/), y este programa solo atiende
 // el formulario de contacto (POST /api/contacto). Todo lo demás lo sirve Cloudflare tal cual.
-// El correo sale por el «send_email» de Cloudflare desde aironstudio.com.ar (ver wrangler.jsonc)
+// El correo sale por el «send_email» de Cloudflare desde vektor9.com.ar (ver wrangler.jsonc)
 // y llega a la dirección guardada en el secreto DESTINO (verificada en Email Routing).
 import { EmailMessage } from 'cloudflare:email';
 import { DE, revisar, responder, textos } from './contacto.mjs';
