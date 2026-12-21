@@ -1678,7 +1678,7 @@ function inicio(l, proyectos) {
   // Quiénes confían: dos filas de logos que corren en sentidos opuestos. Cada fila va dos veces para que el giro no se note
   const filaConfian = (lista, clase = '') => {
     const ul = (copia) => `<ul class="confian-grupo"${copia ? ' aria-hidden="true"' : ''}>${lista
-      .map((x) => `<li class="confian-${x.fondo}${x.realce ? ` confian-realce-${x.realce}` : ''}"><img src="${esc(x.archivo)}" alt="${copia ? '' : esc(x.nombre)}" width="600" height="600"></li>`).join('')}</ul>`;
+      .map((x) => `<li class="confian-${x.fondo}"><img src="${esc(x.archivo)}" alt="${copia ? '' : esc(x.nombre)}" width="600" height="600"></li>`).join('')}</ul>`;
     return `<div class="confian-fila${clase}">${ul(false)}${ul(true)}</div>`;
   };
   const mitad = Math.floor(CONFIAN.length / 2);
