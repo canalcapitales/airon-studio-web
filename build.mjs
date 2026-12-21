@@ -1683,7 +1683,7 @@ function inicio(l, proyectos) {
     .join('');
   // Portada (pedido del usuario 2026-12-21: como la del grupo): el logo grande al medio y detrás un carrusel continuo de
   // logos diseñados por el estudio (logos.json), a color. Sin las marcas propias (pedido: no relacionarlas) ni logos repetidos.
-  const PROPIAS = ['Laionbeats', 'Laion Prods', 'VEKTOR9', 'Laion', 'RAC3 Design'];
+  const PROPIAS = ['Laionbeats', 'Laion Prods', 'VEKTOR9', 'AIRON Group', 'Laion', 'RAC3 Design'];
   const logosPortada = LOGOS.logos.filter((x, i, todos) => !PROPIAS.includes(x.nombre) && todos.findIndex((y) => y.nombre === x.nombre) === i);
   const mitadLogos = Math.ceil(logosPortada.length / 2);
   const filaPortada = (lista, vuelta) => `<div class="pv9-fila${vuelta ? ' pv9-fila--vuelta' : ''}">${[...lista, ...lista]
