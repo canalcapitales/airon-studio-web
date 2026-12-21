@@ -1788,7 +1788,9 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 .pv9-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(26px, 3.4vw, 44px) var(--gutter) clamp(30px, 4vw, 52px); }
 .pv9-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; animation: pv9-aparece .8s var(--ease-out) .1s both; }
 .pv9-kicker span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--acento); vertical-align: 1px; }
-.pv9-logo { position: relative; align-self: center; margin: 0; width: min(80vw, 1000px, max(280px, calc((100svh - var(--header-h) - 330px) * 2.4))); aspect-ratio: 918 / 382; }
+.pv9-logo { position: relative; align-self: center; margin: 34px 0 12px; width: min(80vw, 1000px, max(280px, calc((100svh - var(--header-h) - 400px) * 2.4))); aspect-ratio: 918 / 382; }
+/* margin: lugar para la etiqueta «VEKTOR9.svg · Vector» y la caja de selección de la entrada, que salen por arriba y por abajo del logo
+   (pedido del usuario 2026-12-21: que no se encime con la frase de arriba). El ancho sale del alto libre: los 400 px son lo que ocupan la frase, el pie, los márgenes y la etiqueta, para que la portada entre en la pantalla. */
 .pv9-logo .logo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pv9-brillo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat 120% 0 / 300% 100%;
   -webkit-mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; mask: url(/img/logo-vektor9.svg) center / 100% 100% no-repeat; }
@@ -1841,7 +1843,7 @@ a.carrusel-btn:hover, a.carrusel-btn:focus-visible { filter: brightness(1.12); }
 @keyframes pv9-resplandor { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 45% { filter: drop-shadow(0 0 26px rgba(255, 255, 255, .35)); } }
 @keyframes pv9-brillo { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 @media (max-width: 759px) {
-  .pv9-logo { width: min(90vw, max(280px, calc((100svh - var(--header-h) - 330px) * 2.4))); }
+  .pv9-logo { width: min(90vw, max(280px, calc((100svh - var(--header-h) - 400px) * 2.4))); }
   .pv9-botones { width: 100%; }
   .pv9-botones .btn { flex: 1 1 auto; }
 }
