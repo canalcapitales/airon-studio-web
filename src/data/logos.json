@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Muro de logos del proyecto Branding x AIRON Design. Cada logo: archivo en src/static/img/logos/, nombre, rubro (es/en), grupo (para el filtro) y caso (slug de un proyecto si el logo tiene caso completo; si no, null). El orden de la lista es el orden en la página. Fondo: 'claro' u 'oscuro' según la cromática del logo; con eso la página los intercala en damero.",
+  "_ayuda": "Muro de logos del proyecto Branding x VEKTOR9. Cada logo: archivo en src/static/img/logos/, nombre, rubro (es/en), grupo (para el filtro) y caso (slug de un proyecto si el logo tiene caso completo; si no, null). El orden de la lista es el orden en la página. Fondo: 'claro' u 'oscuro' según la cromática del logo; con eso la página los intercala en damero.",
   "grupos": {
     "musica": {
       "es": "Música",
@@ -219,8 +219,8 @@
       "fondo": "oscuro"
     },
     {
-      "archivo": "/img/logos/airon-design.svg",
-      "nombre": "AIRON Design",
+      "archivo": "/img/logos/vektor9.svg",
+      "nombre": "VEKTOR9",
       "rubro": {
         "es": "Estudio de diseño",
         "en": "Design studio"

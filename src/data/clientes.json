@@ -21,7 +21,7 @@
     { "id": "tkno-radio", "nombre": "TKNO Radio", "grupo": "musica", "rubro": { "es": "Radio online", "en": "Online radio" }, "casos": ["flyers"] },
     { "id": "casaca", "nombre": "Casaca", "grupo": "cultura", "rubro": { "es": "Centro cultural de Hip Hop", "en": "Hip hop cultural center" }, "logo": "/img/logos/casaca.svg", "fondo": "oscuro", "casos": ["web-casaca"] },
     { "id": "tag-integridad", "nombre": "Tag Integridad", "grupo": "cultura", "casos": ["tag-integridad"] },
-    { "id": "airon-studio", "nombre": "AIRON Design", "grupo": "creativos", "rubro": { "es": "Trabajos propios", "en": "Our own work" }, "logo": "/img/logos/airon-design.svg", "fondo": "claro", "casos": ["analogic-photos"] }
+    { "id": "airon-studio", "nombre": "VEKTOR9", "grupo": "creativos", "rubro": { "es": "Trabajos propios", "en": "Our own work" }, "logo": "/img/logos/vektor9.svg", "fondo": "claro", "casos": ["analogic-photos"] }
   ],
   "colecciones": ["branding-x-airon-studio", "spotify-covers", "flyers", "portadas", "redes-para-marcas"]
 }

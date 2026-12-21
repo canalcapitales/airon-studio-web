@@ -11,7 +11,7 @@ export const LEGALES = {
     nav: 'Legales',
     verPrivacidad: 'Ver cómo cuidamos tus datos',
     titulo: 'Legales — privacidad, herramientas y derechos de autor',
-    desc: 'Cómo AIRON Design cuida tus datos, las condiciones de uso de las herramientas gratuitas y los derechos de autor de los trabajos publicados.',
+    desc: 'Cómo VEKTOR9 cuida tus datos, las condiciones de uso de las herramientas gratuitas y los derechos de autor de los trabajos publicados.',
     kicker: 'Legales',
     h1: 'Legales',
     lead: 'Privacidad, uso de las herramientas y derechos de autor, explicados en simple.',
@@ -24,7 +24,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Quiénes somos',
         bloques: [
-          'Este sitio pertenece a <strong>AIRON Design</strong> (antes AIRON Studio), estudio de diseño multimedial de Buenos Aires, Argentina. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
+          'Este sitio pertenece a <strong>VEKTOR9</strong> (antes AIRON Studio y AIRON Design), estudio de diseño multimedial de Buenos Aires, Argentina. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
         ],
       },
       {
@@ -58,7 +58,7 @@ export const LEGALES = {
         bloques: [
           'Las herramientas (calculadora de murales, tarifario de diseño, textos Unicode, mayúsculas y minúsculas y convertidor a PNG) son gratuitas, no requieren registro y se pueden usar también para trabajos comerciales.',
           [
-            '<strong>Montos orientativos.</strong> Los valores de la calculadora y del tarifario son una referencia para ayudarte a presupuestar. No son una oferta de AIRON Design ni un precio obligatorio: cada profesional define su tarifa. Revisá los montos antes de enviar un presupuesto.',
+            '<strong>Montos orientativos.</strong> Los valores de la calculadora y del tarifario son una referencia para ayudarte a presupuestar. No son una oferta de VEKTOR9 ni un precio obligatorio: cada profesional define su tarifa. Revisá los montos antes de enviar un presupuesto.',
             '<strong>Tus archivos no salen de tu dispositivo.</strong> Las imágenes y los textos se procesan en tu navegador; no llegan a nuestros servidores ni a los de terceros.',
             '<strong>Lo que generás es tuyo.</strong> Los PNG y los textos que creás te pertenecen. Vos sos responsable de tener derecho a usar las imágenes que subís.',
             '<strong>La IA puede equivocarse.</strong> El quitafondos con IA puede dejar restos o borrar de más. Revisá siempre la vista previa antes de usar el resultado.',
@@ -70,9 +70,9 @@ export const LEGALES = {
         id: 'derechos',
         titulo: 'Derechos de autor y marcas',
         bloques: [
-          'Los diseños, ilustraciones, murales, fotografías, videos y textos publicados en este sitio son obra de AIRON Design o de sus clientes y están protegidos por la Ley N° 11.723 de Propiedad Intelectual. Las marcas y logos de clientes pertenecen a sus respectivos dueños y se muestran como parte del portfolio.',
+          'Los diseños, ilustraciones, murales, fotografías, videos y textos publicados en este sitio son obra de VEKTOR9 o de sus clientes y están protegidos por la Ley N° 11.723 de Propiedad Intelectual. Las marcas y logos de clientes pertenecen a sus respectivos dueños y se muestran como parte del portfolio.',
           [
-            '<strong>Podés</strong> compartir links a esta web y mencionar los trabajos citando a AIRON Design.',
+            '<strong>Podés</strong> compartir links a esta web y mencionar los trabajos citando a VEKTOR9.',
             '<strong>Necesitás permiso</strong> para copiar, modificar, vender o usar comercialmente las imágenes o los textos. Pedilo desde {contacto}.',
           ],
           '<strong>Software y recursos de terceros.</strong> El quitafondos con IA usa ONNX Runtime Web (Microsoft, licencia MIT) y el modelo U²-Netp (Xuebin Qin y otros, licencia Apache 2.0); podés ver {licencias}. Las tipografías Anton, Instrument Sans e IBM Plex Mono se usan bajo la licencia SIL Open Font License.',
@@ -89,7 +89,7 @@ export const LEGALES = {
     nav: 'Legal',
     verPrivacidad: 'See how we handle your data',
     titulo: 'Legal — privacy, tools and copyright',
-    desc: 'How AIRON Design handles your data, the terms of use for the free tools and the copyright of the published work.',
+    desc: 'How VEKTOR9 handles your data, the terms of use for the free tools and the copyright of the published work.',
     kicker: 'Legal',
     h1: 'Legal',
     lead: 'Privacy, tool usage and copyright, explained simply.',
@@ -102,7 +102,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Who we are',
         bloques: [
-          'This site belongs to <strong>AIRON Design</strong> (formerly AIRON Studio), a multimedia design studio based in Buenos Aires, Argentina. For any question about these terms, write to us through {contacto}.',
+          'This site belongs to <strong>VEKTOR9</strong> (formerly AIRON Studio and AIRON Design), a multimedia design studio based in Buenos Aires, Argentina. For any question about these terms, write to us through {contacto}.',
         ],
       },
       {
@@ -135,7 +135,7 @@ export const LEGALES = {
         bloques: [
           'The tools (mural calculator, design rates, Unicode text, case converter and PNG converter) are free, need no sign-up and can also be used for commercial work.',
           [
-            '<strong>Reference amounts.</strong> The calculator and rate values are a reference to help you quote. They are not an offer from AIRON Design or a mandatory price: every professional sets their own rate. Check the amounts before sending a quote.',
+            '<strong>Reference amounts.</strong> The calculator and rate values are a reference to help you quote. They are not an offer from VEKTOR9 or a mandatory price: every professional sets their own rate. Check the amounts before sending a quote.',
             '<strong>Your files never leave your device.</strong> Images and text are processed in your browser; they never reach our servers or anyone else’s.',
             '<strong>What you create is yours.</strong> The PNGs and texts you create belong to you. You are responsible for having the right to use the images you upload.',
             '<strong>The AI can make mistakes.</strong> The AI background remover may leave bits behind or remove too much. Always check the preview before using the result.',
@@ -147,9 +147,9 @@ export const LEGALES = {
         id: 'derechos',
         titulo: 'Copyright and trademarks',
         bloques: [
-          'The designs, illustrations, murals, photos, videos and texts published on this site are the work of AIRON Design or its clients and are protected by Argentine Intellectual Property Law 11,723. Client brands and logos belong to their respective owners and are shown as part of the portfolio.',
+          'The designs, illustrations, murals, photos, videos and texts published on this site are the work of VEKTOR9 or its clients and are protected by Argentine Intellectual Property Law 11,723. Client brands and logos belong to their respective owners and are shown as part of the portfolio.',
           [
-            '<strong>You can</strong> share links to this site and mention the work crediting AIRON Design.',
+            '<strong>You can</strong> share links to this site and mention the work crediting VEKTOR9.',
             '<strong>You need permission</strong> to copy, modify, sell or commercially use the images or texts. Ask through {contacto}.',
           ],
           '<strong>Third-party software and resources.</strong> The AI background remover uses ONNX Runtime Web (Microsoft, MIT license) and the U²-Netp model (Xuebin Qin et al., Apache 2.0 license); see {licencias}. The Anton, Instrument Sans and IBM Plex Mono typefaces are used under the SIL Open Font License.',

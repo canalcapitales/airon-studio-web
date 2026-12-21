@@ -1,4 +1,4 @@
-// Áreas de contacto de AIRON Design (2026-11-23). El contacto de las otras marcas está en grupo.json. UNA sola lista: de acá salen las tarjetas
+// Áreas de contacto de VEKTOR9 (2026-11-23). El contacto de las otras marcas está en grupo.json. UNA sola lista: de acá salen las tarjetas
 // de /contacto/, las opciones del desplegable y el asunto de cada correo (worker/contacto.mjs).
 // - id: lo que manda el formulario (campo «area").
 // - correo: la dirección del área (creada en Email Routing de aironstudio.com.ar, reenvía a la casilla del studio).
