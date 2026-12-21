@@ -1,6 +1,6 @@
 # CLAUDE.md — guía para trabajar en la web de VEKTOR9
 
-Web: https://vektor9.com.ar (dirección principal desde 2026-12-21, decisión del usuario; aironstudio.com.ar y los www llevan acá con una redirección 301 hecha en Cloudflare, no en el código) · **Los correos siguen siendo @aironstudio.com.ar** (Email Routing de esa zona; el formulario manda desde web@aironstudio.com.ar) · Repo: `canalcapitales/airon-studio-web` · Detalle de archivos en `README.md`.
+Web: https://vektor9.com.ar (dirección principal desde 2026-12-21, decisión del usuario; aironstudio.com.ar y los www llevan acá con una redirección 301 hecha en Cloudflare, no en el código) · **Correos @vektor9.com.ar desde 2026-12-21** (proyectos, web, murales, equipo, prensa, hola; Email Routing de la zona vektor9.com.ar, reenvían a la casilla del estudio; el formulario manda desde web@vektor9.com.ar al secreto DESTINO). Las viejas @aironstudio.com.ar siguen funcionando · Repo: `canalcapitales/airon-studio-web` · Detalle de archivos en `README.md`.
 
 ## Quién es el usuario
 - Matías Fernando González (alias de artista graffiti: **LAION**), Diseñador en Comunicación Visual (FDA–UNLP), fundador de AIRON Group y director de su estudio, VEKTOR9. Vive en La Plata.

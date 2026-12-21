@@ -4,8 +4,8 @@
 // Sin dependencias: el correo se arma a mano (texto plano, UTF-8). Misma lógica que el de Laionbeats.
 import { AREAS_CONTACTO } from '../src/data/contacto.mjs';
 
-// Remitente: aironstudio.com.ar tiene Email Routing de Cloudflare activo.
-export const DE = 'web@aironstudio.com.ar';
+// Remitente: vektor9.com.ar tiene Email Routing de Cloudflare activo (desde 2026-12-21).
+export const DE = 'web@vektor9.com.ar';
 // El destino NO está acá (el repositorio es público): es el secreto DESTINO del Worker en Cloudflare,
 // una dirección verificada en Email Routing.
 
@@ -61,8 +61,8 @@ export function revisar(datos, para) {
   if (mensaje.length > 5000) return { ok: false, estado: 400, texto: T.largo, lang };
 
   const asunto = `${area.asunto} · VEKTOR9 · ${nombre}`;
-  const cuerpo = `${mensaje}\n\n—\nNombre: ${nombre}\nCorreo: ${correo}\nÁrea: ${area.asunto} (${area.correo})\nIdioma de la web: ${lang}\nEnviado desde el formulario de aironstudio.com.ar.\n`;
-  const id = `${Date.now().toString(36)}.${Math.random().toString(36).slice(2)}@aironstudio.com.ar`;
+  const cuerpo = `${mensaje}\n\n—\nNombre: ${nombre}\nCorreo: ${correo}\nÁrea: ${area.asunto} (${area.correo})\nIdioma de la web: ${lang}\nEnviado desde el formulario de vektor9.com.ar.\n`;
+  const id = `${Date.now().toString(36)}.${Math.random().toString(36).slice(2)}@vektor9.com.ar`;
   const raw = [
     `From: ${enc('Web de VEKTOR9')} <${DE}>`,
     `To: <${para}>`,
