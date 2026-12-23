@@ -437,6 +437,66 @@ ul { padding: 0; list-style: none; }
 .footer-legal a { color: var(--sobre-bloque); text-underline-offset: 3px; }
 .footer-legal a:hover, .footer-legal a:focus-visible { color: var(--acento); }
 
+/* ===== Crédito VEKTOR9 (no modificar valores) ===== */
+.v9-credito {
+  --v9-fuerte: #fff;            /* color de la 2ª línea: blanco en footer oscuro; en footer claro, el color de texto más oscuro del footer */
+  display: inline-flex;
+  align-items: last baseline;   /* el logo se apoya en la base de la 2ª línea */
+  gap: .75rem;
+  min-height: 2.75rem;          /* área táctil */
+  font-family: inherit;
+  font-size: 12px;
+  color: inherit;               /* 1ª línea: mismo color que el resto de la fila del © */
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.v9-credito:hover,
+.v9-credito:focus-visible { opacity: .8; }
+
+.v9-texto {
+  display: inline-grid;         /* las dos líneas toman el ancho de la más larga */
+  row-gap: .2em;
+  line-height: 1.2em;
+}
+.v9-l1,
+.v9-l2 {
+  display: flex;
+  justify-content: space-between;   /* justificado: las dos líneas miden lo mismo */
+  white-space: nowrap;
+}
+.v9-l1 { font-weight: 400; }
+.v9-l2 { font-weight: 600; color: var(--v9-fuerte); }
+
+.v9-marca { display: block; }
+.v9-marca .v9-svg {
+  display: block;
+  width: auto;
+  overflow: visible;                 /* que no se corte el brillo del logo */
+  height: 25px;                      /* respaldo para navegadores viejos */
+  height: calc(1.4em + 1cap);        /* de la parte de arriba de las mayúsculas de la 1ª línea a la base de la 2ª */
+  position: relative;
+  top: .15em;                        /* ajuste óptico: baja el logo un poquito */
+}
+
+/* Las mismas reglas del <style> que trae el SVG del logo, sin cambios. La política de seguridad
+   (style-src 'self' en _headers) bloquea ese <style> en la web publicada: acá se aplican igual. */
+.v9-st0 { fill: url(#v9-g21); }
+.v9-st0, .v9-st1, .v9-st2, .v9-st3, .v9-st4, .v9-st5, .v9-st6 { isolation: isolate; opacity: .3; }
+.v9-st7 { fill: #fff; }
+.v9-st1 { fill: url(#v9-g20); }
+.v9-st2 { fill: url(#v9-g19); }
+.v9-st3 { fill: url(#v9-g18); }
+.v9-st8 { stroke: #fff; stroke-miterlimit: 10; stroke-width: 5px; }
+.v9-st4 { fill: url(#v9-g22); }
+.v9-st5 { fill: url(#v9-g17); }
+.v9-st9 { filter: url(#v9-glow); }
+.v9-st6 { fill: url(#v9-g23); }
+
+/* La fila del pie es .mono (mayúsculas y espaciado entre letras): el crédito no lo hereda.
+   La fila centra sus textos en el alto del crédito, como en la referencia (sin crédito no cambia nada). */
+.footer-bottom { align-items: center; }
+.footer-bottom .v9-credito { text-transform: none; letter-spacing: normal; }
+
 /* ---------- encabezado de página y filtros ---------- */
 .page-head-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding-block: clamp(32px, 5vw, 64px) clamp(28px, 4vw, 56px); }
 .page-title { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: .86; font-size: clamp(76px, 14vw, 200px); }
