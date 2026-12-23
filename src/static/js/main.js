@@ -370,7 +370,7 @@ function calculadora() {
           ...estado,
           proyecto: form.querySelector('#calc-proyecto').value.trim(),
           fecha: new Intl.DateTimeFormat(idioma, { day: 'numeric', month: 'long', year: 'numeric' }).format(ahora),
-          numero: `AIRON-${dia.replace(/-/g, '')}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}`,
+          numero: `VEKTOR9-${dia.replace(/-/g, '')}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}`,
         };
         const lienzo = await dibujarPresupuesto(datos, X);
         const nombre = `${X.doc.archivo}-${dia}`;
@@ -556,7 +556,7 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   x.font = '500 24px "IBM Plex Mono"';
   if ('letterSpacing' in x) x.letterSpacing = '2px';
   x.fillStyle = FONDO;
-  x.fillText('AIRONSTUDIO.COM.AR', M + 34, H - PIE / 2 + 8);
+  x.fillText('VEKTOR9.COM.AR', M + 34, H - PIE / 2 + 8);
   x.textAlign = 'right';
   x.fillText('@_AIRONSTUDIO', W - M, H - PIE / 2 + 8);
   return { lienzo: c, fin: y, limite: H - PIE - 40 };
@@ -820,7 +820,7 @@ function tarifarioDiseno() {
           gremioAplicado: estado.gremio,
           descuentoPct: estado.descuento,
           fecha: new Intl.DateTimeFormat(idioma, { day: 'numeric', month: 'long', year: 'numeric' }).format(ahora),
-          numero: `AIRON-D-${dia.replace(/-/g, '')}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}`,
+          numero: `VEKTOR9-D-${dia.replace(/-/g, '')}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}`,
           fuente: plantilla(X.doc.fuente, { version: C.version }),
         };
         const hojas = await hojasPresupuestoDiseno(datos, X, C);
@@ -1046,7 +1046,7 @@ async function hojasPresupuestoDiseno(d, X, C) {
     if ('letterSpacing' in c) c.letterSpacing = '2px';
     c.fillStyle = FONDO;
     c.textAlign = 'left';
-    c.fillText('AIRONSTUDIO.COM.AR', M + 34, H - PIE / 2 + 8);
+    c.fillText('VEKTOR9.COM.AR', M + 34, H - PIE / 2 + 8);
     c.textAlign = 'right';
     c.fillText(hojas.length > 1 ? `${plantilla(X.doc.pagina, { n: i + 1, t: hojas.length }).toUpperCase()}   ·   @_AIRONSTUDIO` : '@_AIRONSTUDIO', W - M, H - PIE / 2 + 8);
   });

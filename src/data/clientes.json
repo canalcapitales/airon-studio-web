@@ -24,5 +24,5 @@
     { "id": "tag-integridad", "nombre": "Tag Integridad", "grupo": "cultura", "casos": ["tag-integridad"] },
     { "id": "airon-studio", "nombre": "VEKTOR9", "grupo": "creativos", "rubro": { "es": "Trabajos propios", "en": "Our own work" }, "logo": "/img/logos/vektor9.svg", "fondo": "claro", "casos": ["analogic-photos"] }
   ],
-  "colecciones": ["branding-x-airon-studio", "spotify-covers", "flyers", "portadas", "redes-para-marcas"]
+  "colecciones": ["branding-x-vektor9", "spotify-covers", "flyers", "portadas", "redes-para-marcas"]
 }

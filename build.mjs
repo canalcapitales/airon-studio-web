@@ -256,7 +256,7 @@ const TXT = {
         notas: 'Notas',
         pagina: 'Página {n} de {t}',
         validez: 'Validez: 30 días desde la fecha de emisión.',
-        archivo: 'presupuesto-diseno-AIRON',
+        archivo: 'presupuesto-diseno-VEKTOR9',
         fuente: 'Valores de referencia del Tarifario de la Cámara de Diseñadores (septiembre 2026).',
       },
       nota: 'Precios de referencia, estimados y con margen de negociación. No incluyen gastos de materialización (impresión, corte, bordado, colocación, etc.) ni la entrega de archivos editables u originales.',
@@ -388,7 +388,7 @@ const TXT = {
           extras: 'Extras',
           ninguno: 'Ninguno',
           validez: 'Validez: 30 días desde la fecha de emisión.',
-          archivo: 'presupuesto-mural-AIRON',
+          archivo: 'presupuesto-mural-VEKTOR9',
         },
       },
       pagina: {
@@ -735,7 +735,7 @@ const TXT = {
         notas: 'Notes',
         pagina: 'Page {n} of {t}',
         validez: 'Valid for 30 days from the issue date.',
-        archivo: 'design-estimate-AIRON',
+        archivo: 'design-estimate-VEKTOR9',
         fuente: 'Reference rates from the Designers’ Chamber Rate Guide (September 2026).',
       },
       nota: 'Reference prices, estimated and open to negotiation. They don’t include production costs (printing, cutting, embroidery, installation, etc.) or delivery of editable/original files.',
@@ -867,7 +867,7 @@ const TXT = {
           extras: 'Extras',
           ninguno: 'None',
           validez: 'Valid for 30 days from the issue date.',
-          archivo: 'mural-estimate-AIRON',
+          archivo: 'mural-estimate-VEKTOR9',
         },
       },
       pagina: {
@@ -1215,7 +1215,6 @@ const organizacion = (l) => ({
   '@type': 'Organization',
   '@id': `${SITIO.url}/#estudio`,
   name: 'VEKTOR9',
-  alternateName: ['AIRON Design', 'AIRON Studio'], // los nombres anteriores (AIRON Studio hasta 2026-12-19, AIRON Design hasta 2026-12-21): ayudan a que lo sigan encontrando
   url: `${SITIO.url}${RUTAS[l].inicio}`,
   description: TXT[l].descripcion,
   foundingDate: String(FUNDACION),
@@ -1724,7 +1723,6 @@ function inicio(l, proyectos) {
       const muro = p.muroLogos ? MUROS.logos : p.muro ? MUROS[p.muro] : null;
       if (muro) fotos.push(...muro.logos.slice(0, 3).map((x) => [x.archivo]));
     }
-    if (id === 'web') fotos.push(...['inicio', 'proyectos', 'visor'].map((x) => [`/img/proyectos/web-airon/d-${x}-720.webp`]));
     // Motion: solo un recorte de la foto que hay en la parte de abajo de su portada (sin el título de la marca)
     if (!fotos.length) fotos.push(...delArea(id).slice(0, 1).map((p) => [chica(p.portada), true]));
     return fotos.slice(0, 3);
@@ -1777,7 +1775,7 @@ function inicio(l, proyectos) {
     clave: 'inicio',
     activo: 'inicio',
     descripcion: T.descripcion,
-    datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'VEKTOR9', alternateName: ['AIRON Design', 'AIRON Studio'], url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
+    datos: { '@graph': [organizacion(l), { '@type': 'WebSite', name: 'VEKTOR9', url: `${SITIO.url}${R.inicio}`, inLanguage: T.htmlLang, publisher: { '@id': `${SITIO.url}/#estudio` } }] },
     cuerpo: `
   <section class="portada-v9">
     <div class="pv9-fondo" aria-hidden="true">${fondoPortada}</div>
