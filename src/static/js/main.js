@@ -413,6 +413,10 @@ async function dibujarPresupuesto(d, X) {
   }
 }
 
+// Encabezado de los dos presupuestos (mural y diseño): ancho del logo y altura de la línea, desde el margen de arriba.
+// El logo VEKTOR9 es de dos renglones (a 280 de ancho mide 117 de alto): si se agranda, bajar la línea para que no la pise.
+const CABEZA_PRESUPUESTO = { logo: 280, linea: 140, textos: [32, 66, 98] };
+
 function hojaPresupuesto(d, X, logo, vw, vh, e) {
   const W = 1240, H = 1754, M = 96, PIE = 110;
   const c = document.createElement('canvas');
@@ -448,18 +452,19 @@ function hojaPresupuesto(d, X, logo, vw, vh, e) {
   x.fillRect(0, 0, W, H);
 
   // Logo y, a la derecha, tipo de documento, fecha y número
-  x.drawImage(logo, M, M, 380, (380 * vh) / vw);
+  const { logo: ancho, linea, textos } = CABEZA_PRESUPUESTO;
+  x.drawImage(logo, M, M, ancho, (ancho * vh) / vw);
   x.textAlign = 'right';
   letra(500, 22, MONO, ACERO, 2);
-  x.fillText(X.doc.titulo.toUpperCase(), W - M, M + 22);
+  x.fillText(X.doc.titulo.toUpperCase(), W - M, M + textos[0]);
   letra(400, 22, MONO, GRIS, 1);
-  x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + 56);
-  x.fillText(`${X.doc.numero} ${d.numero}`, W - M, M + 88);
+  x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + textos[1]);
+  x.fillText(`${X.doc.numero} ${d.numero}`, W - M, M + textos[2]);
   x.textAlign = 'left';
-  raya(M + 124);
+  raya(M + linea);
 
   // Título
-  let y = M + 124 + px(140);
+  let y = M + linea + px(140);
   letra(400, 120, 'Anton');
   x.fillText(X.doc.mural.toUpperCase(), M - 3, y);
   if (d.proyecto) {
@@ -897,18 +902,17 @@ async function hojasPresupuestoDiseno(d, X, C) {
     x = c.getContext('2d');
     x.fillStyle = FONDO;
     x.fillRect(0, 0, W, H);
-    const primera = hojas.length === 1;
-    const ancho = primera ? 380 : 260;
+    const { logo: ancho, linea, textos } = CABEZA_PRESUPUESTO;
     x.drawImage(logo, M, M, ancho, (ancho * vh) / vw);
     x.textAlign = 'right';
     letra(500, 22, MONO, ACERO, 2);
-    x.fillText(X.doc.titulo.toUpperCase(), W - M, M + 22);
+    x.fillText(X.doc.titulo.toUpperCase(), W - M, M + textos[0]);
     letra(400, 22, MONO, GRIS, 1);
-    x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + 56);
-    x.fillText(`${X.doc.numero} ${d.numero}`, W - M, M + 88);
+    x.fillText(`${X.doc.fecha}: ${d.fecha}`, W - M, M + textos[1]);
+    x.fillText(`${X.doc.numero} ${d.numero}`, W - M, M + textos[2]);
     x.textAlign = 'left';
-    raya(M + 124);
-    y = M + 124;
+    raya(M + linea);
+    y = M + linea;
   };
   const espacio = (alto) => {
     if (y + alto > LIMITE) {
