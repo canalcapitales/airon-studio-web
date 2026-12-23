@@ -104,8 +104,8 @@ ul { padding: 0; list-style: none; }
 .logo-svg { display: block; height: auto; }
 /* Logo VEKTOR9 (desde 2026-12-21): dos renglones, con sus propios colores. Se mide por el alto para que entre en la cabecera */
 .logo-header { width: auto; height: clamp(42px, 4.4vw, 60px); aspect-ratio: 918 / 382; }
-.logo, .footer-logo { transition: opacity var(--dur-micro) var(--ease-out); }
-.logo:hover, .footer-logo:hover { opacity: .8; }
+.logo { transition: opacity var(--dur-micro) var(--ease-out); }
+.logo:hover { opacity: .8; }
 .nav { display: flex; align-items: center; gap: 40px; margin-left: auto; }
 .idioma { display: flex; align-items: center; gap: 2px; margin-left: 32px; font-size: 13px; }
 .idioma a { display: flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px; text-decoration: none; color: var(--muted); }
@@ -426,12 +426,6 @@ ul { padding: 0; list-style: none; }
 /* Negro puro en los dos modos (pedido del usuario 2026-12-19) */
 .site-footer { background: #000; color: var(--sobre-bloque); }
 .site-footer .wrap { display: flex; flex-direction: column; gap: 48px; padding-block: 64px; }
-.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
-.footer-logo { display: block; color: var(--sobre-bloque); }
-.logo-footer { width: clamp(200px, 24vw, 320px); }
-.footer-redes { display: flex; flex-wrap: wrap; gap: 8px 36px; }
-.footer-redes a { min-height: 44px; display: flex; align-items: center; font-weight: 500; font-size: 18px; text-decoration: none; }
-.footer-redes a:hover { color: var(--acento); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted-oscuro); }
 .footer-legal { display: inline-flex; flex-wrap: wrap; gap: 8px 12px; }
 .footer-legal a { color: var(--sobre-bloque); text-underline-offset: 3px; }

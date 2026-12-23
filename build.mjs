@@ -1301,10 +1301,6 @@ ${cuerpo}
 ${publicidadEnPie ? marquesinaPublicidad(l) : ''}
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
-        <a class="footer-logo" href="${R.inicio}" aria-label="${T.inicioAria}">${logo('logo-footer')}</a>
-        <nav class="footer-redes" aria-label="${T.redes}">${redes()}</nav>
-      </div>
       <div class="footer-bottom mono">
         <span>© ${anio} VEKTOR9 · ${T.pie[0]}</span>
         <span class="footer-legal"><a href="${R.legales}"${actual('legales')}>${LEGALES[l].nav}</a><span aria-hidden="true">·</span><span>${T.pie[1]}</span></span>
