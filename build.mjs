@@ -1105,6 +1105,26 @@ const leerLogo = (archivo) => readFileSync(`src/static/img/${archivo}.svg`, 'utf
   .replace(/\n/g, '');
 const LOGO_SVG = leerLogo('logo-vektor9');
 const logo = (clase) => LOGO_SVG.replaceAll('v9l', `v9-${clase}`).replace('<svg', `<svg class="logo-svg ${clase}"`);
+
+// Crédito de desarrollo VEKTOR9 en la última fila del pie. Es igual en todas las webs del estudio:
+// no cambiar medidas ni estructura. El logo se pega tal cual desde src/data/credito-vektor9.svg.
+const LOGO_V9 = readFileSync('src/data/credito-vektor9.svg', 'utf8').trim();
+const CREDITO_V9 = {
+  es: `<a class="v9-credito" href="https://vektor9.com.ar/" target="_blank" rel="noopener" aria-label="Sitio web desarrollado por VEKTOR9, vektor9.com.ar">
+  <span class="v9-marca">${LOGO_V9}</span>
+  <span class="v9-texto">
+    <span class="v9-l1" aria-hidden="true"><span>S</span><span>i</span><span>t</span><span>i</span><span>o</span><span>&nbsp;</span><span>w</span><span>e</span><span>b</span><span>&nbsp;</span><span>d</span><span>e</span><span>s</span><span>a</span><span>r</span><span>r</span><span>o</span><span>l</span><span>l</span><span>a</span><span>d</span><span>o</span><span>&nbsp;</span><span>p</span><span>o</span><span>r</span></span>
+    <span class="v9-l2" aria-hidden="true"><span>W</span><span>W</span><span>W</span><span>.</span><span>V</span><span>E</span><span>K</span><span>T</span><span>O</span><span>R</span><span>9</span><span>.</span><span>C</span><span>O</span><span>M</span><span>.</span><span>A</span><span>R</span></span>
+  </span>
+</a>`,
+  en: `<a class="v9-credito" href="https://vektor9.com.ar/" target="_blank" rel="noopener" aria-label="Website developed by VEKTOR9, vektor9.com.ar">
+  <span class="v9-marca">${LOGO_V9}</span>
+  <span class="v9-texto">
+    <span class="v9-l1" aria-hidden="true"><span>W</span><span>e</span><span>b</span><span>s</span><span>i</span><span>t</span><span>e</span><span>&nbsp;</span><span>d</span><span>e</span><span>v</span><span>e</span><span>l</span><span>o</span><span>p</span><span>e</span><span>d</span><span>&nbsp;</span><span>b</span><span>y</span></span>
+    <span class="v9-l2" aria-hidden="true"><span>W</span><span>W</span><span>W</span><span>.</span><span>V</span><span>E</span><span>K</span><span>T</span><span>O</span><span>R</span><span>9</span><span>.</span><span>C</span><span>O</span><span>M</span><span>.</span><span>A</span><span>R</span></span>
+  </span>
+</a>`,
+};
 // Puntos de anclaje de un trazado SVG (el final de cada tramo), en coordenadas absolutas
 function anclas(d) {
   const t = d.match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/g) || [];
@@ -1288,6 +1308,7 @@ ${publicidadEnPie ? marquesinaPublicidad(l) : ''}
       <div class="footer-bottom mono">
         <span>© ${anio} VEKTOR9 · ${T.pie[0]}</span>
         <span class="footer-legal"><a href="${R.legales}"${actual('legales')}>${LEGALES[l].nav}</a><span aria-hidden="true">·</span><span>${T.pie[1]}</span></span>
+        ${CREDITO_V9[l]}
       </div>
     </div>
   </footer>
