@@ -452,7 +452,7 @@ const TXT = {
       ['Producción gráfica', 'Coordinación de imprenta, ploteo y cartelería para que todo salga igual que en pantalla.'],
     ],
     estudioTextos: [
-      `VEKTOR9 es un estudio de diseño multimedial. Nació en ${FUNDACION} como AIRON Studio, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
+      `VEKTOR9 es un estudio de diseño multimedial. Nació en ${FUNDACION}, tiene base en Buenos Aires y lo dirige Matías González, Diseñador en Comunicación Visual recibido en la Universidad Nacional de La Plata.`,
       'Desarrollamos proyectos que combinan estrategia, diseño y comunicación, creando identidades y experiencias visuales capaces de conectar marcas con sus públicos.',
       'Trabajamos en la intersección entre branding, diseño gráfico, diseño web, comunicación digital, arte urbano y fotografía analógica, con una mirada integral, contemporánea y experimental.',
     ],
@@ -931,7 +931,7 @@ const TXT = {
       ['Print production', 'We coordinate printing, vinyl and signage so everything turns out just like on screen.'],
     ],
     estudioTextos: [
-      `VEKTOR9 is a multimedia design studio. It was founded in ${FUNDACION} as AIRON Studio, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
+      `VEKTOR9 is a multimedia design studio. It was founded in ${FUNDACION}, is based in Buenos Aires and is led by Matías González, a Visual Communication Designer graduated from the National University of La Plata.`,
       'We develop projects that combine strategy, design and communication, creating identities and visual experiences that connect brands with their audiences.',
       'We work where branding, graphic design, web design, digital communication, street art and analog photography meet, with an all-round, contemporary and experimental approach.',
     ],
