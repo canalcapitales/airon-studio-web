@@ -24,7 +24,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Quiénes somos',
         bloques: [
-          'Este sitio pertenece a <strong>VEKTOR9</strong> (antes AIRON Studio y AIRON Design), estudio de diseño multimedial de Buenos Aires, Argentina. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
+          'Este sitio pertenece a <strong>VEKTOR9</strong>, estudio de diseño multimedial de Buenos Aires, Argentina. Para cualquier consulta sobre estos textos, escribinos desde {contacto}.',
         ],
       },
       {
@@ -102,7 +102,7 @@ export const LEGALES = {
         id: 'responsable',
         titulo: 'Who we are',
         bloques: [
-          'This site belongs to <strong>VEKTOR9</strong> (formerly AIRON Studio and AIRON Design), a multimedia design studio based in Buenos Aires, Argentina. For any question about these terms, write to us through {contacto}.',
+          'This site belongs to <strong>VEKTOR9</strong>, a multimedia design studio based in Buenos Aires, Argentina. For any question about these terms, write to us through {contacto}.',
         ],
       },
       {
