@@ -11,7 +11,7 @@ const OUT = 'dist';
 const SITIO = {
   // Dirección pública de la web. Cambiarla cuando se conecte el dominio propio.
   url: 'https://vektor9.com.ar', // dirección principal desde 2026-12-21 (aironstudio.com.ar lleva acá con una redirección de Cloudflare)
-  linkedin: 'https://www.linkedin.com/in/aironstudio/',
+  linkedin: 'https://www.linkedin.com/in/matiasfernandogonzalez/',
   instagram: 'https://www.instagram.com/_aironstudio/',
 };
 
